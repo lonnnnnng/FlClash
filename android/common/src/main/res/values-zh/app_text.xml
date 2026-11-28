@@ -2047,7 +2047,7 @@
     <string name="text_f0b02d6c5fa6" formatted="false">"资源名称已经存在"</string>
     <string name="text_f0b821647597" formatted="false">"不支持的规则类型：{0}"</string>
     <string name="text_f1039b16b7fe" formatted="false">"脚本已保存，但当前配置应用失败，请在脚本库修正或在配置页重试应用"</string>
-    <string name="text_f112bc6039d0" formatted="false">"绕过域名最多 128 项"</string>
+    <string name="text_f112bc6039d0" formatted="false">"绕过域名最多 137 项"</string>
     <string name="text_f118c694699c" formatted="false">"无法清理核心配置临时文件"</string>
     <string name="text_f1655a1c5872" formatted="false">"Provider 已不存在，请刷新列表"</string>
     <string name="text_f165d22fa441" formatted="false">"WebDAV 服务器暂时不可用，请稍后重试"</string>

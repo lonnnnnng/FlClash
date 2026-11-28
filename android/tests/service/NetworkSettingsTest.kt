@@ -6,6 +6,40 @@ import org.junit.Assert.*
 import org.junit.Test
 
 class NetworkSettingsTest {
+    @Test fun defaultBypassMatchesOnlyThePrivate172Range() {
+        val patterns = NetworkSettings().validated().bypassDomain.filter { it.startsWith("172.") }
+            .map { Regex(it.split('*').joinToString(".*") { part -> Regex.escape(part) }) }
+        for (second in 0..255) {
+            assertEquals("172.$second.1.1", second in 16..31, patterns.any { it.matches("172.$second.1.1") })
+        }
+    }
+
+    @Test fun savedBypassCorrectionKeepsCustomEntriesAndRemainsValidAtCapacity() {
+        val saved = NetworkSettings(bypassDomain = listOf("before.invalid", "172.2*", "172.25.*", "after.invalid"))
+        val corrected = saved.validated()
+        assertFalse(corrected.bypassDomain.contains("172.2*"))
+        assertEquals(1, corrected.bypassDomain.count { it == "172.25.*" })
+        assertEquals("before.invalid", corrected.bypassDomain.first())
+        assertEquals("after.invalid", corrected.bypassDomain.last())
+        val full = NetworkSettings(bypassDomain = listOf("172.2*") + (1..127).map { "custom$it.invalid" }).validated()
+        assertEquals(137, full.bypassDomain.size)
+        assertEquals(full, full.validated())
+        assertTrue((1..127).all { "custom$it.invalid" in full.bypassDomain })
+        assertThrows(IllegalArgumentException::class.java) {
+            NetworkSettings(bypassDomain = (1..138).map { "custom$it.invalid" }).validated()
+        }
+    }
+
+    @Test fun persistedLegacyNetworkSettingsAreCorrectedBeforeVpnProjection() = runTest {
+        val gson = com.google.gson.Gson()
+        val raw = gson.toJson(NetworkSettings(bypassDomain = listOf("172.2*", "custom.invalid")))
+        val read = gson.fromJson(raw, NetworkSettings::class.java).validated()
+        val options = DefaultVpnOptionsProvider(networkSettingsStore = Store(read)).current()
+        assertEquals(read.bypassDomain, options.bypassDomain)
+        assertFalse(options.bypassDomain.contains("172.2*"))
+        assertEquals(read, gson.fromJson(gson.toJson(read), NetworkSettings::class.java).validated())
+    }
+
     @Test fun defaultVpnCapturesAppsButExplicitBypassChoiceIsPreserved() = runTest {
         assertFalse(NetworkSettings().allowBypass)
         assertFalse(DefaultVpnOptionsProvider().current().allowBypass)

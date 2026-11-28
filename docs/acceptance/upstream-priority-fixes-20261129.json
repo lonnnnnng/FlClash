@@ -1,0 +1,293 @@
+{
+  "date": "2026-11-29",
+  "status": "VERIFIED",
+  "productBase": "cc302b02c9c0f88e180e3e4dcd0a6f3df8b33307",
+  "coreBase": "d4877e3e734ecbaa49f6d40ff70f150fb593956b",
+  "upstreamFlutter": "deba70d80d2af509171f9c6465de9d14719f0399",
+  "upstreamCore": "fea29264f541cba170bb8b7dda84697aa1dbcc3b",
+  "scope": [
+    "system-http-proxy-bypass",
+    "ncsi-defaults-and-explicit-overrides",
+    "socks-domain-length",
+    "http-connect-buffer",
+    "ssh-write-failure-client-release",
+    "age-empty-provider-key"
+  ],
+  "go": {
+    "targeted": {
+      "log": "/Users/long/Documents/CodexProjects/clash-kotlin/acceptance-artifacts/upstream-fixes-20261129/go-targeted-green.jsonl",
+      "sha256": "36e00f557daaac7797dc0e4b8f7a8e57f920fee5363287f8a948863334e51c9a",
+      "topLevel": {
+        "pass": 7,
+        "fail": 0,
+        "skip": 0
+      },
+      "subtests": {
+        "pass": 268,
+        "fail": 0,
+        "skip": 0
+      },
+      "packages": {
+        "github.com/metacubex/mihomo/adapter/inbound": "pass",
+        "github.com/metacubex/mihomo/adapter/outbound": "pass",
+        "github.com/metacubex/mihomo/component/age": "pass",
+        "github.com/metacubex/mihomo/config": "pass"
+      }
+    },
+    "nested": {
+      "log": "/Users/long/Documents/CodexProjects/clash-kotlin/acceptance-artifacts/upstream-fixes-20261129/go-full-and-nested-race.jsonl",
+      "sha256": "f3de009a6063e376fe11e63ef89af5dda9e24f05dee72bb455916ea3f5e8f9f3",
+      "topLevel": {
+        "pass": 35,
+        "fail": 0,
+        "skip": 0
+      },
+      "subtests": {
+        "pass": 300,
+        "fail": 0,
+        "skip": 0
+      },
+      "packages": {
+        "github.com/metacubex/mihomo/component/age": "pass",
+        "github.com/metacubex/mihomo/hub/route": "pass",
+        "github.com/metacubex/mihomo/adapter/inbound": "pass",
+        "github.com/metacubex/mihomo/config": "pass",
+        "github.com/metacubex/mihomo/adapter/outbound": "pass",
+        "github.com/metacubex/mihomo/component/http": "pass",
+        "github.com/metacubex/mihomo/component/updater": "pass"
+      }
+    },
+    "parentFinal": {
+      "log": "/Users/long/Documents/CodexProjects/clash-kotlin/acceptance-artifacts/upstream-fixes-20261129/go-parent-race-final.jsonl",
+      "sha256": "7628afb5cb22705b214b7201639385ce63d300455950ac37c95f8810f83f172f",
+      "topLevel": {
+        "pass": 245,
+        "fail": 0,
+        "skip": 1
+      },
+      "subtests": {
+        "pass": 95,
+        "fail": 0,
+        "skip": 0
+      },
+      "packages": {
+        "core/cmd/core": "skip",
+        "core": "pass"
+      }
+    },
+    "initialFullFailure": {
+      "test": "TestFilterPresetsMatchTheirNamesOnly",
+      "reason": "test read removed ../lib/models/config.dart",
+      "correction": "Retained the eleven regexp2 pattern fixtures and name samples; removed runtime dependency on Flutter source"
+    },
+    "baselineRedLogs": [
+      {
+        "file": "go-baseline-red.jsonl",
+        "sha256": "c4eeb0dbaa982e10e7df819fa24a19e70e3e3d1fff1766e920dbde58eeb42111"
+      },
+      {
+        "file": "ssh-baseline-red.jsonl",
+        "sha256": "00ab2af40429e90f15f9bdea8a4e8add8afafb6f16807698def96e3fbcc54920"
+      },
+      {
+        "file": "ssh-baseline-bounded-red.jsonl",
+        "sha256": "9593bdead5ed200d2228ef9460e053f24ebce78c90ca53505f18550300e5bd47"
+      }
+    ],
+    "preCommitRecheck": {
+      "topLevel": {
+        "pass": 35,
+        "fail": 0,
+        "skip": 0
+      },
+      "subtests": {
+        "pass": 300,
+        "fail": 0,
+        "skip": 0
+      },
+      "packages": {
+        "github.com/metacubex/mihomo/adapter/inbound": "pass",
+        "github.com/metacubex/mihomo/adapter/outbound": "pass",
+        "github.com/metacubex/mihomo/component/age": "pass",
+        "github.com/metacubex/mihomo/config": "pass",
+        "github.com/metacubex/mihomo/component/http": "pass",
+        "github.com/metacubex/mihomo/hub/route": "pass",
+        "github.com/metacubex/mihomo/component/updater": "pass"
+      },
+      "log": "/Users/long/Documents/CodexProjects/clash-kotlin/acceptance-artifacts/upstream-fixes-20261129/verification/go-nested-race-recheck.jsonl",
+      "sha256": "c6313e35cf54793b6ceed7ee875c800bf72254e3b7217f823df5660ff038a77d"
+    }
+  },
+  "android": {
+    "gradlePassed": true,
+    "log": "/Users/long/Documents/CodexProjects/clash-kotlin/acceptance-artifacts/upstream-fixes-20261129/android-build-tests-lint.log",
+    "logSha256": "4f40b7253332524d39d9ca941348be675207bb23ecb765c785bedcc5a48a59b1",
+    "jvm": {
+      "app": {
+        "tests": 632,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "service": {
+        "tests": 234,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "core": {
+        "tests": 39,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "common": {
+        "tests": 34,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      }
+    },
+    "jvmTotal": 939,
+    "lint": {
+      "debug": {
+        "counts": {
+          "Warning": 12,
+          "Hint": 1
+        },
+        "sha256": "30917650d5bfe946ef66ca9b008b0c4986ea141be355b4458fb01a3a48d173c1"
+      },
+      "release": {
+        "counts": {
+          "Warning": 12,
+          "Hint": 1
+        },
+        "sha256": "30917650d5bfe946ef66ca9b008b0c4986ea141be355b4458fb01a3a48d173c1"
+      }
+    },
+    "apks": {
+      "debug": {
+        "path": "/Users/long/Documents/CodexProjects/clash-kotlin/FlClash/android/app/build/outputs/apk/debug/app-debug.apk",
+        "bytes": 81128008,
+        "sha256": "3ab24d7507336fdacbd3d7f821dc2bdf39a7056160e91fe7ed019049690363fe",
+        "installed": false
+      },
+      "release": {
+        "path": "/Users/long/Documents/CodexProjects/clash-kotlin/FlClash/android/app/build/outputs/apk/release/app-release-unsigned.apk",
+        "bytes": 49594709,
+        "sha256": "ba092cecd3f6f6e25255a83a2617018d3ac80d03b669ca2f43ec9c279f8a4366",
+        "installed": false
+      }
+    },
+    "releaseMlkitRegistrarGate": {
+      "passed": true,
+      "registrars": 3
+    },
+    "bilingualResources": {
+      "passed": true,
+      "pairs": 2182
+    },
+    "deviceVerification": {
+      "device": {
+        "serial": "wsvwypiz7xwslvl7",
+        "model": "Redmi Note 8 Pro",
+        "sdk": "36",
+        "apks": {
+          "app": {
+            "path": "/Users/long/Documents/CodexProjects/clash-kotlin/FlClash/android/app/build/outputs/apk/motionBenchmark/app-motionBenchmark.apk",
+            "bytes": 67558393,
+            "sha256": "a391d3e85c6d49c1578311f36d997c780bf0f4af3f125070813b7c98ee0f7449",
+            "installedSha256": "a391d3e85c6d49c1578311f36d997c780bf0f4af3f125070813b7c98ee0f7449"
+          },
+          "test": {
+            "path": "/Users/long/Documents/CodexProjects/clash-kotlin/FlClash/android/app/build/outputs/apk/androidTest/motionBenchmark/app-motionBenchmark-androidTest.apk",
+            "bytes": 3367047,
+            "sha256": "1a3e1e5981306bc633ae968f03578f7811ef107d6cd0c3845b622d3347764a50",
+            "installedSha256": "1a3e1e5981306bc633ae968f03578f7811ef107d6cd0c3845b622d3347764a50"
+          }
+        },
+        "servicesStopped": true,
+        "testOwnedPackagesRemoved": true
+      },
+      "case": "UpstreamNetworkDefaultsInstrumentedTest#legacyDefaultsPersistWithoutChangingInheritanceOrCustomEntries",
+      "passed": true,
+      "tests": 1,
+      "failures": 0,
+      "elapsedSeconds": 0.048,
+      "scope": [
+        "real SharedPreferences read/write/recreate-store",
+        "137-entry roundtrip",
+        "Android ProxyInfo construction",
+        "NCSI correction and custom order",
+        "DNS null/empty inheritance",
+        "exact preference keys restored",
+        "empty profiles/null selection/STOPPED"
+      ],
+      "log": "/Users/long/Documents/CodexProjects/clash-kotlin/acceptance-artifacts/upstream-fixes-20261129/verification/redmi-storage-instrumentation.log",
+      "sha256": "b19642a1c562d7fbcef8fce02e01229e882ee5635bd24a58ef67e62fadb4ebea"
+    },
+    "motionVerificationBuild": {
+      "passed": true,
+      "log": "/Users/long/Documents/CodexProjects/clash-kotlin/acceptance-artifacts/upstream-fixes-20261129/verification/android-motion-build.log",
+      "sha256": "3e25841e18277f2895f14411060b712c022847c21efa89e002fc1280910e2402",
+      "lint": {
+        "Warning": 12,
+        "Hint": 1
+      }
+    }
+  },
+  "sourceHashes": {
+    "main": {
+      "android/app/src/main/kotlin/com/lonnnnnng/flclash/data/ApplicationSettingsBackup.kt": "a80d3abcff531ea85c7e94fd18ce357d1d029215f856bf7f080ac771bcf6dbc5",
+      "android/app/src/main/kotlin/com/lonnnnnng/flclash/ui/GlobalDnsSettingsPage.kt": "5923071acf9c43fb43ad7018158077073598ac4a19ef21377d409d26a056501b",
+      "android/common/src/main/java/com/lonnnnnng/flclash/common/AppTextCatalog.kt": "eba58ffde047a0c899b9ce92f7dd94343b34313d296423c7831f5b848ad379a9",
+      "android/common/src/main/res/values-zh/app_text.xml": "5d5ecedc76301af47671b52b7b7ecccd4e84f07a71954ef1b7351379a2eaf6d3",
+      "android/common/src/main/res/values/app_text.xml": "be656deacbdeaee146fb9d03c34668228ab8d527af7505232979da37bd64ad25",
+      "android/service/src/main/java/com/lonnnnnng/flclash/service/GlobalDnsSettings.kt": "45847a1550f0354982236395640fa1d0b840f9bdb64e19ed684bd15c9d8642a7",
+      "android/service/src/main/java/com/lonnnnnng/flclash/service/NetworkSettings.kt": "420dcd15e346f638704896df117146d7236e1e97587a28a502729e428839bb90",
+      "android/service/src/main/java/com/lonnnnnng/flclash/service/ProfileProviderOverrides.kt": "9fa345df91c1e4c25df05da9e6906913763f26657b6244da7de116a7b8e85dd8",
+      "android/tests/app/ApplicationSettingsBackupTest.kt": "d9cd6652ebaa5ea608c59ab2a00cc24a0096c9e2df72576cacfed66d19f18774",
+      "android/tests/service/GlobalDnsSettingsTest.kt": "3118bd0939df0d82daa06e5282c8be3fa8cd47087e9b14d10be0c2a6b6660fd5",
+      "android/tests/service/NetworkSettingsTest.kt": "fc209fb31a6afc8415d09553bb0fabd52b7b3ee5ddace2e2c96ba74eabc9c617",
+      "core/filter_test.go": "2f79220a61131e378b0f9bf571100dbc5d73efec081d83c098185e6473bac68d",
+      "android/service/src/main/java/com/lonnnnnng/flclash/service/NetworkDefaultCorrections.kt": "3211c963f764713ab22288bc85b903a5214b27e22491faa77e43dd572496cc14",
+      "android/tests/instrumented/UpstreamNetworkDefaultsInstrumentedTest.kt": "6f76eb9b3d1385294ca4b62362cf3276f60d62fbe21ab18e79f1a9e1ed977c34"
+    },
+    "core": {
+      "adapter/inbound/util.go": "2d44ffdcd559e9d84f630b9d839091a0ebad498af35f9e9836f7b42c1cc540c3",
+      "adapter/outbound/http.go": "3c5258f17285ff520a49f2114c6e137f1e1b8a02c452d0a5c74830b4653deb02",
+      "adapter/outbound/ssh.go": "5e58719b94c3e56c5f39317fc7e14fdab3bb0baef2b4bee3ff65d706f40352eb",
+      "component/age/age.go": "a8edb0507834af424b4997fb82d136d22514aeeee8aec7faf2bffd48ceccd8a8",
+      "config/config.go": "73cb290136e512c0aa5609bb7b087b07f6be7926468f6429612d4d542fda1abc",
+      "adapter/inbound/util_test.go": "79e64308e32f511f597496e3c975ff4c6cccec23ae8430adb7e653aa1ee89432",
+      "adapter/outbound/http_connect_test.go": "95310e089833fbc578946716b6d20e545fad445c2b861a7a755a0894c56cfdfb",
+      "adapter/outbound/ssh_write_failure_test.go": "9699109c83f86bfc2a5bdeb2052afbbebf10e787dba7806ed63147abd8f7409e",
+      "component/age/empty_key_test.go": "3f9484ae62425bb6e6dcd1c642c14dd7ec8b9ba3ac8513d16321ed6b64ea64db",
+      "config/ncsi_defaults_test.go": "c2fb6b7773a9478f51e288fe836259f0278d7ef5b14d022282f59f8190edff10"
+    }
+  },
+  "unchanged": [
+    "go.mod/go.sum in both modules",
+    "local preflight/Geo/controller/diagnostic/network-reset fixes",
+    "real subscription and profile source files"
+  ],
+  "notVerified": [
+    "protocol Internet compatibility",
+    "Android core/VPN real-traffic regression for these protocol branches"
+  ],
+  "remainingOrdered": [
+    "service-check backoff and service-observed exit IP",
+    "proxy list identity/notifications/routes performance",
+    "failed and closed requests/rule index/DNS linkage"
+  ],
+  "committed": true,
+  "released": false,
+  "coreCommit": "a21457eee86c81e891f2cd25419971833efa66d2",
+  "coreRemoteVerified": true,
+  "mainCommit": "containing commit on kotlin",
+  "review": {
+    "independentCodeReviews": 2,
+    "blockingFindings": 0,
+    "previousProductionSourceAndApkHashesVerified": true
+  }
+}

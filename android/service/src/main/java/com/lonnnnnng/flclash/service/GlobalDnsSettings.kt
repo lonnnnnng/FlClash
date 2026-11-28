@@ -6,6 +6,7 @@ import com.google.gson.JsonParser
 
 /** 作者 long：全局页仅保存 Flutter 普通配置允许的字段覆盖；CUSTOM 继续使用自己的 DNS，移除字段恢复继承。 */
 object GlobalDnsSettings {
+    val defaultFakeIpFilter = listOf("dns.msftncsi.com", "www.msftncsi.com", "www.msftconnecttest.com")
     val booleanKeys = setOf("ipv6", "use-hosts", "use-system-hosts", "respect-rules", "prefer-h3")
     val keys = listOf("listen", "use-hosts", "use-system-hosts", "ipv6", "respect-rules", "prefer-h3", "cache-algorithm", "enhanced-mode", "fake-ip-filter", "fake-ip-filter-mode",
         "default-nameserver", "nameserver", "fallback", "proxy-server-nameserver", "direct-nameserver")
@@ -22,7 +23,7 @@ object GlobalDnsSettings {
             require(list.size() <= 4096) { "列表最多 4096 项" }
             require(list.all { it.asString.isNotBlank() && it.asString.length <= 4096 && it.asString.none(Char::isISOControl) }) { "列表每行填写一个有效值" }
         } }
-        return value
+        return value.copy(fakeIpFilter = value.fakeIpFilter?.let(::correctLegacyNcsiHosts))
     }
 
     fun apply(yaml: String, value: ProfileDnsOverrides): String {

@@ -22,11 +22,13 @@ data class ApplicationSettingsBackup(
 object ApplicationSettingsBackupCodec {
     private val gson = GsonBuilder().serializeNulls().create()
     fun encode(value: ApplicationSettingsBackup): String {
-        value.general.validated(); value.network.validated(); GlobalDnsSettings.validate(value.dns)
+        value.general.validated()
+        val network = value.network.validated()
+        val dns = GlobalDnsSettings.validate(value.dns)
         value.onDemandSsids?.let(OnDemandSettings::validate)
         return JsonObject().apply {
-            add("general", gson.toJsonTree(value.general)); add("network", gson.toJsonTree(value.network))
-            add("dns", value.dns.toJson()); addProperty("vpnEnabled", value.vpnEnabled); add("allowLan", gson.toJsonTree(value.allowLan))
+            add("general", gson.toJsonTree(value.general)); add("network", gson.toJsonTree(network))
+            add("dns", dns.toJson()); addProperty("vpnEnabled", value.vpnEnabled); add("allowLan", gson.toJsonTree(value.allowLan))
             addProperty("restoreStrategy", value.restoreStrategy.name)
             value.onDemandSsids?.let { add("onDemandSsids", gson.toJsonTree(it)) }
         }.toString()

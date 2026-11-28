@@ -115,7 +115,7 @@ data class ProfileDnsOverrides(
         defaultNameserver?.let { addStringArray("default-nameserver", it) }
         proxyServerNameserver?.let { addStringArray("proxy-server-nameserver", it) }
         directNameserver?.let { addStringArray("direct-nameserver", it) }
-        fakeIpFilter?.let { addStringArray("fake-ip-filter", it) }
+        fakeIpFilter?.let { addStringArray("fake-ip-filter", correctLegacyNcsiHosts(it)) }
         fakeIpFilterMode?.let { addProperty("fake-ip-filter-mode", it) }
         cacheAlgorithm?.let { addProperty("cache-algorithm", it) }
     }
@@ -137,7 +137,7 @@ data class ProfileDnsOverrides(
             defaultNameserver = json.optStringListOrNull("default-nameserver"),
             proxyServerNameserver = json.optStringListOrNull("proxy-server-nameserver"),
             directNameserver = json.optStringListOrNull("direct-nameserver"),
-            fakeIpFilter = json.optStringListOrNull("fake-ip-filter"),
+            fakeIpFilter = json.optStringListOrNull("fake-ip-filter")?.let(::correctLegacyNcsiHosts),
             fakeIpFilterMode = json.optStringOrNull("fake-ip-filter-mode"),
             cacheAlgorithm = json.optStringOrNull("cache-algorithm"),
         )

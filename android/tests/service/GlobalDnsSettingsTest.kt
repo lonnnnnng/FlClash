@@ -5,6 +5,20 @@ import org.junit.Assert.*
 import org.junit.Test
 
 class GlobalDnsSettingsTest {
+    @Test fun legacyNcsiCorrectionKeepsExplicitEmptyAndUserEntries() {
+        val original = ProfileDnsOverrides(fakeIpFilter = listOf("custom.invalid", "dns.msftnsci.com", "dns.msftncsi.com",
+            "www.msftnsci.com", "custom.invalid", "172.2*"), nameserver = listOf("dns.msftnsci.com"))
+        val expected = original.copy(fakeIpFilter = listOf("custom.invalid", "dns.msftncsi.com", "www.msftncsi.com", "custom.invalid", "172.2*"))
+        assertEquals(expected, GlobalDnsSettings.validate(original))
+        val oldJson = JsonParser.parseString("""{"fake-ip-filter":["custom.invalid","dns.msftnsci.com","dns.msftncsi.com","www.msftnsci.com","custom.invalid","172.2*"],"nameserver":["dns.msftnsci.com"]}""").asJsonObject
+        assertEquals(expected, ProfileDnsOverrides.fromJson(oldJson))
+        assertEquals(expected, ProfileDnsOverrides.fromJson(original.toJson()))
+        assertEquals(expected, GlobalDnsSettings.validate(expected))
+        assertNull(GlobalDnsSettings.validate(ProfileDnsOverrides()).fakeIpFilter)
+        assertEquals(emptyList<String>(), GlobalDnsSettings.validate(ProfileDnsOverrides(fakeIpFilter = emptyList())).fakeIpFilter)
+        assertEquals(listOf("dns.msftncsi.com", "www.msftncsi.com", "www.msftconnecttest.com"), GlobalDnsSettings.defaultFakeIpFilter)
+    }
+
     @Test fun explicitEmptyAndFalseRoundTripWithoutBecomingInheritance() {
         val value = ProfileDnsOverrides(listen = "", ipv6 = false, nameserver = emptyList(), fakeIpFilterMode = "rule")
         assertEquals(value, ProfileDnsOverrides.fromJson(value.toJson()))

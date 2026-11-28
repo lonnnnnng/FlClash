@@ -15,6 +15,11 @@
 | KCORE-005 | Android下载器强制Connection:close触发当前代理链响应尾段截断，取消限制后还需回收私有连接池 | Mihomo `component/http` | 已修，核心提交 `20bc0fc4`；旧网络根因未确认，后续恢复能力见KCORE-006 |
 | KCORE-006 | Geo单次下载将TLS/网关/截断等瞬断直接结束为最终失败，缺少有界恢复 | Mihomo `component/updater` | 已修，核心提交 `464552e4`；恢复能力、Redmi当前网络多出口和正式更新闭环，旧网络因果与长期稳定性单列 |
 | KCORE-007 | CA文件可读但无有效PEM时返回空信任池与nil错误 | Mihomo `component/ca` | 已修，核心`5fd3564f`；原始overlay红灯、Go正反例/race及Redmi同源有效/坏PEM通过 |
+| KNET-001 | 系统HTTP代理绕过误含公网172.2*，NCSI默认域名拼写错误 | Kotlin网络默认／DNS覆盖与Mihomo默认 | 已修并随本组提交；JVM／Go回归与Redmi真实存储1/1通过，协议实网另列 |
+| KCORE-012 | SOCKS域名长度在byte上计算，端口偏移溢出或切片panic | Mihomo `adapter/inbound` | 已移植上游`6780eeeb`并完成红绿／race；核心`a21457ee`已推送 |
+| KCORE-013 | CONNECT握手reader预读的目标首包丢失 | Mihomo `adapter/outbound/http.go` | 已移植上游`69c16319`并完成红绿／race；核心`a21457ee`已推送 |
+| KCORE-014 | SSH底层写失败未关读端，失效共享客户端无法释放 | Mihomo `adapter/outbound/ssh.go` | 已移植上游`ca8d7c41`，真实本地SSH故障注入／重连race通过；核心`a21457ee`已推送 |
+| KCORE-015 | Provider空age key使有效全局key无法尝试 | Mihomo `component/age` | 已移植上游`c3bdf779`并完成正反例红绿／race；核心`a21457ee`已推送 |
 | KUI-039 | CUSTOM投影仅看组成员，遗漏规则目标/Dialer节点 | Kotlin配置投影 | 已修并新增JVM回归；Redmi稳定引用导入通过，规则目标真实流量仍待扩展；见[溯源](custom-rule-target-projection-defect.md) |
 | KREL-002 | ML Kit注册器无参构造器被R8删除，正式包打开扫码页崩溃 | Kotlin Release打包／依赖consumer rules | 已修并在Redmi签名R8包验证；见[溯源](release-mlkit-registrar-defect.md)，非Mihomo缺陷 |
 
@@ -101,6 +106,15 @@
 - 原红测声明4字节、只给0/2字节后EOF时错误返回nil；修正后原读取错误保留、握手读者不释放，完整头后的业务载荷仍保留。普通/缓冲读写和零载荷诊断回归通过。
 - 固定修复`d43bbd751fe5eb95a599a6211423f645269ba57d`已推自有fork；Go双层race/Android检查和Redmi最终包通过构建门禁，网络5/8明确未全绿。真实失败尚未完成响应头，不能把该独立缺陷当成TLS超时根因。
 - 只随chen08209/Clash.Meta:FlClash同步，等价返回错误且同一红绿回归通过后才撤销本地补丁，见[专页](vless-response-addon-defect.md)及[证据](acceptance/protocol-stage-redmi-20261111.json)。
+
+## 2026-11-29：KNET-001、KCORE-012～015来源与撤销条件
+
+- 固定产品起点：Kotlin `cc302b02`、核心 `d4877e3e`。唯一核心上游固定 `chen08209/Clash.Meta:FlClash` 的 `fea29264`，不直接取官方分支。Flutter只参考 `80cc61b0` 的精确默认值纠正，未合入Flutter提交。
+- 原始位置及补丁：KNET-001为 `NetworkSettings.DEFAULT_BYPASS_DOMAINS`、`GlobalDnsSettingsPage.dnsDefault` 与 `config.DefaultRawConfig`；KCORE-012为 `parseSocksAddr`，KCORE-013为 `Http.StreamConnContext/shakeHandContext`，KCORE-014为 `Ssh.connect`，KCORE-015为 `age.DecryptBytes`。完整上游SHA、源码修改与边界见[本组同步记录](upstream-priority-fixes-20261129.md)。
+- 失败证据：原核心SOCKS253端口错误／254切片panic；CONNECT合并首包丢失；age空key报no identities found；NCSI默认错字。真实SSH握手后注入写失败，旧SendRequest和Wait挂起；首轮SIGQUIT线程栈与修正测试超时后的有界红灯独立保留。修复后同用例及嵌套受影响包race通过。
+- Kotlin修正只作用于网络元数据与DNS显式覆盖，null／空列表不变，用户其他条目保留；128项旧绕过列表展开最多净增9项，新上限137并覆盖二次保存。订阅源正文不回写；这是系统HTTP代理绕过，不恢复已删除的订阅HTTP域名白名单。
+- 本地承重补丁保持：SSH继续用 `preflight.ReadFile`，只读预检／Geo重试和进度／控制器／诊断／网络重置均不撤销。未更改依赖或扩大协议范围；核心修复`a21457eee86c81e891f2cd25419971833efa66d2`已推送自有fork并回读验证，主仓固定该gitlink。
+- 撤销条件：与唯一上游对应实现语义等价且同一正反例／race通过后，才整理重复补丁。不得因修复这些独立源码缺陷而认定历史网络TLS失败具有同一根因。Redmi独立包真实偏好往返／Android代理参数1/1通过且原键恢复；协议实网未新验。结果与原始日志索引见[验收摘要](acceptance/upstream-priority-fixes-20261129.json)。
 
 ## 未定因果调查：Always-on 首请求 TLS EOF
 

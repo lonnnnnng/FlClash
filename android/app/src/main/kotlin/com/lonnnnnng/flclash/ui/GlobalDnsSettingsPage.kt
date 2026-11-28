@@ -37,7 +37,7 @@ private fun dnsDefault(key: String): String = when (key) {
     "fake-ip-filter-mode" -> "blacklist"
     "default-nameserver" -> "114.114.114.114\n223.5.5.5\n8.8.8.8\n1.0.0.1"
     "nameserver" -> "https://doh.pub/dns-query\ntls://223.5.5.5:853"
-    "fake-ip-filter" -> "dns.msftnsci.com\nwww.msftnsci.com\nwww.msftconnecttest.com"
+    "fake-ip-filter" -> GlobalDnsSettings.defaultFakeIpFilter.joinToString("\n")
     else -> ""
 }
 internal fun JsonElement.dnsText(): String = if (isJsonArray) asJsonArray.joinToString("\n") { it.asString } else asString

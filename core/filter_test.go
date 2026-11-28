@@ -1,9 +1,6 @@
 package core
 
 import (
-	"os"
-	"regexp"
-	"strings"
 	"testing"
 
 	"github.com/dlclark/regexp2"
@@ -25,32 +22,7 @@ func TestValidateFiltersReadsEachBacktickPart(t *testing.T) {
 	}
 }
 
-var presetEntry = regexp.MustCompile(`Filter\(\s*label:\s*'([^']*)',\s*regex:\s*((?:r'[^']*'\s*)+),?\s*\)`)
-var rawString = regexp.MustCompile(`r'([^']*)'`)
-
-func filterPresets(t *testing.T) map[string]string {
-	t.Helper()
-	source, err := os.ReadFile("../lib/models/config.dart")
-	if err != nil {
-		t.Fatal(err)
-	}
-	_, body, _ := strings.Cut(string(source), "const defaultFilters = [")
-	body, _, _ = strings.Cut(body, "\n];")
-	presets := map[string]string{}
-	for _, entry := range presetEntry.FindAllStringSubmatch(body, -1) {
-		var pattern strings.Builder
-		for _, part := range rawString.FindAllStringSubmatch(entry[2], -1) {
-			pattern.WriteString(part[1])
-		}
-		presets[entry[1]] = pattern.String()
-	}
-	if len(presets) == 0 {
-		t.Fatal("found no presets; the parser lost track of defaultFilters")
-	}
-	return presets
-}
-
-func TestFilterPresetsMatchTheirNamesOnly(t *testing.T) {
+func TestValidateFilterPatternsMatchTheirSampleNames(t *testing.T) {
 	matches := map[string][]string{
 		"Hong Kong":         {"🇭🇰 HK 01", "香港 IPLC", "Hong Kong-02"},
 		"Taiwan":            {"🇹🇼 TW", "台湾 家宽", "Taiwan 03"},
@@ -73,13 +45,26 @@ func TestFilterPresetsMatchTheirNamesOnly(t *testing.T) {
 		"Traffic Reset":     {"香港 01", "US Reserved"},
 		"Website & Notices": {"香港 01", "US Montgomery", "Taiwan 01"},
 	}
-	presets := filterPresets(t)
+	// 作者 long：Kotlin预设由用户管理；固定样例只验证核心regexp2语义，不再读取已删除的Flutter运行源码。
+	patterns := map[string]string{
+		"Hong Kong":         "(?i)🇭🇰|港|(?<![a-z])hk(?![a-z])|hong\\s*kong",
+		"Taiwan":            "(?i)🇹🇼|台湾|台灣|台北|新北|彰化|(?<![a-z])tw(?![a-z])|taiwan",
+		"Japan":             "(?i)🇯🇵|日本|东京|東京|大阪|埼玉|(?<![a-z])jp(?![a-z])|japan|tokyo|osaka",
+		"Singapore":         "(?i)🇸🇬|新加坡|狮城|獅城|(?<![a-z])sg(?![a-z])|singapore",
+		"United States":     "(?i)🇺🇸|美国|美國|美西|美东|美東|洛杉矶|圣何塞|西雅图|硅谷|纽约|(?<![a-z])usa?(?![a-z])|united\\s*states",
+		"South Korea":       "(?i)🇰🇷|韩国|韓國|首尔|首爾|(?<![a-z])kr(?![a-z])|korea|seoul",
+		"United Kingdom":    "(?i)🇬🇧|英国|英國|伦敦|倫敦|(?<![a-z])(uk|gb)(?![a-z])|united\\s*kingdom|britain|london",
+		"Remaining Traffic": "(?i)剩余|剩餘|已用|流量\\s*[:：]|traffic|remaining",
+		"Expiry Date":       "(?i)到期|过期|過期|有效期|expir",
+		"Traffic Reset":     "(?i)重置|reset",
+		"Website & Notices": "(?i)官网|官網|网址|網址|域名|公告|套餐|客服|群组|群組|频道|頻道|website|telegram|(?<![a-z])tg(?![a-z])",
+	}
 	for name := range matches {
-		if _, ok := presets[name]; !ok {
-			t.Errorf("preset %s is gone from defaultFilters", name)
+		if _, ok := patterns[name]; !ok {
+			t.Errorf("preset %s is missing from test patterns", name)
 		}
 	}
-	for name, pattern := range presets {
+	for name, pattern := range patterns {
 		if _, ok := matches[name]; !ok {
 			t.Errorf("preset %s has no sample names here", name)
 			continue

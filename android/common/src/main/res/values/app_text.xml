@@ -2047,7 +2047,7 @@
     <string name="text_f0b02d6c5fa6" formatted="false">"A resource with this name already exists"</string>
     <string name="text_f0b821647597" formatted="false">"Unsupported rule type: {0}"</string>
     <string name="text_f1039b16b7fe" formatted="false">"Script saved, but the current profile could not be applied. Fix the script in the script library or retry from Profiles."</string>
-    <string name="text_f112bc6039d0" formatted="false">"You can add up to 128 bypass domains"</string>
+    <string name="text_f112bc6039d0" formatted="false">"You can add up to 137 bypass domains"</string>
     <string name="text_f118c694699c" formatted="false">"Could not remove the temporary core profile file"</string>
     <string name="text_f1655a1c5872" formatted="false">"Provider no longer exists. Refresh the list."</string>
     <string name="text_f165d22fa441" formatted="false">"WebDAV server temporarily unavailable. Try again later."</string>

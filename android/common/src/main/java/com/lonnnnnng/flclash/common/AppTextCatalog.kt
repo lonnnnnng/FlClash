@@ -2153,7 +2153,7 @@ internal object AppTextCatalog {
         "资源名称已经存在" to R.string.text_f0b02d6c5fa6,
         "不支持的规则类型：{0}" to R.string.text_f0b821647597,
         "脚本已保存，但当前配置应用失败，请在脚本库修正或在配置页重试应用" to R.string.text_f1039b16b7fe,
-        "绕过域名最多 128 项" to R.string.text_f112bc6039d0,
+        "绕过域名最多 137 项" to R.string.text_f112bc6039d0,
         "无法清理核心配置临时文件" to R.string.text_f118c694699c,
         "Provider 已不存在，请刷新列表" to R.string.text_f1655a1c5872,
         "WebDAV 服务器暂时不可用，请稍后重试" to R.string.text_f165d22fa441,

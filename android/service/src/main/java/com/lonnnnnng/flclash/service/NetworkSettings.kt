@@ -25,7 +25,9 @@ data class NetworkSettings(
         require(stack in listOf("gvisor", "system", "mixed", "mips")) { "请选择有效的协议栈" }
         require(mtu in 1280..65535) { "MTU 必须介于 1280 和 65535" }
         require(congestionController in listOf("cubic", "reno", "bbr", "bbr3")) { "请选择有效的拥塞控制算法" }
-        require(bypassDomain.size <= 128) { "绕过域名最多 128 项" }
+        // 作者 long：旧128项列表展开私网段会增加9项；预留相同容量，避免纠正后再次保存反而超限。
+        val correctedBypass = correctLegacyBypassDomains(bypassDomain).distinct()
+        require(bypassDomain.size <= 137 && correctedBypass.size <= 137) { "绕过域名最多 137 项" }
         require(bypassDomain.all { it.isNotBlank() && it.length <= 253 && it.all { c -> c.isLetterOrDigit() || c in ".-_*" } }) {
             "绕过域名只能包含域名、IP 或通配符，每项最多 253 字符"
         }
@@ -33,13 +35,13 @@ data class NetworkSettings(
             require(routes.size <= 256) { "路由地址最多 256 项" }
             routes.forEach(::parseNetworkCidr)
         }
-        return copy(bypassDomain = bypassDomain.distinct(), routeAddress = routeAddress.distinct(), routeExcludeAddress = routeExcludeAddress.distinct())
+        return copy(bypassDomain = correctedBypass, routeAddress = routeAddress.distinct(), routeExcludeAddress = routeExcludeAddress.distinct())
     }
 
     companion object {
         val DEFAULT_BYPASS_DOMAINS = listOf("*zhihu.com", "*zhimg.com", "*jd.com", "100ime-iat-api.xfyun.cn",
             "*360buyimg.com", "localhost", "*.local", "127.*", "10.*", "172.16.*", "172.17.*", "172.18.*",
-            "172.19.*", "172.2*", "172.30.*", "172.31.*", "192.168.*")
+            "172.19.*") + private172Twenties + listOf("172.30.*", "172.31.*", "192.168.*")
         val PRIVATE_ROUTES = listOf("0.0.0.0/8", "10.0.0.0/8", "127.0.0.0/8", "169.254.0.0/16",
             "172.16.0.0/12", "192.168.0.0/16", "224.0.0.0/4", "255.255.255.255/32", "fc00::/7", "fe80::/10", "ff00::/8")
     }

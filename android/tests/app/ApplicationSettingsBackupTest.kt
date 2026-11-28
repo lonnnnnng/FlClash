@@ -6,6 +6,23 @@ import org.junit.Assert.*
 import org.junit.Test
 
 class ApplicationSettingsBackupTest {
+    @Test fun settingsBackupUsesCorrectedDefaultsAndDecodesOldEntriesWithoutChangingOtherFields() {
+        val old = ApplicationSettingsBackup(network = NetworkSettings(bypassDomain = listOf("custom.invalid", "172.2*")),
+            dns = ProfileDnsOverrides(fakeIpFilter = listOf("dns.msftnsci.com", "keep.invalid"), nameserver = emptyList()))
+        val encoded = ApplicationSettingsBackupCodec.encode(old)
+        val decoded = ApplicationSettingsBackupCodec.decode(encoded)
+        assertFalse(decoded.network.bypassDomain.contains("172.2*"))
+        assertTrue(decoded.network.bypassDomain.contains("172.29.*"))
+        assertEquals(listOf("dns.msftncsi.com", "keep.invalid"), decoded.dns.fakeIpFilter)
+        assertEquals(emptyList<String>(), decoded.dns.nameserver)
+        assertFalse(encoded.contains("msftnsci"))
+        val legacy = JsonParser.parseString(encoded).asJsonObject.apply {
+            getAsJsonObject("network").add("bypassDomain", com.google.gson.Gson().toJsonTree(old.network.bypassDomain))
+            getAsJsonObject("dns").add("fake-ip-filter", com.google.gson.Gson().toJsonTree(old.dns.fakeIpFilter))
+        }
+        assertEquals(decoded, ApplicationSettingsBackupCodec.decode(legacy.toString()))
+    }
+
     @Test fun ssidBackupDistinguishesLegacyMissingFromExplicitClearAndRejectsMalformedNames() {
         val legacy = ApplicationSettingsBackupCodec.encode(ApplicationSettingsBackup())
         assertNull(ApplicationSettingsBackupCodec.decode(legacy).onDemandSsids)
