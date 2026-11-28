@@ -1,0 +1,100 @@
+{
+  "version": "0.1.24",
+  "versionCode": 1024,
+  "tag": "kclash-v0.1.24",
+  "sourceCommit": "0a57f71a1662782f94b95790d519fc33eee42b2d",
+  "remoteTagCommit": "0a57f71a1662782f94b95790d519fc33eee42b2d",
+  "coreCommit": "a21457eee86c81e891f2cd25419971833efa66d2",
+  "release": {
+    "repository": "lonnnnnng/FlClash",
+    "url": "https://github.com/lonnnnnng/FlClash/releases/tag/kclash-v0.1.24",
+    "publishedAt": "2026-11-28T19:12:52Z",
+    "latest": true,
+    "draft": false,
+    "prerelease": false
+  },
+  "workflow": {
+    "runId": 46179073106,
+    "url": "https://github.com/lonnnnnng/FlClash/actions/runs/46179073106",
+    "attempt": 1,
+    "event": "push",
+    "conclusion": "success",
+    "durationSeconds": 613,
+    "steps": {
+      "Set up job": "success",
+      "Checkout": "success",
+      "Set up Java": "success",
+      "Set up Android SDK": "success",
+      "Install Android build tools": "success",
+      "Set up Gradle": "success",
+      "Resolve build version": "success",
+      "Configure KClash release signing": "success",
+      "Build signed arm64 Release APK": "success",
+      "Verify Release artifact": "success",
+      "Publish GitHub Release": "success",
+      "Remove runner signing material": "success",
+      "Post Set up Gradle": "success",
+      "Post Set up Java": "success",
+      "Post Checkout": "success",
+      "Complete job": "success"
+    }
+  },
+  "assets": {
+    "apk": {
+      "name": "KClash-0.1.24-android-arm64-v8a.apk",
+      "bytes": 49607513,
+      "sha256": "55e33297568254675642f14b024f657e1970448945cb133e2f51943944b99f10",
+      "githubDigestMatches": true,
+      "sha256SumsMatches": true
+    },
+    "sha256Sums": {
+      "sha256": "c3639a3514f38f92c2dbfe9dbcb4f9824082c9aebb8dbdfa6e411d602db6709d",
+      "githubDigestMatches": true
+    }
+  },
+  "apkVerification": {
+    "applicationId": "com.lonnnnnng.flclash",
+    "versionName": "0.1.24",
+    "versionCode": 1024,
+    "minSdk": 24,
+    "targetSdk": 37,
+    "abi": [
+      "arm64-v8a"
+    ],
+    "debuggable": false,
+    "signatureSchemeV2": true,
+    "signerCertificateSha256": "3d6cf8aab47ed321b7ca4b3c85960c63168d57ca9f35bd03e739c815444c0f49",
+    "existingSigningIdentityPreserved": true,
+    "mlKitRegistrarGate": "3/3 passed on downloaded APK and CI",
+    "yamlR8MappingGate": "passed in CI",
+    "downloadedAndVerified": true
+  },
+  "localPreflight": {
+    "scope": "Release preparation changed only version defaults, two README filenames and release notes; accepted feature source hashes preserved",
+    "featureAcceptance": [
+      "dns-sniffer-nonempty-route-poco-20261129.json",
+      "upstream-priority-fixes-20261129.json"
+    ],
+    "uiAppMotionJvm": 632,
+    "uiDeviceTests": 14,
+    "uiImages": 37,
+    "featureBuilds": "Accepted Motion/Test and unsigned Release-R8 with two Lint reports; CI rebuilt signed0.1.24",
+    "releaseInstalledOnPhone": false
+  },
+  "scope": [
+    "DNS/Sniffer nonempty layout and real MainActivity regressions",
+    "System HTTP proxy bypass ranges and NCSI defaults",
+    "SOCKS domain length, CONNECT buffered input, SSH write-failure cleanup, age empty identity fallback"
+  ],
+  "limits": [
+    "Full Flutter nonempty continuous route still waits for user disclaimer acknowledgement",
+    "Menu discarded producer, GPU/fence attribution and stable overall performance benefit remain incomplete",
+    "Latency A/B/A remains an independent functional retest",
+    "Protocol fixes have local Go regression/race evidence; no new protocol Internet acceptance claimed"
+  ],
+  "installation": {
+    "performed": false,
+    "device": null
+  },
+  "localArtifacts": "../../../acceptance-artifacts/release-0.1.24-20261129/"
+}

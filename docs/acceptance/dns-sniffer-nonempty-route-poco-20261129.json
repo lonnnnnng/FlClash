@@ -462,9 +462,10 @@
     }
   },
   "delivery": {
-    "localCommit": "contains_this_record",
-    "pushed": false,
-    "released": false,
-    "publicVersionUnchanged": "0.1.23"
+    "localCommit": "254262434ef2832ffbf71b12481840bd17a86cf7",
+    "pushed": true,
+    "released": true,
+    "publicVersion": "0.1.24",
+    "releaseEvidence": "release-0.1.24-20261129.json"
   }
 }
