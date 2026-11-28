@@ -19,6 +19,50 @@ import org.junit.Test
 class GlobalSettingsInstrumentedTest {
     @get:Rule val compose = createComposeRule()
 
+    @Test fun dnsSectionFooterStaysBeforeFakeIpAndNameserverInBothThemes() {
+        var dark by mutableStateOf(false)
+        compose.setContent { KClashTheme(darkTheme = dark) {
+            GlobalDnsSettingsPage(ProfileDnsOverrides(respectRules = false, fakeIpFilterMode = "blacklist", nameserver = listOf("1.1.1.1")),
+                false, false, {}, { _, _ -> error("布局核对不应提交") })
+        } }
+        for (theme in listOf(false, true)) {
+            compose.runOnIdle { dark = theme }
+            val footer = compose.onNodeWithTag("global_dns_options_footer").fetchSemanticsNode().boundsInRoot
+            val option = compose.onNodeWithTag("global_dns_respect-rules").fetchSemanticsNode().boundsInRoot
+            val fakeIp = compose.onNodeWithTag("global_dns_fake-ip-filter-mode").fetchSemanticsNode().boundsInRoot
+            assertTrue(footer.top >= option.bottom)
+            assertTrue(footer.bottom <= fakeIp.top)
+            capture("vis103_dns_section_footer_$theme")
+        }
+    }
+
+    @Test fun dnsListFooterScrollsWithRowsAndDirtyToolbarKeepsResetBeforeSave() {
+        var long by mutableStateOf(false)
+        compose.setContent { KClashTheme {
+            key(long) { GlobalDnsListEditor("nameserver", "Nameserver",
+                if (long) (1..40).map { "https://dns$it.invalid/dns-query" } else listOf("1.1.1.1"),
+                false, {}, { _, _ -> error("布局核对不应提交") }) }
+        } }
+        val row = compose.onNodeWithTag("global_dns_list_row_0").fetchSemanticsNode().boundsInRoot
+        val footer = compose.onNodeWithTag("global_dns_list_footer").fetchSemanticsNode().boundsInRoot
+        val density = InstrumentationRegistry.getInstrumentation().targetContext.resources.displayMetrics.density
+        assertTrue(footer.top >= row.bottom)
+        assertTrue(footer.top - row.bottom <= 20f * density)
+        compose.onNodeWithTag("global_dns_list_row_0").performClick()
+        compose.onNodeWithTag("more_list_entry_input").performTextReplacement("9.9.9.9")
+        compose.onNodeWithTag("more_list_entry_confirm").performClick()
+        val reset = compose.onNodeWithTag("global_dns_list_reset").fetchSemanticsNode().boundsInRoot
+        val save = compose.onNodeWithTag("global_dns_list_save").fetchSemanticsNode().boundsInRoot
+        assertTrue(reset.right <= save.left)
+        capture("vis103_dns_list_short")
+        compose.runOnIdle { long = true }
+        compose.onNodeWithTag("global_dns_list_footer").assertDoesNotExist()
+        compose.onNodeWithTag("global_dns_list_order_list").performScrollToNode(hasTestTag("global_dns_list_footer"))
+        compose.onNodeWithTag("global_dns_list_footer").assertIsDisplayed()
+        compose.onNodeWithTag("global_dns_list_row_39").assertIsDisplayed()
+        capture("vis103_dns_list_long_footer")
+    }
+
     @Test fun dnsSaveShowsProgressUntilCompletionCallback() {
         var saving by mutableStateOf(false)
         var settings by mutableStateOf(ProfileDnsOverrides(listen = "127.0.0.1:1053"))

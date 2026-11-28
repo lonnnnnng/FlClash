@@ -1,5 +1,7 @@
 # 域名嗅探页面、列表草稿与真实转场
 
+> **2026-11-29接续**：KUI-VIS-103已修非空父子说明与短列表，POCO真实MainActivity新增普通域名列表／重建／Room回读，最终组件12/12与DNS／Sniffer各1/1。完整Flutter隔离包仍等用户本人确认声明，完整同态路线未通过；本页以下均为具名历史切片。[当前实现与限制](dns-sniffer-nonempty-route-alignment.md)、[验收](acceptance/dns-sniffer-nonempty-route-poco-20261129.json)。
+
 ## 2026-11-25 KUI-VIS-101 有内容子页与连续路线接续（POCO）
 
 在当前源码快照的 POCO F2 Pro/API36 上重建独立 Motion/Test APK，真实 MainActivity 的 Sniffer 路线复跑2次，最终带截图批次1/1：配置→CUSTOM→更多→域名嗅探→HTTP→端口；输入两条端口，走搜索/IME、快速系统返回、目标关闭保存回执、YAML返回保存、退出重开和 Activity 重建。Room回读两条端口、`override-destination=false` 与 `enable=false`；正式配置行/正文、脚本、偏好和选择保持，临时行/正文被 finally 清除，核心保持STOPPED。最终12张1080×2400截图的全部分片、PNG签名、尺寸、字节数和SHA已核验并目视；单独86.508秒连续录屏只作为自然交互记录，不作帧率证据。

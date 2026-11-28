@@ -182,10 +182,12 @@ internal fun GlobalDnsSettingsPanel(settings: ProfileDnsOverrides, busy: Boolean
                                 color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = .5f))
                         }
                     }
+                    // 作者 long：说明属于选项分组，不能被后续Fake-IP和Nameserver隔开，避免用户误解其作用范围。
+                    if ("respect-rules" in existing) Text(tr("遵守规则使 DNS 连接遵守规则，需配置 Proxy Server Nameserver。"),
+                        Modifier.padding(horizontal = 16.dp, vertical = 8.dp).testTag("global_dns_options_footer"),
+                        style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
             }
-            if (fields.has("respect-rules")) Text(tr("遵守规则使 DNS 连接遵守规则，需配置 Proxy Server Nameserver。"),
-                Modifier.padding(horizontal = 16.dp, vertical = 8.dp), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
             Text(tr("添加的项会覆写所有 URL 和文件配置的 DNS，未添加的项沿用配置自身的设置。自定义配置的 DNS 在其内容中设置。"),
                 Modifier.padding(horizontal = 16.dp, vertical = 24.dp), color = MaterialTheme.colorScheme.onSurfaceVariant, style = MaterialTheme.typography.bodySmall)
             if (!topAdd) OutlinedButton({ addQuery = ""; adding = true }, enabled = !locked && fields.size() < GlobalDnsSettings.keys.size,

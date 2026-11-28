@@ -4,6 +4,7 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.material3.Text
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.*
@@ -17,6 +18,32 @@ import org.junit.Test
 /** 作者 long：规则资源排序覆盖保存失败后的草稿保持、跨帧拖动、取消和松手提交。 */
 class ResourceOrderInstrumentedTest {
     @get:Rule val compose = createComposeRule()
+
+    @Test fun visibleFooterNeverBecomesADragTargetOrBlocksRowReorder() {
+        val original = listOf("a", "b", "c").map { ResourceOrderItem(it, it, "") }
+        var rows by mutableStateOf(original)
+        var calls = 0
+        compose.setContent { KClashTheme {
+            ResourceOrderList(rows, false, "footer_order", { ids ->
+                calls++; rows = ids.map { id -> original.first { it.id == id } }
+            }, Modifier.fillMaxSize(), footer = { Text("列表说明", Modifier.testTag("footer_order_description")) })
+        } }
+        val list = compose.onNodeWithTag("footer_order_order_list")
+        val bounds = list.fetchSemanticsNode().boundsInRoot
+        val first = compose.onNodeWithTag("footer_order_order_a").fetchSemanticsNode().boundsInRoot
+        val second = compose.onNodeWithTag("footer_order_order_b").fetchSemanticsNode().boundsInRoot
+        compose.onNodeWithTag("footer_order_description").assertIsDisplayed()
+        list.performTouchInput {
+            down(Offset(first.center.x - bounds.left, first.center.y - bounds.top))
+            advanceEventTime(650)
+            moveTo(Offset(second.center.x - bounds.left, second.center.y - bounds.top), 300)
+            advanceEventTime(150); up()
+        }
+        compose.runOnIdle { assertEquals(1, calls); assertEquals(listOf("b", "a", "c"), rows.map { it.id }) }
+        val description = compose.onNodeWithTag("footer_order_description").fetchSemanticsNode().boundsInRoot
+        list.performTouchInput { down(Offset(description.center.x - bounds.left, description.center.y - bounds.top)); advanceEventTime(650); moveBy(Offset(0f, -40f), 200); up() }
+        compose.runOnIdle { assertEquals(1, calls) }
+    }
 
     @Test fun ruleResourcesSortInBothThemesAndRetainOrderOnSaveFailure() {
         assertPortraitDefaultFontConfiguration()

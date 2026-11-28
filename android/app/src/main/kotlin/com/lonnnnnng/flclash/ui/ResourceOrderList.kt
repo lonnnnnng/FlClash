@@ -25,11 +25,13 @@ import androidx.lifecycle.compose.LocalLifecycleOwner
 import kotlin.math.abs
 
 internal data class ResourceOrderItem(val id: String, val title: String, val subtitle: String, val icon: String? = null)
+private enum class ResourceOrderExtraItem { FOOTER }
 
 /** 作者 long：排序列表共用视口手势；整行被回收或换位后仍可拖动，只有松手才提交完整顺序。 */
 @Composable
 internal fun ResourceOrderList(rows: List<ResourceOrderItem>, saving: Boolean, tag: String, onReorder: (List<String>) -> Unit,
-    modifier: Modifier = Modifier, compactRows: Boolean = false, bottomPadding: androidx.compose.ui.unit.Dp = 16.dp, rowContent: (@Composable (ResourceOrderItem) -> Unit)? = null) {
+    modifier: Modifier = Modifier, compactRows: Boolean = false, bottomPadding: androidx.compose.ui.unit.Dp = 16.dp,
+    rowContent: (@Composable (ResourceOrderItem) -> Unit)? = null, footer: (@Composable () -> Unit)? = null) {
     val list = rememberLazyListState()
     val density = LocalDensity.current.density
     val owner = LocalLifecycleOwner.current
@@ -44,7 +46,8 @@ internal fun ResourceOrderList(rows: List<ResourceOrderItem>, saving: Boolean, t
     fun cancel() { dragged = null; preview = latestRows.map { it.id } }
     fun reorder() {
         val target = dragged ?: return
-        val items = list.layoutInfo.visibleItemsInfo
+        // 作者 long：说明与列表一起滚动，但不属于可排序数据，不能占据拖动目标或破坏顺序对齐判断。
+        val items = list.layoutInfo.visibleItemsInfo.filter { it.key != ResourceOrderExtraItem.FOOTER }
         val shown = items.map { it.key }
         // 作者 long：换位后先等真实布局与预览对齐，避免用上一帧坐标反复交换同两项。
         if (shown != preview.filter { it in shown }) return
@@ -115,5 +118,6 @@ internal fun ResourceOrderList(rows: List<ResourceOrderItem>, saving: Boolean, t
                 }
             }
         }
+        footer?.let { content -> item(key = ResourceOrderExtraItem.FOOTER) { content() } }
     }
 }

@@ -87,8 +87,11 @@ internal fun GlobalDnsListEditor(field: String, title: String, initial: List<Str
                             tint = if (row.id in selected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant)
                     }
                 }
+            }, footer = {
+                Text(tr(dnsListDescription(field)), Modifier.padding(horizontal = 16.dp, vertical = 8.dp).testTag("global_dns_list_footer"),
+                    style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
             })
-            Text(tr(dnsListDescription(field)), Modifier.padding(horizontal = 16.dp),
+            if (rows.isEmpty()) Text(tr(dnsListDescription(field)), Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
                 style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
     }, backTag = "global_dns_list_back", navigationButtonSurface = true, navigationButtonSize = 40.dp, toolbarHeight = 72.dp, confirmButton = {
@@ -99,8 +102,8 @@ internal fun GlobalDnsListEditor(field: String, title: String, initial: List<Str
                     enabled = !locked, modifier = Modifier.testTag("global_dns_list_all")) { Icon(Icons.Outlined.SelectAll, null) }
             } else {
                 if (dirty) MoreListActionPill {
-                    IconButton(::save, enabled = !locked, modifier = Modifier.size(44.dp).testTag("global_dns_list_save")) { AppGlyphIcon(AppGlyphs.check) }
                     IconButton({ reset = true }, enabled = !locked, modifier = Modifier.size(44.dp).testTag("global_dns_list_reset")) { AppGlyphIcon(AppGlyphs.refresh) }
+                    IconButton(::save, enabled = !locked, modifier = Modifier.size(44.dp).testTag("global_dns_list_save")) { AppGlyphIcon(AppGlyphs.check) }
                 }
                 Box {
                     AppMenuSourceContent(addSource) { MoreListActionPill {

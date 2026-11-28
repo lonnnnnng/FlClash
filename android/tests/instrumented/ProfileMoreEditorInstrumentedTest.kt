@@ -30,6 +30,21 @@ class ProfileMoreEditorInstrumentedTest {
     private var pendingSave: Pair<ProfileNtpOverrides, ProfileSnifferOverrides>? = null
     private var saveCalls = 0
 
+    @Test fun snifferDescriptionsStayOnParentAndShortDomainListKeepsContentAtTop() {
+        section = "sniffer"
+        state = state.copy(sniffer = ProfileSnifferOverrides(forceDnsMapping = true, forceDomain = listOf("example.com", "example.org")))
+        render()
+        compose.onNodeWithText("强制 DNS 映射对通过 DNS 映射得到域名的连接也进行嗅探。").assertDoesNotExist()
+        compose.onNodeWithText("强制嗅探域名中的域名同样会被嗅探，其余已有域名的连接不嗅探。").assertIsDisplayed()
+        compose.onNodeWithTag("more_open_force-domain").performClick()
+        // 作者 long：子页打开时父Dialog仍保留用于返回，说明只需不出现在子列表中，不能要求父树被销毁。
+        compose.onNode(hasText("强制嗅探域名中的域名同样会被嗅探，其余已有域名的连接不嗅探。") and
+            hasAnyAncestor(hasTestTag("more_list_page"))).assertDoesNotExist()
+        compose.onNodeWithTag("more_list_row_0").assertIsDisplayed()
+        compose.onNodeWithTag("more_list_row_1").assertIsDisplayed()
+        capture("vis103_sniffer_domain_list")
+    }
+
     @Test fun successfulAdditionsCollapseIndependentlyAndFailureKeepsCandidate() {
         render()
         compose.onNodeWithTag("profile_more_empty_add").performClick()

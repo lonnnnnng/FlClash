@@ -73,7 +73,8 @@ class MainGlobalDnsNaturalInstrumentedTest {
                 setText("9.9.9.9"); awaitIme(true); back(); awaitIme(false); click("确定"); parent("Nameserver")
                 assertNotNull(find("9.9.9.9")); assertEquals(2, store.read().nameserver!!.size)
                 scenario.recreate(); parent("Nameserver"); assertNotNull(find("9.9.9.9")); capture("list_draft_recreated")
-                event("list-save"); toolbar("Nameserver", 2)
+                // 作者 long：工具栏按重置／保存／添加排列，保存是右起第二个按钮，与Sniffer列表一致。
+                event("list-save"); toolbar("Nameserver", 1)
                 awaitState { store.read().nameserver?.size == 3 }; parent("DNS"); capture("saved")
                 scenario.recreate(); parent("DNS"); assertEquals(listOf("https://doh.pub/dns-query", "tls://223.5.5.5:853", "9.9.9.9"), store.read().nameserver)
                 assertEquals("127.0.0.1:1053", store.read().listen); assertEquals("fake-ip", store.read().enhancedMode); assertEquals(true, store.read().ipv6)

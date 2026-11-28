@@ -1,5 +1,7 @@
 # DNS 非空字段与编辑面板对齐
 
+> **2026-11-29接续**：KUI-VIS-103已修说明分组位置、重置／保存顺序与滚动页脚，POCO组件与真实MainActivity路线通过；完整Flutter仍等用户本人确认声明，旧包11项DNS不能证明后增4项运行对齐。以下0.1.18与095结果保留为历史。[当前实现与限制](dns-sniffer-nonempty-route-alignment.md)、[验收](acceptance/dns-sniffer-nonempty-route-poco-20261129.json)。
+
 KUI-VIS-095，2026-11-23。POCO F2 Pro（`31936bb6`，API 36）集中验收。正式版本保持0.1.18，本组未发版。
 
 ## 实现

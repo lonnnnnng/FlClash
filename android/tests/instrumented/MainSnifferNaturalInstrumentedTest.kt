@@ -119,10 +119,14 @@ class MainSnifferNaturalInstrumentedTest {
                 settle(); capture("destination")
                 back(); await("域名嗅探"); settle()
                 toolbar("域名嗅探", 0); settle()
-                val yaml = "enable: false\nsniff:\n  HTTP:\n    ports: [8080, 8000-9000]\n    override-destination: false"
+                val yaml = "enable: false\nforce-dns-mapping: true\nforce-domain: [example.com, example.org]\nsniff:\n  HTTP:\n    ports: [8080, 8000-9000]\n    override-destination: false"
                 setText(yaml); awaitIme(true); settle(); capture("yaml_ime")
                 back(); awaitIme(false); back()
                 await("状态"); settle(); capture("yaml_saved")
+                // 作者 long：协议端口之外也走有内容的普通域名子页，才能核对父分组说明与短列表的真实返回层级。
+                click("强制嗅探域名"); await("example.org"); settle(); capture("domain_list")
+                scenario.recreate(); await("example.org"); settle(); capture("domain_recreated")
+                back(); await("域名嗅探")
                 back(); await("Dialers")
                 click("域名嗅探"); click("HTTP"); click("端口"); await("8000-9000"); settle(); capture("reopened")
                 scenario.recreate(); await("8000-9000"); settle(); capture("recreated")
@@ -131,6 +135,8 @@ class MainSnifferNaturalInstrumentedTest {
                 assertEquals(listOf("8080", "8000-9000"), saved.sniffer.sniff?.get("HTTP")?.ports)
                 assertEquals(false, saved.sniffer.sniff?.get("HTTP")?.overrideDestination)
                 assertEquals(false, saved.sniffer.enable)
+                assertEquals(true, saved.sniffer.forceDnsMapping)
+                assertEquals(listOf("example.com", "example.org"), saved.sniffer.forceDomain)
                 assertEquals(source, signature(repository.profileFile(own.id)))
                 assertEquals(CoreRuntimeStatus.STOPPED, entry.runtimeManager().state.value)
                 ins.sendStatus(2, Bundle().apply { putString("kclash_sniffer_natural", "real-navigation=true;rapid-back=true;ime=true;ports=2;destination=false;yaml-return-saved=true;reopen=true;activity-recreation=true;room-readback=true;source-unchanged=true") })

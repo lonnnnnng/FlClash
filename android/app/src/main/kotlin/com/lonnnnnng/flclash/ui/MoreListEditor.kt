@@ -22,6 +22,8 @@ import com.google.gson.JsonObject
 internal fun MoreListEditor(field: MoreField, initial: JsonElement, root: JsonObject, saving: Boolean,
     saveError: String?, onDismiss: () -> Unit, onConfirm: (JsonElement?) -> Unit) {
     val protocol = field.kind == MoreFieldKind.PROTOCOL
+    // 作者 long：force-domain说明由嗅探父分组承担，子列表不重复占用视口；其他字段说明跟随列表滚动。
+    val description = field.description.takeUnless { field.key == "force-domain" }.orEmpty()
     val initialItems = if (protocol) initial.asJsonObject.getAsJsonArray("ports")?.map { it.asString }.orEmpty()
         else initial.asJsonArray.map { it.asString }
     val original = initialItems
@@ -105,7 +107,7 @@ internal fun MoreListEditor(field: MoreField, initial: JsonElement, root: JsonOb
                 }
             }
         }, text = {
-            Column(Modifier.fillMaxSize().padding(top = 20.dp)) {
+            Column(Modifier.fillMaxSize().padding(top = 20.dp).testTag("more_list_page")) {
                 if (saving) LinearProgressIndicator(Modifier.fillMaxWidth().testTag("more_list_saving"))
                 (error ?: saveError)?.let { Text(tr(it), color = MaterialTheme.colorScheme.error, modifier = Modifier.testTag("more_value_error")) }
                 if (items.isEmpty()) BoxWithConstraints(Modifier.weight(1f).fillMaxWidth(), contentAlignment = Alignment.Center) {
@@ -114,7 +116,7 @@ internal fun MoreListEditor(field: MoreField, initial: JsonElement, root: JsonOb
                         Text(tr("暂无数据"), Modifier.padding(top = 16.dp), style = MaterialTheme.typography.titleMedium)
                     }
                 } else ResourceOrderList(items.mapIndexed { index, text -> ResourceOrderItem(index.toString(), text, "") }, saving || selected.isNotEmpty(), "more_list",
-                    onReorder = { order -> items = order.map { items[it.toInt()] }; error = null }, modifier = Modifier.weight(1f), compactRows = true,
+                    onReorder = { order -> items = order.map { items[it.toInt()] }; error = null }, modifier = Modifier.weight(1f, fill = false), compactRows = true,
                     rowContent = { row ->
                         Row(Modifier.fillMaxWidth().heightIn(min = 56.dp).clickable(enabled = !saving) {
                             if (selected.isNotEmpty()) selected = if (row.id in selected) selected - row.id else selected + row.id
@@ -127,8 +129,9 @@ internal fun MoreListEditor(field: MoreField, initial: JsonElement, root: JsonOb
                                     null, tint = if (row.id in selected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant)
                             }
                         }
-                    })
-                if (field.description.isNotEmpty()) Text(field.description, Modifier.padding(16.dp),
+                    }, footer = if (description.isEmpty()) null else ({ Text(description, Modifier.padding(16.dp),
+                        style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant) }))
+                if (items.isEmpty() && description.isNotEmpty()) Text(description, Modifier.padding(16.dp),
                     style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
         })

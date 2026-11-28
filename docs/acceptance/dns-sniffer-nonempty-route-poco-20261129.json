@@ -1,0 +1,470 @@
+{
+  "id": "KUI-VIS-103",
+  "date": "2026-11-29",
+  "recordedAt": "2026-11-29T02:48:19.079337+08:00",
+  "status": "PARTIAL_FLUTTER_RUNTIME_WAITING_USER_ACKNOWLEDGEMENT",
+  "repository": {
+    "branch": "kotlin",
+    "head": "95b4648d0fd37b059917c187864b51c8f20726d9",
+    "dirtyWorkingTree": true,
+    "coreGitlink": "a21457eee86c81e891f2cd25419971833efa66d2",
+    "coreWorkingTreeUnchanged": true,
+    "sourceSha256": {
+      "android/app/src/main/kotlin/com/lonnnnnng/flclash/ui/GlobalDnsListEditor.kt": "abcd49a561f954cbccca0c4a218b35753375282f49d8b5053c131f3dac4e9667",
+      "android/app/src/main/kotlin/com/lonnnnnng/flclash/ui/GlobalDnsSettingsPage.kt": "0e3f1458bbf8b2a0547fc2b743b1ba7ed61de70c209d11c5bcbdfe72204c4ab6",
+      "android/app/src/main/kotlin/com/lonnnnnng/flclash/ui/MoreListEditor.kt": "a956df28644bf804e7659b89851bd164534829162f898f6613269126adad7d06",
+      "android/app/src/main/kotlin/com/lonnnnnng/flclash/ui/ProfileMoreFields.kt": "4c2e8147665a185fd0574aeef4b5f90c678b24a66a203a584416dce263f506f8",
+      "android/app/src/main/kotlin/com/lonnnnnng/flclash/ui/ResourceOrderList.kt": "3fcb108fbb6117253622f28d7318a99148b4f24f722df725f3663d25fe07319d",
+      "android/tests/instrumented/GlobalSettingsInstrumentedTest.kt": "75cfd49eef348cb4ebdceaf0fde720828d6a9a3960c0c94c0280141270317b6a",
+      "android/tests/instrumented/MainGlobalDnsNaturalInstrumentedTest.kt": "0765d722c2f644432c9713d7cf4cc4cbca2c46273594269cdd0fdce0d767b840",
+      "android/tests/instrumented/MainSnifferNaturalInstrumentedTest.kt": "f800a4079eb76a4fe6437605a52efd44a7f19fefca05c7f4865742e34d592341",
+      "android/tests/instrumented/ProfileMoreEditorInstrumentedTest.kt": "e63ac764e4d6581facc8d7103864d0c5b6c499fce27600dbb8a7b35530794b21",
+      "android/tests/instrumented/ResourceOrderInstrumentedTest.kt": "8b08b1dda6181c929045b32b96be715e241d2fe59bec24e5d56280265a0eddd2"
+    }
+  },
+  "device": {
+    "serial": "31936bb6",
+    "model": "POCO F2 Pro",
+    "api": 36,
+    "orientation": "portrait",
+    "fontScale": 1.0,
+    "glass": false,
+    "redmiOperatedInThisGroup": false
+  },
+  "changes": [
+    "DNS respect-rules footer attached to Options group before Fake-IP/Nameserver",
+    "DNS dirty toolbar ordered Reset, Save, Add",
+    "Nonempty DNS footer scrolls with data; excluded from drag targets",
+    "Sniffer mapping description removed and force-domain description kept only on parent",
+    "Nonempty Sniffer ordinary list included in real MainActivity route and Room readback"
+  ],
+  "builds": {
+    "motion": {
+      "passed": true,
+      "log": "build4.log",
+      "sha256": "7b4ea3aba0ad85093e3fe27f9a6eb23eb4cbec27e611a9550c01bdaf2b2b3f53",
+      "summary": "BUILD SUCCESSFUL in 2m 4s"
+    },
+    "androidTest": {
+      "passed": true,
+      "log": "testbuild5.log",
+      "sha256": "0fa2c06e1a41125eeb7a57ceb44a98dfbf4e642e3a6cae28104b87e2d7cb649e",
+      "summary": "BUILD SUCCESSFUL in 17s"
+    },
+    "release": {
+      "passed": true,
+      "log": "release-final.log",
+      "sha256": "f94b9c9e8ef18d1e1afa5a942bae733540e1da36b7a59dfadf682e0c9d5ef459",
+      "summary": "BUILD SUCCESSFUL in 3m 43s"
+    },
+    "motionBenchmarkLint": {
+      "passed": true,
+      "issues": {
+        "Warning": 12,
+        "Hint": 1
+      },
+      "report": "lint-results-motionBenchmark.xml",
+      "sha256": "30917650d5bfe946ef66ca9b008b0c4986ea141be355b4458fb01a3a48d173c1"
+    },
+    "releaseLint": {
+      "passed": true,
+      "issues": {
+        "Warning": 12,
+        "Hint": 1
+      },
+      "report": "lint-results-release.xml",
+      "sha256": "30917650d5bfe946ef66ca9b008b0c4986ea141be355b4458fb01a3a48d173c1"
+    }
+  },
+  "appMotionJvm": {
+    "tests": 632,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "suites": 84,
+    "module": "App MotionBenchmark",
+    "executedInThisGroup": true,
+    "reportArchive": {
+      "path": "jvm-motion-reports.zip",
+      "sha256": "49561872621a3fb2c284b97b675fd5dfbb49e296d02df563ad59dbeb79a068de",
+      "bytes": 60928,
+      "reports": 84
+    }
+  },
+  "appApks": {
+    "app": {
+      "sha256": "28fed281c897cd39a13af7f3ad23d0c6adbabfd32b379fc9d506918a47e570ad",
+      "bytes": 67558541,
+      "path": "/Users/long/Documents/CodexProjects/clash-kotlin/FlClash/android/app/build/outputs/apk/motionBenchmark/app-motionBenchmark.apk"
+    },
+    "test": {
+      "sha256": "5346c716892f7d38cc529cf74c777744ece4386eb5ad3fe8895b9f23f62f8148",
+      "bytes": 3370463,
+      "path": "/Users/long/Documents/CodexProjects/clash-kotlin/FlClash/android/app/build/outputs/apk/androidTest/motionBenchmark/app-motionBenchmark-androidTest.apk"
+    }
+  },
+  "releaseApk": {
+    "path": "android/app/build/outputs/apk/release/app-release-unsigned.apk",
+    "bytes": 49596265,
+    "sha256": "371f43e049413f8a685c31eaccbad9529afe8a8f5182fdb7d72708fd86f9bebd",
+    "signed": false,
+    "installed": false,
+    "mlkitGate": {
+      "command": "python3 tool/check_mlkit_release.py android/app/build/outputs/apk/release/app-release-unsigned.apk",
+      "registrars": [
+        {
+          "class": "com.google.mlkit.common.internal.CommonComponentRegistrar",
+          "publicNoArgConstructor": true,
+          "concrete": true
+        },
+        {
+          "class": "com.google.mlkit.vision.barcode.internal.BarcodeRegistrar",
+          "publicNoArgConstructor": true,
+          "concrete": true
+        },
+        {
+          "class": "com.google.mlkit.vision.common.internal.VisionCommonRegistrar",
+          "publicNoArgConstructor": true,
+          "concrete": true
+        }
+      ],
+      "errors": [],
+      "passed": true
+    }
+  },
+  "textCheck": {
+    "command": "python3 tool/check_app_text.py",
+    "passed": true,
+    "pairedResources": 2182
+  },
+  "deviceBatches": {
+    "components-final": {
+      "passed": true,
+      "testCount": 12,
+      "tests": [
+        {
+          "class": "com.lonnnnnng.flclash.ui.GlobalSettingsInstrumentedTest",
+          "test": "dnsListExternalRemovalKeepsExplicitEmptyConflict",
+          "code": 0
+        },
+        {
+          "class": "com.lonnnnnng.flclash.ui.GlobalSettingsInstrumentedTest",
+          "test": "dnsListFooterScrollsWithRowsAndDirtyToolbarKeepsResetBeforeSave",
+          "code": 0
+        },
+        {
+          "class": "com.lonnnnnng.flclash.ui.GlobalSettingsInstrumentedTest",
+          "test": "dnsListPendingSaveRecreationDoesNotReplay",
+          "code": 0
+        },
+        {
+          "class": "com.lonnnnnng.flclash.ui.GlobalSettingsInstrumentedTest",
+          "test": "dnsSectionFooterStaysBeforeFakeIpAndNameserverInBothThemes",
+          "code": 0
+        },
+        {
+          "class": "com.lonnnnnng.flclash.ui.GlobalSettingsInstrumentedTest",
+          "test": "dnsListDraftReorderQuickEditAndDiscard",
+          "code": 0
+        },
+        {
+          "class": "com.lonnnnnng.flclash.ui.GlobalSettingsInstrumentedTest",
+          "test": "dnsSaveShowsProgressUntilCompletionCallback",
+          "code": 0
+        },
+        {
+          "class": "com.lonnnnnng.flclash.ui.ProfileMoreEditorInstrumentedTest",
+          "test": "snifferDescriptionsStayOnParentAndShortDomainListKeepsContentAtTop",
+          "code": 0
+        },
+        {
+          "class": "com.lonnnnnng.flclash.ui.ProfileMoreEditorInstrumentedTest",
+          "test": "vis056SnifferListDraftValidationReorderAndReceipt",
+          "code": 0
+        },
+        {
+          "class": "com.lonnnnnng.flclash.ui.ProfileMoreEditorInstrumentedTest",
+          "test": "vis056ListReceiptAfterStateRestorationClosesSavedDraft",
+          "code": 0
+        },
+        {
+          "class": "com.lonnnnnng.flclash.ui.ProfileMoreEditorInstrumentedTest",
+          "test": "vis056DestinationReceiptAfterStateRestorationClosesMenu",
+          "code": 0
+        },
+        {
+          "class": "com.lonnnnnng.flclash.ui.ResourceOrderInstrumentedTest",
+          "test": "visibleFooterNeverBecomesADragTargetOrBlocksRowReorder",
+          "code": 0
+        },
+        {
+          "class": "com.lonnnnnng.flclash.ui.ResourceOrderInstrumentedTest",
+          "test": "viewportDragScrollsWithoutNewMovesCancelsAndCommitsOnlyOnDrop",
+          "code": 0
+        }
+      ],
+      "imageCount": 13,
+      "manifest": "components-final/screenshots.json",
+      "manifestSha256": "e37c5f26763e39489416c9cea55db827761ecb1bed52d6db970e812d650913b1",
+      "log": "components-final/instrumentation.log",
+      "logSha256": "a2c6229e699828c0a57ebba797585c38affe90234411dc19288b3aec7aae79ac"
+    },
+    "dns-natural-light-video2": {
+      "passed": true,
+      "testCount": 1,
+      "tests": [
+        {
+          "class": "com.lonnnnnng.flclash.ui.MainGlobalDnsNaturalInstrumentedTest",
+          "test": "dnsNonEmptyEditorsPersistAndRestoreWithoutReplay",
+          "code": 0
+        }
+      ],
+      "imageCount": 10,
+      "manifest": "dns-natural-light-video2/screenshots.json",
+      "manifestSha256": "d7089c289d449fbb9b2d5351b0baef2f0e2d2f3ded0cfa72562c001a7bbd102b",
+      "log": "dns-natural-light-video2/instrumentation.log",
+      "logSha256": "d5133bfd6371c9626abee565a7d3c269bb78e45096f4009e89730147ab7bca9c",
+      "recording": {
+        "devicePath": "/sdcard/Movies/kclash-vis103-dns-natural-light-video2.mp4",
+        "sha256": "127edf6a6a6db63e3c121e67de772866474c7cc2b8a4099b9c06e4b7437ff8f0",
+        "bytes": 30804265,
+        "probe": {
+          "streams": [
+            {
+              "width": 1080,
+              "height": 2400,
+              "duration": "55.881600",
+              "nb_read_frames": "1342"
+            }
+          ]
+        },
+        "performanceEvidence": false,
+        "frameTimes": {
+          "frames": 1342,
+          "firstPts": 0.0,
+          "lastPts": 55.864167,
+          "strictlyIncreasing": true,
+          "performanceEvidence": false
+        },
+        "path": "dns-natural-light-video2/route.mp4"
+      }
+    },
+    "sniffer-natural": {
+      "passed": true,
+      "testCount": 1,
+      "tests": [
+        {
+          "class": "com.lonnnnnng.flclash.ui.MainSnifferNaturalInstrumentedTest",
+          "test": "snifferPortsSaveReopenAndRapidBackUseRealNavigation",
+          "code": 0
+        }
+      ],
+      "imageCount": 14,
+      "manifest": "sniffer-natural/screenshots.json",
+      "manifestSha256": "a8e10e0ce2ea148abbb9b884ca34a80cfc42bffa58b2f054c93db0e80eabf35d",
+      "log": "sniffer-natural/instrumentation.log",
+      "logSha256": "281ebd4a2e585097cc9bdb4ac961a48f574a1c16d3f0c20f18066e926ae0c5ad",
+      "recording": {
+        "devicePath": "/sdcard/Movies/kclash-vis103-sniffer-natural.mp4",
+        "sha256": "88ac1735fbd9e54322c5f8bc1021e7930e8e32a49d914c2167d9b226b1df63a2",
+        "bytes": 32070385,
+        "probe": {
+          "streams": [
+            {
+              "width": 1080,
+              "height": 2400,
+              "duration": "60.141167",
+              "nb_read_frames": "1696"
+            }
+          ]
+        },
+        "performanceEvidence": false,
+        "frameTimes": {
+          "frames": 1696,
+          "firstPts": 0.0,
+          "lastPts": 60.122833,
+          "strictlyIncreasing": true,
+          "performanceEvidence": false
+        },
+        "path": "sniffer-natural/route.mp4"
+      }
+    }
+  },
+  "finalDeviceTests": 14,
+  "finalImageCount": 37,
+  "pngHashSizeDimensionsVerified": true,
+  "all37ImagesVisuallyReviewed": true,
+  "naturalVideosArePerformanceEvidence": false,
+  "protection": {
+    "localConfig": {
+      "before": {
+        "sha256": "7536dd03c962ad47a076feea860c3a573f338024e60c2853685d91b18aeee8d7",
+        "bytes": 34220,
+        "mtimeNs": 1794392072317864361
+      },
+      "after": {
+        "sha256": "7536dd03c962ad47a076feea860c3a573f338024e60c2853685d91b18aeee8d7",
+        "bytes": 34220,
+        "mtimeNs": 1794392072317864361
+      },
+      "equal": true,
+      "devicePath": "/sdcard/Android/data/com.lonnnnnng.flclash.motion/files/vis103-authorized-20261129.yaml",
+      "uploadedToInternet": false
+    },
+    "dnsExactPreferencesRestored": true,
+    "snifferRowsBodiesScriptsPreferencesSelectionPreserved": true,
+    "temporaryProfileAndBodyRemoved": true,
+    "runtimeAtEnd": "STOPPED",
+    "cleanup": {
+      "serial": "31936bb6",
+      "model": "POCO F2 Pro",
+      "servicesBefore": "none",
+      "packages": [
+        {
+          "package": "com.lonnnnnng.flclash.motion.test",
+          "installedSha256": "5346c716892f7d38cc529cf74c777744ece4386eb5ad3fe8895b9f23f62f8148",
+          "shaVerifiedBeforeFirstAttempt": true,
+          "removed": true
+        },
+        {
+          "package": "com.lonnnnnng.flclash.motion",
+          "installedSha256": "28fed281c897cd39a13af7f3ad23d0c6adbabfd32b379fc9d506918a47e570ad",
+          "removed": true
+        }
+      ],
+      "files": [
+        {
+          "path": "/sdcard/Movies/kclash-vis103-dns-natural-light-video2.mp4",
+          "sha256": "127edf6a6a6db63e3c121e67de772866474c7cc2b8a4099b9c06e4b7437ff8f0",
+          "archivedAt": "dns-natural-light-video2/route.mp4",
+          "removed": true
+        },
+        {
+          "path": "/sdcard/Movies/kclash-vis103-sniffer-natural.mp4",
+          "sha256": "88ac1735fbd9e54322c5f8bc1021e7930e8e32a49d914c2167d9b226b1df63a2",
+          "archivedAt": "sniffer-natural/route.mp4",
+          "removed": true
+        },
+        {
+          "path": "/sdcard/Download/vis103-recorder-probe.mp4",
+          "sha256": "01719e4dbec40967497fa0c95f58784decdab9840f887cd0bb126f1b99ed56e0",
+          "archivedAt": "recorder-probe.mp4",
+          "removed": true
+        },
+        {
+          "path": "/sdcard/Download/kclash-reference-preflight-20261129.xml",
+          "sha256": "70f75e67bf9f53a4b7b5733b5cca36e111a15a2e4d2aea3b7bdca9e0fdb1d9cc",
+          "archivedAt": "reference-preflight.xml",
+          "removed": true
+        }
+      ],
+      "firstAttempt": "test APK uninstalled successfully; pm path absence exit=1 stopped the first script; resumed with explicit absent-package handling",
+      "localConfigCopyRemoved": true,
+      "originalFlutterMetadataUnchanged": true,
+      "fullFlutterReferenceKept": true,
+      "workspaceOriginalUnchanged": true
+    },
+    "originalFlutterMetadataBefore": {
+      "serial": "31936bb6",
+      "package": "com.follow.clash",
+      "metadata": [
+        "versionCode=2026113907 minSdk=24 targetSdk=37",
+        "versionName=0.9.4",
+        "lastUpdateTime=2026-11-22 14:21:51",
+        "firstInstallTime=2026-11-07 02:44:08"
+      ]
+    },
+    "originalFlutterMetadataAfter": {
+      "serial": "31936bb6",
+      "package": "com.follow.clash",
+      "metadata": [
+        "versionCode=2026113907 minSdk=24 targetSdk=37",
+        "versionName=0.9.4",
+        "lastUpdateTime=2026-11-22 14:21:51",
+        "firstInstallTime=2026-11-07 02:44:08"
+      ]
+    }
+  },
+  "flutterReference": {
+    "sourceComparisonCommit": "deba70d80d2af509171f9c6465de9d14719f0399",
+    "runtimePackage": "com.lonnnnnng.kclash.reference.full.dev",
+    "versionName": "0.9.3",
+    "versionCode": 2026110401,
+    "bytes": 65148968,
+    "apkSha256": "0d3ab0ee4016bae7c75c727457357222feb3e267444f4c9b19adc9d62a0109d3",
+    "sourceBaseline": "be847366",
+    "prismBaseline": "63450c0",
+    "safeMode": true,
+    "fullMainActivity": true,
+    "state": "WAITING_USER_ACKNOWLEDGEMENT",
+    "disclaimerAcceptedByAgent": false,
+    "completeMatchedRuntimeRouteRecorded": false,
+    "dnsRuntimeFields": 11,
+    "kotlinDnsFields": 15,
+    "fourNewFieldsProvenByThisOldRuntime": false,
+    "originalComFollowClashModified": false,
+    "retainedOnDevice": true,
+    "waitingScreenshot": "reference-waiting-after-cleanup.png"
+  },
+  "retainedFailures": [
+    {
+      "phase": "build1",
+      "result": "missing testTag import in added test; corrected before final build"
+    },
+    {
+      "phase": "components1",
+      "passed": 11,
+      "failed": 1,
+      "reason": "test matched parent Dialog semantics behind child; assertion scoped to more_list_page"
+    },
+    {
+      "phase": "dns-natural-light",
+      "functionalPassed": true,
+      "recordingPassed": false,
+      "reason": "Movies directory missing; reran video route separately, original failure retained"
+    },
+    {
+      "phase": "core-status-check",
+      "command": "git submodule status core/src",
+      "result": "pathspec mismatch; git submodule status confirmed actual core/Clash.Meta path"
+    },
+    {
+      "phase": "cleanup-attempt1",
+      "result": "test APK removed; absent pm path exits 1 interrupted script; resumed and verified all exact removals"
+    }
+  ],
+  "remaining": [
+    "Full Flutter matched nonempty DNS/Sniffer MainActivity routes after user disclaimer acknowledgement",
+    "Sniffer section-clear extension, container morph, nonempty item animation and remaining chrome geometry",
+    "Other panels and continuous transitions after this route",
+    "Same-POCO matched-build menu before/after tests; discarded producer and GPU/fence attribution",
+    "Latency A/B/A as independent functional retest"
+  ],
+  "notRunThisGroup": [
+    "menu Perfetto/performance comparisons",
+    "latency A/B/A",
+    "Go/Service full test rerun",
+    "signed Release APK device test",
+    "Redmi tests"
+  ],
+  "rawEvidenceRoot": "../../../acceptance-artifacts/dns-sniffer-full-route-poco-20261129/",
+  "precommitReview": {
+    "date": "2026-11-29T02:58:26.182975+08:00",
+    "sourceSnapshotMatches": true,
+    "independentCodeReview": "no blocking functional defect found",
+    "independentEvidenceReview": "source/APK/log/image/video/JVM claims matched; rawEvidenceRoot corrected",
+    "remainingAutomaticCoverage": "Short Sniffer list height has screenshot evidence but no dedicated geometry assertion",
+    "originalAcceptanceDelivery": {
+      "committed": false,
+      "pushed": false,
+      "released": false,
+      "publicVersionUnchanged": "0.1.23"
+    }
+  },
+  "delivery": {
+    "localCommit": "contains_this_record",
+    "pushed": false,
+    "released": false,
+    "publicVersionUnchanged": "0.1.23"
+  }
+}

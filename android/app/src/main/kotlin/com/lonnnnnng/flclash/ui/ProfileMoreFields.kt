@@ -24,7 +24,7 @@ internal val ntpFields = listOf(
 internal val snifferFields = listOf(
     MoreField("enable", "状态", MoreFieldKind.TOGGLE, "false"),
     MoreField("override-destination", "覆盖目标地址", MoreFieldKind.TOGGLE, "true"),
-    MoreField("force-dns-mapping", "强制DNS映射", MoreFieldKind.TOGGLE, "true", "强制 DNS 映射对通过 DNS 映射得到域名的连接也进行嗅探。"),
+    MoreField("force-dns-mapping", "强制DNS映射", MoreFieldKind.TOGGLE, "true"),
     MoreField("parse-pure-ip", "解析纯IP", MoreFieldKind.TOGGLE, "true"),
     MoreField("force-domain", "强制嗅探域名", MoreFieldKind.LIST, "[]", "强制嗅探域名中的域名同样会被嗅探，其余已有域名的连接不嗅探。"),
     MoreField("skip-domain", "跳过域名", MoreFieldKind.LIST, "[]"),
