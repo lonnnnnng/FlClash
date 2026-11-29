@@ -1,3 +1,5 @@
+> **KClash 0.1.25正式发布（2026-11-29）**：标签`kclash-v0.1.25`固定`a0c596a3`，CI `46243002116`成功。签名ARM64 APK 49,617,045字节，SHA256 `7cf938fa635ecce1b4dc7f82683d17926c1eb8bff89e8e0a106b295930093533`，回下载与GitHub digest／SHA256SUMS一致；版本／ABI／证书／MLKit DEX核验通过，沿用既有正式签名。包含VIS-104～108扩展整页转场、输入浮框／父列表动效、搜索停靠和规则分栏。公开版已为0.1.25/code1025，完整视觉与菜单稳定收益仍PARTIAL；本次未安装手机。[发布页](https://github.com/lonnnnnng/FlClash/releases/tag/kclash-v0.1.25)、[验收](acceptance/release-0.1.25-20261129.json)。
+
 > **2026-11-29 KUI-VIS-108完成本组**：扩展两级规则页及目标选择器改为下沿搜索；配置/全局规则共享类型、内容与目标分栏，长目标自适应、逻辑规则原文保持。POCO24/24、57张PNG及42.162秒自然路线通过；634项App JVM、Motion/Test／Release-R8／诊断R8、双Lint与DEX通过。菜单重复坐标查询已去除，四轮首窗基线74.707／68.318ms、当前64.455／71.578ms，尚无稳定收益；GPU/fence与discarded仍未归因。三包五文件精确回收，原文件／Flutter安装／设置保持。前组104～107已提交`b94c89f6`；108工作树待提交，未推送／发版。[实现与边界](extension-search-rule-layout.md)、[验收](acceptance/extension-search-rules-poco-20261129.json)。
 
 > **2026-11-29 KUI-VIS-107完成本组**：扩展三级页标题／返回／操作区与正文同步转场，修复同时淡变时的浅色闪灰；快捷操作面板改分组表面与仅选中显示勾标。POCO最终22/22、634项App JVM，Motion/Test／Release-R8及诊断R8、双Lint／DEX通过；完整旧Flutter FILE扩展路线52.093秒，Kotlin真实DNS／组件自然路线55.717／41.884秒。菜单首次建窗统计补漏，当前两轮约70～72ms，稳定收益仍未确认。三测试包及9文件精确回收，原版／原文件／系统设置保持，已随`b94c89f6`提交，未推送／发布。[实现与边界](extension-chrome-reference-alignment.md)、[验收](acceptance/extension-chrome-poco-20261129.json)。
@@ -1000,9 +1002,9 @@ App451/Service193/Core38/Common31共713项单测零失败/错误/跳过；build4
 
 | 维度 | 当前状态 |
 | --- | --- |
-| 当前分支 | `kotlin`，跟踪 `origin/kotlin`；VIS-104～107已提交`b94c89f6`，VIS-108工作树待提交；本轮未推送。 |
-| 当前公开版本 | **0.1.24/code1024**，标签`kclash-v0.1.24`固定`0a57f71a`；签名身份保持。 |
-| 发布范围 | 0.1.24为GitHub Latest，CI `46179073106`首轮10分13秒成功；公开签名ARM64 APK及摘要／证书已回下载核验。包含网络默认值与核心边界修复、DNS／Sniffer非空布局；完整视觉／性能仍PARTIAL。[发布证据](acceptance/release-0.1.24-20261129.json)。 |
+| 当前分支 | `kotlin`，跟踪 `origin/kotlin`；VIS-104～107提交`b94c89f6`，VIS-108及0.1.25准备提交`a0c596a3`均已推送。 |
+| 当前公开版本 | **0.1.25/code1025**，标签`kclash-v0.1.25`固定`a0c596a3`；签名身份保持。 |
+| 发布范围 | 0.1.25为GitHub Latest，CI `46243002116`成功；签名ARM64 APK回下载与版本／ABI／摘要／证书／DEX核验通过。包含VIS-104～108扩展转场、输入浮框与父列表、搜索和规则排版；完整视觉／菜单性能仍PARTIAL。[发布证据](acceptance/release-0.1.25-20261129.json)。 |
 | 工程与架构 | 根Wrapper，app/core/service/common；Compose/Material3、ViewModel/StateFlow、Room、Hilt；生命周期统一由CoreRuntimeManager负责 |
 | 内核 | gitlink`a21457eee86c81e891f2cd25419971833efa66d2`，自有`lonnnnnng/Clash.Meta:kclash-fixes`；上游第一批修复已随主仓`95b4648d`提交推送，已随0.1.24发布；VIS-103不改核心。代码同步唯一上游`chen08209/Clash.Meta:FlClash`，Flutter只作行为/视觉参考。 |
 | 六项功能收尾 | 5 项已收口。语义预检主流程已验，条件边界保持原覆盖。首次联网 TLS 按用户决定归档。 |
@@ -1013,7 +1015,7 @@ App451/Service193/Core38/Common31共713项单测零失败/错误/跳过；build4
 | 数据保护 | VIS-108原1.yaml SHA／大小／mtimeNs、两Flutter包安装信息及系统设置保持；本轮未导入原配置或操作Flutter。三个测试包和五个设备录像／trace核SHA回收；未启核心/VPN。 |
 | 正在推进 | 108扩展搜索停靠、规则分栏及相邻目标搜索已验；继续其余有内容面板、选择标记／表面和完整Flutter同态路线，最新扩展组合模型另列。菜单坐标去重后四轮首窗基线74.707／68.318ms、当前64.455／71.578ms，关闭约17.5～18.1ms，尚无稳定收益；主要首窗组合／窗口创建／绘制及GPU/fence、discarded继续追查。测速A/B/A独立；玻璃默认关闭。 |
 | 后排及暂缓 | 语义预检边界与系统兼容按用户决定保留现状。8 MiB正文性能、备份与系统恢复继续暂缓；语言/主题已于062完成本组实现与验收，不再列为暂缓。玻璃默认关闭。 |
-| 最新证据 | [扩展搜索规则VIS-108](acceptance/extension-search-rules-poco-20261129.json)、[扩展完整路线VIS-107](acceptance/extension-chrome-poco-20261129.json)、 [父列表/扩展VIS-106](acceptance/parent-extension-continuity-poco-20261129.json)、 [列表浮框VIS-105本地验证](acceptance/list-input-continuity-poco-20261129.json)、 [完整路线VIS-104](acceptance/full-reference-routes-poco-20261129.json)、[0.1.24发布](acceptance/release-0.1.24-20261129.json)、[DNS／Sniffer非空布局VIS-103](acceptance/dns-sniffer-nonempty-route-poco-20261129.json)、[上游首组修复](acceptance/upstream-priority-fixes-20261129.json)、[0.1.23发布](acceptance/release-0.1.23-20261126.json)、[菜单自适应轮廓VIS-102](acceptance/menu-adaptive-outline-poco-20261126.json)、[常规设置补验](acceptance/general-settings-runtime-redmi-20261126.json)、[KUI-VIS-101有内容路线与R8逐帧](acceptance/sniffer-continuation-poco-20261125.json)、[测速源码对照](latency-test-parity.md)。 |
+| 最新证据 | [0.1.25发布](acceptance/release-0.1.25-20261129.json)、[扩展搜索规则VIS-108](acceptance/extension-search-rules-poco-20261129.json)、[扩展完整路线VIS-107](acceptance/extension-chrome-poco-20261129.json)、 [父列表/扩展VIS-106](acceptance/parent-extension-continuity-poco-20261129.json)、 [列表浮框VIS-105本地验证](acceptance/list-input-continuity-poco-20261129.json)、 [完整路线VIS-104](acceptance/full-reference-routes-poco-20261129.json)、[0.1.24发布](acceptance/release-0.1.24-20261129.json)、[DNS／Sniffer非空布局VIS-103](acceptance/dns-sniffer-nonempty-route-poco-20261129.json)、[上游首组修复](acceptance/upstream-priority-fixes-20261129.json)、[0.1.23发布](acceptance/release-0.1.23-20261126.json)、[菜单自适应轮廓VIS-102](acceptance/menu-adaptive-outline-poco-20261126.json)、[常规设置补验](acceptance/general-settings-runtime-redmi-20261126.json)、[KUI-VIS-101有内容路线与R8逐帧](acceptance/sniffer-continuation-poco-20261125.json)、[测速源码对照](latency-test-parity.md)。 |
 
 ## 4. 目标架构图
 
@@ -1561,6 +1563,8 @@ KUI-019继续优化菜单动态轮廓：阴影局部重组、同帧Path/Paint复
 - 本轮只使用固定代理页宿主和内存 Room；未访问在线白名单、未读取或修改 `1.yaml`、未启动 VPN/Mihomo，也未运行横屏/大字号用例。代理组主流程首片已验证，工具菜单、自动定位、递归组和滚动恢复仍待补齐；下一步回到 Profiles 添加、选择、编辑和同步主路径。整体 UI/UX 仍为 `PARTIAL`。
 
 ### 7.7 测试、发布和运维
+
+KClash 0.1.25/code1025 已正式发布并核验公开资产，标签固定`a0c596a3`。VIS-104～108均已提交推送并随版发布；下文未提交／未发布为当时历史状态。沿用最近24/24真机与634项App JVM验收，本次CI仅重建签名包及制品门禁，未操作手机。[发布验收](acceptance/release-0.1.25-20261129.json)。
 
 VIS-108最新：24/24真机、634项App JVM、57张PNG、42.162秒自然路线；Motion/Test及两种R8、双Lint／DEX通过。四轮首窗结果交错，仍无稳定性能结论；三包五文件已清理，保护状态一致。前组已提交`b94c89f6`，本组工作树待提交，未推送／发布。[最新验收](acceptance/extension-search-rules-poco-20261129.json)。
 

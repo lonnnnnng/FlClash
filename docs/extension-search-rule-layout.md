@@ -46,6 +46,6 @@ POCO 最终24/24：扩展类17项、共享全局规则页1项、菜单交互5项
 
 ## 后续
 
-继续其余面板的分组表面、选择标记与完整Flutter同态路线；规则行实际字体/卡片材质差异仍需逐项核对。菜单首窗需要继续针对组合、remember、测量与窗口绘制确定主热点，GPU/fence和discarded来源仍待归因。测速A/B/A独立成组。公开版本仍0.1.24，本轮不推送、不发布。
+继续其余面板的分组表面、选择标记与完整Flutter同态路线；规则行实际字体/卡片材质差异仍需逐项核对。菜单首窗需要继续针对组合、remember、测量与窗口绘制确定主热点，GPU/fence和discarded来源仍待归因。测速A/B/A独立成组。VIS-108已随`a0c596a3`提交推送并发布为0.1.25；发布过程未新增手机验收，见对应发布证据。
 
 证据见 [本组验收JSON](acceptance/extension-search-rules-poco-20261129.json)，原始附件位于 `../acceptance-artifacts/extension-search-rules-poco-20261129/`。
