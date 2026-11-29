@@ -248,6 +248,39 @@ class VisualMotionNaturalInstrumentedTest {
         }
     }
 
+    @Test fun parentRowsAndExtensionPagesUseNaturalFramesAcrossThemes() {
+        assertPortraitDefaultFontConfiguration()
+        assertEquals("true", InstrumentationRegistry.getArguments().getString("kclashNaturalMotion"))
+        for (dark in listOf(false, true)) ActivityScenario.launch(VisualMotionTestActivity::class.java).use { scenario ->
+            val theme = if (dark) "dark" else "light"
+            scenario.onActivity { it.dark = dark; it.showMoreEditor = true }
+            await("添加设置项"); click("添加设置项"); await("服务器"); settle()
+            click("服务器"); awaitGone("服务器"); click("端口"); awaitGone("端口"); closeMoreAdd()
+            await("服务器"); settle(); capture("vis106_ntp_before_$theme")
+            val row = bounds(checkNotNull(find("服务器")))
+            val x = (40 * ins.targetContext.resources.displayMetrics.density).toInt()
+            tap(Rect(x - 8, row.top, x + 8, row.bottom)); awaitGone("服务器"); settle()
+            await("端口"); capture("vis106_ntp_removed_$theme")
+            back(); settle()
+            scenario.onActivity { assertEquals(3, it.moreSaveRequests); assertFalse(it.showMoreEditor); it.showExtensionEditor = true }
+            await("管理全局附加规则"); settle(); capture("vis106_extension_root_$theme")
+            val rulesHeading = bounds(checkNotNull(find("附加规则 · 1")))
+            val buttons = checkNotNull(root()).let { nodes(it).filter { node ->
+                val r = bounds(node); node.isClickable && r.left > rulesHeading.left &&
+                    r.height() <= 60 * ins.targetContext.resources.displayMetrics.density && rulesHeading.centerY() in r.top..r.bottom
+            }.sortedBy { bounds(it).left }.toList() }
+            check(buttons.size == 3) { "扩展操作栏应有排序、快捷操作、添加三个入口" }
+            tap(bounds(buttons[1])); await("快捷操作"); settle(); capture("vis107_presets_$theme")
+            click("阻止 QUIC"); settle(); capture("vis107_presets_selected_$theme"); back(); settle()
+            click("管理全局附加规则"); await("搜索全局规则"); settle(); capture("vis106_extension_controls_$theme")
+            click("前往配置全局附加规则"); await("搜索规则"); settle(); capture("vis106_extension_global_$theme")
+            back(); await("搜索全局规则"); settle(); back(); await("管理全局附加规则"); settle()
+            capture("vis106_extension_returned_$theme")
+            scenario.onActivity { assertEquals(0, it.extensionSaveRequests) }
+            back(); settle(); scenario.onActivity { assertFalse(it.showExtensionEditor) }
+        }
+    }
+
     @Test fun moreSelectionEntriesUseNaturalContinuousExit() {
         assertPortraitDefaultFontConfiguration()
         assertEquals("true", InstrumentationRegistry.getArguments().getString("kclashNaturalMotion"))

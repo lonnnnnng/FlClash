@@ -33,6 +33,14 @@ class VisualMotionTestActivity : ComponentActivity() {
     var addRequests = 0
     var syncRequests = 0
     var showMoreEditor by mutableStateOf(false)
+    var showExtensionEditor by mutableStateOf(false)
+    var extensionSaveRequests = 0
+    private var extensionState by mutableStateOf(ProfileExtensionUiState(
+        profile = Profile.remote(10601, "https://example.test/never-requested", "扩展转场"),
+        settings = com.lonnnnnng.flclash.service.ProfileExtensionOverrides(true, listOf(
+            com.lonnnnnng.flclash.service.ExtensionRule("local", "DOMAIN,local.example,DIRECT"))),
+        globalRules = listOf(com.lonnnnnng.flclash.service.ExtensionRule("global", "DOMAIN,global.example,DIRECT")),
+        targets = listOf("DIRECT", "REJECT"), isCurrent = false))
     var moreSection by mutableStateOf("ntp")
     var moreSaveRequests = 0
     var showDnsPage by mutableStateOf(false)
@@ -81,6 +89,15 @@ class VisualMotionTestActivity : ComponentActivity() {
             val proxyState = ProxyGroupsUiState(groups = groups, selectedMap = mapOf("常用节点" to selectedNode), unfoldSet = unfolded)
             KClashTheme(darkTheme = dark) {
                 Box(Modifier.fillMaxSize().semantics { testTagsAsResourceId = true }) {
+                    // 作者 long：自然时钟验证复用正式扩展页，仅使用内存领域对象，不能冒充MainActivity或真实配置应用。
+                    if (showExtensionEditor) ProfileExtensionEditor(extensionState, emptyList(),
+                        onDismiss = { showExtensionEditor = false }, onApply = {},
+                        onMode = { extensionSaveRequests++; extensionState = extensionState.copy(mode = it) },
+                        onScript = {}, onTarget = {},
+                        onRules = { extensionSaveRequests++; extensionState = extensionState.copy(settings = extensionState.settings.copy(rules = it)) },
+                        onGlobalRules = { extensionSaveRequests++; extensionState = extensionState.copy(globalRules = it) },
+                        onDisabled = { extensionSaveRequests++; extensionState = extensionState.copy(settings = extensionState.settings.copy(disabledGlobalRuleIds = it)) },
+                        onOpenScripts = {}, onRetry = {}, onSkipApply = {})
                     if (showGroupEditor) {
                         val source = """{"proxies":[{"name":"Local","type":"direct"}],"proxy-groups":[{"name":"Main","type":"select","proxies":["DIRECT","Local"]}]}"""
                         VisualProxyGroupsEditor(Profile.custom(3104, "Sheet动效"), "", source, false, initialGroupIndex = 0,

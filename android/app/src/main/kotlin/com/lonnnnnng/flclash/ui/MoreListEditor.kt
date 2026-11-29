@@ -12,6 +12,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.unit.dp
 import com.google.gson.Gson
 import com.google.gson.JsonElement
@@ -30,7 +31,7 @@ internal fun MoreListEditor(field: MoreField, initial: JsonElement, root: JsonOb
     var items by rememberSaveable(field.key) { mutableStateOf(initialItems) }
     var selected by rememberSaveable(field.key) { mutableStateOf(emptyList<String>()) }
     var entry by rememberSaveable(field.key) { mutableStateOf<String?>(null) }
-    var input by rememberSaveable(field.key) { mutableStateOf("") }
+    var input by rememberSaveable(field.key, stateSaver = TextFieldValue.Saver) { mutableStateOf(TextFieldValue("")) }
     var quick by rememberSaveable(field.key) { mutableStateOf(false) }
     var quickText by rememberSaveable(field.key) { mutableStateOf("") }
     var addMenu by remember { mutableStateOf(false) }
@@ -72,7 +73,7 @@ internal fun MoreListEditor(field: MoreField, initial: JsonElement, root: JsonOb
         }
     }
     ProfileEditorPage(::exit, title = { Text(title) },
-        navigationButtonSurface = true, backTag = "more_value_back", confirmButton = {
+        navigationButtonSurface = true, navigationButtonSize = 40.dp, toolbarHeight = 72.dp, backTag = "more_value_back", confirmButton = {
             val focus = LocalFocusManager.current
             val keyboard = LocalSoftwareKeyboardController.current
             Row(Modifier.padding(end = 12.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -96,7 +97,7 @@ internal fun MoreListEditor(field: MoreField, initial: JsonElement, root: JsonOb
                         AppDropdownMenu(addMenu, { addMenu = false }, source = addSource) {
                             AppDropdownMenuItem(text = { Text(tr("添加")) }, leadingIcon = { Icon(Icons.Outlined.Add, null) },
                                 modifier = Modifier.testTag("more_list_add"), onClick = {
-                                    addMenu = false; input = ""; inputError = null; entry = ""
+                                    addMenu = false; input = TextFieldValue(""); inputError = null; entry = ""
                                 })
                             AppDropdownMenuItem(text = { Text(tr("快速编辑")) }, leadingIcon = { AppGlyphIcon(AppGlyphs.compose) },
                                 modifier = Modifier.testTag("more_list_quick"), onClick = {
@@ -107,7 +108,8 @@ internal fun MoreListEditor(field: MoreField, initial: JsonElement, root: JsonOb
                 }
             }
         }, text = {
-            Column(Modifier.fillMaxSize().padding(top = 20.dp).testTag("more_list_page")) {
+            // 作者 long：列表正文距72dp浮动栏保留12dp，不再用旧64dp栏的20dp补偿。
+            Column(Modifier.fillMaxSize().padding(top = 12.dp).testTag("more_list_page")) {
                 if (saving) LinearProgressIndicator(Modifier.fillMaxWidth().testTag("more_list_saving"))
                 (error ?: saveError)?.let { Text(tr(it), color = MaterialTheme.colorScheme.error, modifier = Modifier.testTag("more_value_error")) }
                 if (items.isEmpty()) BoxWithConstraints(Modifier.weight(1f).fillMaxWidth(), contentAlignment = Alignment.Center) {
@@ -120,7 +122,7 @@ internal fun MoreListEditor(field: MoreField, initial: JsonElement, root: JsonOb
                     rowContent = { row ->
                         Row(Modifier.fillMaxWidth().heightIn(min = 56.dp).clickable(enabled = !saving) {
                             if (selected.isNotEmpty()) selected = if (row.id in selected) selected - row.id else selected + row.id
-                            else { entry = row.id; input = row.title; inputError = null }
+                            else { entry = row.id; input = TextFieldValue(row.title); inputError = null }
                         }.testTag("more_list_row_${row.id}"), verticalAlignment = Alignment.CenterVertically) {
                             Text(row.title, Modifier.weight(1f).padding(horizontal = 16.dp, vertical = 10.dp))
                             IconButton({ selected = if (row.id in selected) selected - row.id else selected + row.id },
@@ -136,7 +138,7 @@ internal fun MoreListEditor(field: MoreField, initial: JsonElement, root: JsonOb
             }
         })
     fun entryValues(): List<String> {
-        val parsed = input.lines().map(String::trim).filter(String::isNotEmpty)
+        val parsed = input.text.lines().map(String::trim).filter(String::isNotEmpty)
         require(parsed.isNotEmpty()) { tr("值不能为空") }
         require(parsed.size == 1) { tr("值只能是一项") }
         val next = parsed.single()
@@ -152,8 +154,8 @@ internal fun MoreListEditor(field: MoreField, initial: JsonElement, root: JsonOb
             // 作者 long：首个错误出现后随输入重新校验，用户修正空值、重复或端口错误时不必反复试按确定。
             if (inputError != null) inputError = runCatching { entryValues() }.exceptionOrNull()?.message
         }, onDismiss = { entry = null }, onConfirm = {
-            runCatching { items = entryValues(); error = null; entry = null }
-                .onFailure { inputError = it.message ?: "内容无效" }
+            runCatching { items = entryValues(); error = null; inputError = null }
+                .onFailure { inputError = it.message ?: "内容无效" }.isSuccess
         })
     if (quick) MoreListQuickEditor(title, quickText,
         contentTag = if (protocol) "sniff_${field.protocol}_ports" else "more_${field.key}_value",

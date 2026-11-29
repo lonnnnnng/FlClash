@@ -124,10 +124,10 @@ internal fun GlobalDnsSettingsPanel(settings: ProfileDnsOverrides, busy: Boolean
                 }
             }
         } else {
-            sections.forEach { (section, keys) ->
-                val existing = keys.filter(fields::has)
-                if (existing.isNotEmpty()) {
-                    Text(section, Modifier.padding(start = 16.dp, top = 24.dp, bottom = 13.dp),
+            // 作者 long：浮动标题栏已经留出首组上沿，首组不能再叠加组间的24dp，否则非空页会整体下沉。
+            sections.map { (section, keys) -> section to keys.filter(fields::has) }
+                .filter { it.second.isNotEmpty() }.forEachIndexed { sectionIndex, (section, existing) ->
+                    Text(section, Modifier.padding(start = 16.dp, top = if (sectionIndex == 0) 10.dp else 24.dp, bottom = 13.dp),
                         color = MaterialTheme.colorScheme.onSurfaceVariant, style = MaterialTheme.typography.titleMedium)
                     ProfileFormSection(contentPadding = PaddingValues(0.dp), spacing = 0.dp) {
                         existing.forEachIndexed { index, key ->
@@ -186,7 +186,6 @@ internal fun GlobalDnsSettingsPanel(settings: ProfileDnsOverrides, busy: Boolean
                     if ("respect-rules" in existing) Text(tr("遵守规则使 DNS 连接遵守规则，需配置 Proxy Server Nameserver。"),
                         Modifier.padding(horizontal = 16.dp, vertical = 8.dp).testTag("global_dns_options_footer"),
                         style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                }
             }
             Text(tr("添加的项会覆写所有 URL 和文件配置的 DNS，未添加的项沿用配置自身的设置。自定义配置的 DNS 在其内容中设置。"),
                 Modifier.padding(horizontal = 16.dp, vertical = 24.dp), color = MaterialTheme.colorScheme.onSurfaceVariant, style = MaterialTheme.typography.bodySmall)

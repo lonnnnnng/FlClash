@@ -1,0 +1,279 @@
+{
+  "id": "KUI-VIS-106",
+  "date": "2026-11-29",
+  "status": "VERIFIED_SCOPED",
+  "sourceHead": "91c4964d5ab1a7d45af4677614ca0a1a69f0d3dd",
+  "sourceTree": "uncommitted VIS-104/105/106",
+  "coreGitlink": "a21457eee86c81e891f2cd25419971833efa66d2",
+  "rawEvidenceRoot": "/Users/long/Documents/CodexProjects/clash-kotlin/acceptance-artifacts/parent-extension-continuity-poco-20261129",
+  "device": {
+    "serial": "31936bb6",
+    "model": "POCO F2 Pro",
+    "api": 36,
+    "onlyDeviceOperated": true
+  },
+  "upstream": {
+    "flutter": "deba70d80d2af509171f9c6465de9d14719f0399",
+    "prism": "cae9a43572bddb9b20b9350ef7fde3f434a758c7",
+    "readFromFixedGitObjects": true,
+    "runtimeReference": "isolated full.dev 0.9.3, not latest Flutter"
+  },
+  "build": {
+    "jvm": {
+      "tests": 634,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "lint": {
+      "motionBenchmark": {
+        "Warning": 12,
+        "Hint": 1
+      },
+      "release": {
+        "Warning": 12,
+        "Hint": 1
+      }
+    },
+    "apks": {
+      "app": {
+        "path": "android/app/build/outputs/apk/motionBenchmark/app-motionBenchmark.apk",
+        "sha256": "04e2293b2d728cd5130aec89c761e05985c4c4c1400001bb60829cd7cb5dfa6c",
+        "bytes": 67573801,
+        "installedVerified": true
+      },
+      "test": {
+        "path": "android/app/build/outputs/apk/androidTest/motionBenchmark/app-motionBenchmark-androidTest.apk",
+        "sha256": "11d5676fb4d597d4ba1263d3b86b1c871cb7754d445a564795d3ab39b71b7390",
+        "bytes": 3383647,
+        "installedVerified": true
+      },
+      "release": {
+        "path": "android/app/build/outputs/apk/release/app-release-unsigned.apk",
+        "sha256": "ad27f9bad0637798b5803296ad404d7d023d1ee2b92a7e4f7d3b4a424380167f",
+        "bytes": 49600629,
+        "installed": false,
+        "signed": false
+      }
+    }
+  },
+  "instrumentation": {
+    "device-final": {
+      "passed": true,
+      "tests": [
+        {
+          "class": "com.lonnnnnng.flclash.ui.ListEntryMotionInstrumentedTest",
+          "test": "invalidImeKeepsInputAndRestoredClosingDoesNotReplayDraftCommit",
+          "code": 0
+        },
+        {
+          "class": "com.lonnnnnng.flclash.ui.ListEntryMotionInstrumentedTest",
+          "test": "entryAndEarlyCancelKeepScaleAndSingleScrimAcrossThemes",
+          "code": 0
+        },
+        {
+          "class": "com.lonnnnnng.flclash.ui.ProfileMoreEditorInstrumentedTest",
+          "test": "vis057EntryToolbarAndQuickEditorAcrossThemes",
+          "code": 0
+        },
+        {
+          "class": "com.lonnnnnng.flclash.ui.ProfileMoreEditorInstrumentedTest",
+          "test": "lastProtocolGroupLeavesAsOneBlockAndNewOwnerStartsSettled",
+          "code": 0
+        },
+        {
+          "class": "com.lonnnnnng.flclash.ui.ProfileMoreEditorInstrumentedTest",
+          "test": "vis056SnifferListDraftValidationReorderAndReceipt",
+          "code": 0
+        },
+        {
+          "class": "com.lonnnnnng.flclash.ui.ProfileMoreEditorInstrumentedTest",
+          "test": "parentRowsWaitForReceiptAndReverseWithoutLosingOldValue",
+          "code": 0
+        },
+        {
+          "class": "com.lonnnnnng.flclash.ui.ProfileMoreEditorInstrumentedTest",
+          "test": "vis058SearchEmptyAndEntryScrimAcrossThemes",
+          "code": 0
+        },
+        {
+          "class": "com.lonnnnnng.flclash.ui.ProfileMoreEditorInstrumentedTest",
+          "test": "emptyStateAndConfiguredRowsCrossfadeWithoutLeavingOutgoingActionsEnabled",
+          "code": 0
+        },
+        {
+          "class": "com.lonnnnnng.flclash.ui.GlobalSettingsInstrumentedTest",
+          "test": "dnsListDraftReorderQuickEditAndDiscard",
+          "code": 0
+        },
+        {
+          "class": "com.lonnnnnng.flclash.ui.ResourceInputMotionInstrumentedTest",
+          "test": "realToolsResourceInputsValidateSaveResetCancelAndReopenContinuously",
+          "code": 0
+        },
+        {
+          "class": "com.lonnnnnng.flclash.ui.ProfileExtensionEditorInstrumentedTest",
+          "test": "subpageTransitionsReverseAndOwnerChangeDropsOutgoingState",
+          "code": 0
+        },
+        {
+          "class": "com.lonnnnnng.flclash.ui.ProfileExtensionEditorInstrumentedTest",
+          "test": "pendingBatchDeleteBlocksRepeatedConfirmAndCancelUntilAcknowledged",
+          "code": 0
+        },
+        {
+          "class": "com.lonnnnnng.flclash.ui.ProfileExtensionEditorInstrumentedTest",
+          "test": "rulesFormReorderAndBatchDeletePersistTheDisplayedOrder",
+          "code": 0
+        },
+        {
+          "class": "com.lonnnnnng.flclash.ui.ProfileExtensionEditorInstrumentedTest",
+          "test": "selectionNeverLeaksAcrossProfileOrGlobalSubpage",
+          "code": 0
+        },
+        {
+          "class": "com.lonnnnnng.flclash.ui.ProfileExtensionEditorInstrumentedTest",
+          "test": "failedBatchDeleteKeepsSelectionAndConfirmationForRetry",
+          "code": 0
+        },
+        {
+          "class": "com.lonnnnnng.flclash.ui.ProfileExtensionEditorInstrumentedTest",
+          "test": "threePagesKeepIndependentScrollThroughBackAndRestoration",
+          "code": 0
+        },
+        {
+          "class": "com.lonnnnnng.flclash.ui.ProfileExtensionEditorInstrumentedTest",
+          "test": "globalControlsSearchDisableAndEditKeepStableRuleIdentity",
+          "code": 0
+        }
+      ],
+      "imageCount": 61,
+      "reportSha256": "b1a160523d254210161a3cf664f30701c940889c51b5a1b868aaa73bdc86d8d9"
+    },
+    "main-dns-final": {
+      "passed": true,
+      "tests": [
+        {
+          "class": "com.lonnnnnng.flclash.ui.MainGlobalDnsNaturalInstrumentedTest",
+          "test": "dnsNonEmptyEditorsPersistAndRestoreWithoutReplay",
+          "code": 0
+        }
+      ],
+      "imageCount": 10,
+      "reportSha256": "b38595aea3525a58a5a1b9b44b3dab293a22f48cc9bb66bebb5b25c7502da5da"
+    },
+    "parent-extension-natural-final": {
+      "passed": true,
+      "tests": [
+        {
+          "class": "com.lonnnnnng.flclash.ui.VisualMotionNaturalInstrumentedTest",
+          "test": "parentRowsAndExtensionPagesUseNaturalFramesAcrossThemes",
+          "code": 0
+        }
+      ],
+      "imageCount": 12,
+      "reportSha256": "b2f35e79179f0c87dba09c2407ae647de12c303fe2215da411eec4f8dc5bd15d"
+    }
+  },
+  "finalTotal": {
+    "tests": 19,
+    "failures": 0,
+    "screenshots": 83
+  },
+  "videos": [
+    {
+      "path": "/Users/long/Documents/CodexProjects/clash-kotlin/acceptance-artifacts/parent-extension-continuity-poco-20261129/main-dns-final/route.mp4",
+      "bytes": 31542833,
+      "sha256": "3caed65a846a96601e046eef64ab5e6a6097a3798e1404cb1ff7b3ba311e0451",
+      "frames": 1372,
+      "durationSeconds": 55.768278,
+      "strictlyIncreasingPts": true,
+      "performanceEvidence": false
+    },
+    {
+      "path": "/Users/long/Documents/CodexProjects/clash-kotlin/acceptance-artifacts/parent-extension-continuity-poco-20261129/parent-extension-natural-final/route.mp4",
+      "bytes": 22812329,
+      "sha256": "53cf77666048ac159c7c2d7f51d5eea46668113b5d22cd3c1dc8b74295fa5ee7",
+      "frames": 870,
+      "durationSeconds": 34.004078,
+      "strictlyIncreasingPts": true,
+      "performanceEvidence": false
+    },
+    {
+      "path": "/Users/long/Documents/CodexProjects/clash-kotlin/acceptance-artifacts/list-input-continuity-poco-20261129/reference-entry-route.mp4",
+      "bytes": 6340601,
+      "sha256": "3c22396fe237b2fb68cceeebba0506a12da93438df70e8c8cb495df9b45c7af6",
+      "frames": 719,
+      "durationSeconds": 30.777911,
+      "strictlyIncreasingPts": true,
+      "performanceEvidence": false
+    }
+  ],
+  "protection": {
+    "referenceInstallUnchanged": true,
+    "settingsUnchanged": true,
+    "originalYamlUnchanged": true,
+    "referenceDnsRestored": true
+  },
+  "cleanup": [
+    {
+      "remote": "/sdcard/Movies/vis105-reference-entry.mp4",
+      "sha256": "3c22396fe237b2fb68cceeebba0506a12da93438df70e8c8cb495df9b45c7af6",
+      "removed": true
+    },
+    {
+      "remote": "/sdcard/Movies/vis106-main-dns-final.mp4",
+      "sha256": "3caed65a846a96601e046eef64ab5e6a6097a3798e1404cb1ff7b3ba311e0451",
+      "removed": true
+    },
+    {
+      "remote": "/sdcard/Movies/vis106-parent-extension-natural-final.mp4",
+      "sha256": "53cf77666048ac159c7c2d7f51d5eea46668113b5d22cd3c1dc8b74295fa5ee7",
+      "removed": true
+    },
+    {
+      "remote": "/sdcard/Download/vis105-reference-window.xml",
+      "sha256": "3e55754798b409a3fd6991d0bf50887dcac98873adeadaa8b63b624ee78cd2c1",
+      "removed": true
+    },
+    {
+      "package": "com.lonnnnnng.flclash.motion.test",
+      "sha256": "11d5676fb4d597d4ba1263d3b86b1c871cb7754d445a564795d3ab39b71b7390",
+      "uninstalled": true
+    },
+    {
+      "package": "com.lonnnnnng.flclash.motion",
+      "sha256": "04e2293b2d728cd5130aec89c761e05985c4c4c1400001bb60829cd7cb5dfa6c",
+      "uninstalled": true
+    }
+  ],
+  "sourceManifestSha256": "7064814e7a7c02ece7b6fb90f30d17159c3ff5229127af2065fe9c4447e9d6c6",
+  "failureHistory": [
+    {
+      "path": "/Users/long/Documents/CodexProjects/clash-kotlin/acceptance-artifacts/list-input-continuity-poco-20261129/device-resume/component-1/instrumentation.log",
+      "result": "1/2; entry cancel width 922.29346 -> 908.37756 before fix",
+      "cause": "external closing effect let entry progress advance one more frame",
+      "fixed": "synchronous motion.close at accepted cancellation/confirmation; final 2/2"
+    },
+    {
+      "path": "review only",
+      "result": "candidate onMove/onDrop used frozen shown.ordered",
+      "fixed": "live ordered commit; final existing reorder test passed"
+    },
+    {
+      "path": "/Users/long/Documents/CodexProjects/clash-kotlin/acceptance-artifacts/parent-extension-continuity-poco-20261129/build-final.log",
+      "result": "test compile unresolved density",
+      "fixed": "target displayMetrics; final build passed"
+    }
+  ],
+  "limitations": [
+    "Extension transition covers body; title and toolbar remain updated by existing single-window host",
+    "Extension natural route uses production components with fixed in-memory domain data; not MainActivity/Room/core application",
+    "No new menu Perfetto or stable performance gain claim",
+    "Latest Flutter full extension route and complete pixel/frame parity remain pending"
+  ],
+  "committed": false,
+  "pushed": false,
+  "released": false,
+  "publicVersionUnchanged": "0.1.24"
+}

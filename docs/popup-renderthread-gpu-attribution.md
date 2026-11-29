@@ -1,4 +1,8 @@
+> **2026-11-29 VIS-107统计修正**：旧open-window阶段不包含首个建窗帧。新增`tool/perfetto_menu_construction_frames.sql`按实际Popup组合切片关联UI根帧，已重算104四条trace并采当前诊断R8两轮；本轮建窗71.694／69.952ms、Running50.486／55.627ms，后续打开阶段最大71.450／24.076ms波动明显。关闭Binder中位6.241／6.746ms包含在Compose释放12.735／12.600ms内。discarded87／89来源、GPU/fence仍未闭环，不宣称稳定收益。[107记录](extension-chrome-reference-alignment.md)。
+
 # 菜单动画后续帧与 GPU 等待归因
+
+> **2026-11-29后续104**：声明已由用户本人确认；完整DNS／Sniffer与资源浮框运行路线、最终布局修正和四轮同机菜单对照已补。本页以下为前组切片，等待声明／未做运行对照等限制以[104接续](full-reference-route-continuation.md)与[证据](acceptance/full-reference-routes-poco-20261129.json)为当前状态；完整视觉和稳定性能收益仍PARTIAL。
 
 ## 2026-11-25 POCO F2 Pro / API36 R8 双次采样
 
@@ -35,4 +39,4 @@ FrameTimeline 必须用 `actual_frame_timeline_slice.id` 统计，不能把同 t
 
 证据来自独立 Performance-R8 包的真实 MainActivity来源菜单，不是普通正式签名 Release。它显示打开/关闭两段都能出现 RenderThread 编译活动，少量 KGSL等待只在部分轮次与阶段边界重叠；没有建立稳定的 GPU 根因、没有验证菜单优化收益。完整 Flutter 连续页面对照也未完成。本条为采集与分析，不修改产品 UI。
 
-[结构化验收 JSON](acceptance/sniffer-continuation-poco-20261125.json)，[原始 trace 与派生 CSV](../acceptance-artifacts/sniffer-continuation-poco-20261125/)。
+[结构化验收 JSON](acceptance/sniffer-continuation-poco-20261125.json)，[原始 trace 与派生 CSV](../../acceptance-artifacts/sniffer-continuation-poco-20261125/)。

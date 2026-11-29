@@ -125,8 +125,8 @@ internal fun GlobalDnsListEditor(field: String, title: String, initial: List<Str
         }
     })
     entry?.let { editingId ->
-        MoreListEntryDialog(if (editingId.isEmpty()) tr("添加") else tr("编辑"), input.text, inputError,
-            { if (it.length <= 4096) { input = TextFieldValue(it); inputError = null } }, { entry = null }) {
+        MoreListEntryDialog(if (editingId.isEmpty()) tr("添加") else tr("编辑"), input, inputError,
+            { if (it.text.length <= 4096) { input = it; inputError = null } }, { entry = null }) {
                 val value = input.text.trim()
                 runCatching {
                     require('\n' !in value && '\r' !in value && value.isNotEmpty()) { "每行填写一个有效值" }
@@ -135,8 +135,8 @@ internal fun GlobalDnsListEditor(field: String, title: String, initial: List<Str
                     validate(next)
                     entries = if (editingId.isEmpty()) entries + listOf(UUID.randomUUID().toString(), value)
                         else rows.flatMap { listOf(it.id, if (it.id == editingId) value else it.title) }
-                    entry = null
-                }.onFailure { inputError = it.message }
+                    inputError = null
+                }.onFailure { inputError = it.message }.isSuccess
         }
     }
     if (quick) MoreListQuickEditor(title, quickText, "global_dns_list_quick_input", { quickText = it }, { quick = false }) { text ->

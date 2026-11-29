@@ -23,6 +23,142 @@ class ProfileExtensionEditorInstrumentedTest {
     private var exits = 0
     private var scriptsOpened = 0
 
+    @Test fun titleAndBodyShareDisplacementAndOneWindowAcrossForwardAndBack() {
+        render()
+        compose.onNodeWithTag("extension_global_control").performScrollTo().performClick()
+        fun x(tag: String) = compose.onNodeWithTag(tag).fetchSemanticsNode().layoutInfo.coordinates.localToWindow(androidx.compose.ui.geometry.Offset.Zero).x
+        fun title() = x("profile_page_title")
+        fun body() = x("extension_global_search")
+        val settledTitle = title(); val settledBody = body()
+        compose.onNodeWithTag("profile_extension_back").performClick()
+        compose.onNodeWithTag("extension_global_control").assertIsDisplayed()
+        compose.waitForIdle()
+        fun windows(): Int {
+            var count = 0
+            InstrumentationRegistry.getInstrumentation().runOnMainSync {
+                count = android.view.inspector.WindowInspector.getGlobalWindowViews().count { it.isAttachedToWindow }
+            }
+            return count
+        }
+        val before = windows()
+        fun backdrop(): Int {
+            val bitmap = checkNotNull(InstrumentationRegistry.getInstrumentation().uiAutomation.takeScreenshot())
+            return android.graphics.Color.red(bitmap.getPixel(bitmap.width / 2, bitmap.height * 7 / 8)).also { bitmap.recycle() }
+        }
+        val settledBackdrop = backdrop()
+        try {
+            compose.mainClock.autoAdvance = false
+            compose.onNodeWithTag("extension_global_control").performClick()
+            compose.mainClock.advanceTimeByFrame(); compose.mainClock.advanceTimeBy(96); compose.waitForIdle()
+            assertTrue(title() - settledTitle > 5f)
+            assertEquals("标题和正文必须在同一动画层", title() - settledTitle, body() - settledBody, 2f)
+            assertEquals(before, windows())
+            compose.onNodeWithTag("profile_extension_apply").assertDoesNotExist()
+            capture("vis107_chrome_forward_96")
+            assertEquals("整页过渡不能透出窗口遮罩压暗底色", settledBackdrop.toFloat(), backdrop().toFloat(), 3f)
+            compose.mainClock.advanceTimeBy(500); compose.waitForIdle()
+            compose.mainClock.autoAdvance = true
+            compose.onNodeWithTag("extension_global_search").performClick().performTextInput("global.test")
+            androidx.test.espresso.Espresso.closeSoftKeyboard()
+            compose.mainClock.autoAdvance = false
+            compose.onNodeWithTag("extension_global_edit").performScrollTo().performClick()
+            compose.mainClock.advanceTimeBy(600); compose.waitForIdle()
+            compose.onNodeWithTag("profile_extension_back").performClick()
+            compose.mainClock.advanceTimeByFrame(); compose.mainClock.advanceTimeBy(96); compose.waitForIdle()
+            assertTrue(title() < settledTitle)
+            assertEquals(title() - settledTitle, body() - settledBody, 2f)
+            assertEquals(before, windows())
+            capture("vis107_chrome_back_96")
+            assertEquals(settledBackdrop.toFloat(), backdrop().toFloat(), 3f)
+            compose.mainClock.advanceTimeBy(500); compose.waitForIdle()
+            compose.runOnIdle { assertEquals(0, exits); assertEquals(0, applies) }
+        } finally { compose.mainClock.autoAdvance = true }
+    }
+
+    @Test fun presetsOnlyShowSelectedChecksAndRestoreWithoutApplyingAcrossThemes() {
+        val restoration = StateRestorationTester(compose)
+        render(current = false, restoration = restoration)
+        for (theme in listOf("light", "dark")) {
+            compose.runOnIdle { dark = theme == "dark" }
+            compose.onNodeWithTag("extension_presets").performScrollTo().performClick()
+            compose.onNodeWithTag("extension_preset_check_0").assertDoesNotExist()
+            capture("vis107_presets_unselected_$theme")
+            compose.onNodeWithTag("extension_preset_0").performClick()
+            compose.onNodeWithTag("extension_preset_1").performClick()
+            compose.onNodeWithTag("extension_preset_0").assertIsSelected()
+            compose.onNodeWithTag("extension_preset_check_0", useUnmergedTree = true).assertExists()
+            restoration.emulateSavedInstanceStateRestore()
+            compose.onNodeWithTag("extension_preset_0").assertIsSelected()
+            compose.onNodeWithTag("extension_preset_1").assertIsSelected()
+            capture("vis107_presets_selected_$theme")
+            compose.onNodeWithTag("extension_preset_0").performClick()
+            compose.onNodeWithTag("extension_preset_check_0", useUnmergedTree = true).assertDoesNotExist()
+            compose.onNodeWithTag("extension_presets_close").performClick()
+            compose.runOnIdle { assertEquals(1, screen.settings.rules.size); assertEquals(0, applies) }
+        }
+    }
+
+    @Test fun threePagesKeepIndependentScrollThroughBackAndRestoration() {
+        val restoration = StateRestorationTester(compose)
+        render(restoration = restoration)
+        compose.runOnIdle { screen = screen.copy(
+            settings = screen.settings.copy(rules = (0..30).map { ExtensionRule("l$it", "DOMAIN,local-$it.test,DIRECT") }),
+            globalRules = (0..24).map { ExtensionRule("g$it", "DOMAIN,global-$it.test,DIRECT") }) }
+        fun top(tag: String) = compose.onNodeWithTag(tag).fetchSemanticsNode().boundsInWindow.top
+        compose.onNodeWithTag("extension_global_control").performScrollTo()
+        val rootTop = top("extension_global_control")
+        compose.onNodeWithTag("extension_global_control").performClick()
+        compose.onNodeWithTag("extension_global_search").assertIsDisplayed()
+        compose.onNodeWithTag("extension_global_edit").performScrollTo()
+        val controlsTop = top("extension_global_edit")
+        compose.onNodeWithTag("extension_global_edit").performClick()
+        compose.onNodeWithTag("extension_rules_search").assertIsDisplayed()
+        compose.onNodeWithTag("extension_rule_g20").performScrollTo()
+        val globalTop = top("extension_rule_g20")
+        capture("vis106_extension_global_scrolled")
+        restoration.emulateSavedInstanceStateRestore()
+        assertEquals(globalTop, top("extension_rule_g20"), 2f)
+        compose.onNodeWithTag("profile_extension_back").performClick()
+        assertEquals(controlsTop, top("extension_global_edit"), 2f)
+        compose.onNodeWithTag("extension_global_edit").performClick()
+        assertEquals(globalTop, top("extension_rule_g20"), 2f)
+        compose.onNodeWithTag("profile_extension_back").performClick()
+        compose.onNodeWithTag("profile_extension_back").performClick()
+        assertEquals(rootTop, top("extension_global_control"), 2f)
+        capture("vis106_extension_root_restored")
+        compose.runOnIdle { assertEquals(31, screen.settings.rules.size); assertEquals(25, screen.globalRules.size); assertEquals(0, exits) }
+    }
+
+    @Test fun subpageTransitionsReverseAndOwnerChangeDropsOutgoingState() {
+        render()
+        compose.onNodeWithTag("extension_global_control").performScrollTo()
+        try {
+            compose.mainClock.autoAdvance = false
+            compose.onNodeWithTag("extension_global_control").performClick()
+            compose.mainClock.advanceTimeByFrame(); compose.mainClock.advanceTimeBy(80); compose.waitForIdle()
+            val forward = compose.onNodeWithTag("extension_page_1").fetchSemanticsNode().boundsInWindow.left
+            assertTrue("前进新页仍应从右侧进入", forward > 40f)
+            compose.onNodeWithTag("extension_rule_select_r").assertDoesNotExist()
+            capture("vis106_extension_forward_80")
+            compose.onNodeWithTag("profile_extension_back").performClick()
+            compose.mainClock.advanceTimeByFrame(); compose.mainClock.advanceTimeBy(80); compose.waitForIdle()
+            compose.onNodeWithTag("extension_global_search").assertDoesNotExist()
+            capture("vis106_extension_reverse_80")
+            compose.mainClock.advanceTimeBy(600); compose.waitForIdle()
+            compose.onNodeWithTag("extension_global_control").assertIsDisplayed()
+            compose.onNodeWithTag("extension_global_control").performClick()
+            compose.mainClock.advanceTimeBy(600); compose.waitForIdle()
+            compose.onNodeWithTag("extension_global_edit").performScrollTo().performClick()
+            compose.mainClock.advanceTimeBy(80); compose.waitForIdle()
+            compose.runOnIdle { screen = screen.copy(profile = screen.profile!!.copy(id = 10603)) }
+            compose.mainClock.advanceTimeBy(600); compose.waitForIdle()
+            compose.onNodeWithTag("profile_extension_mode_standard").assertIsDisplayed()
+            compose.onNodeWithTag("extension_global_search").assertDoesNotExist()
+            compose.onNodeWithTag("extension_rules_search").assertDoesNotExist()
+            compose.runOnIdle { assertEquals(0, exits); assertEquals(1, screen.settings.rules.size); assertEquals(1, screen.globalRules.size) }
+        } finally { compose.mainClock.autoAdvance = true }
+    }
+
     @Test fun filteredBatchDeleteOnlyRemovesVisibleSelectionAndKeepsHiddenSelection() {
         assertPortraitDefaultFontConfiguration()
         render()

@@ -1,13 +1,6 @@
 package com.lonnnnnng.flclash.ui
 
 import androidx.compose.foundation.layout.*
-import androidx.compose.foundation.gestures.detectTapGestures
-import androidx.compose.foundation.text.BasicTextField
-import androidx.compose.ui.input.pointer.pointerInput
-import androidx.compose.ui.graphics.SolidColor
-import com.lonnnnnng.flclash.ui.theme.LocalKClashDarkTheme
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.*
 import androidx.compose.material3.*
@@ -15,8 +8,6 @@ import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalView
-import androidx.compose.ui.window.DialogWindowProvider
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.platform.testTag
@@ -24,8 +15,6 @@ import androidx.compose.ui.text.TextRange
 import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import androidx.compose.ui.window.Dialog
-import androidx.compose.ui.window.DialogProperties
 
 @Composable
 internal fun MoreListActionPill(content: @Composable RowScope.() -> Unit) {
@@ -34,44 +23,24 @@ internal fun MoreListActionPill(content: @Composable RowScope.() -> Unit) {
     }
 }
 
-/** 作者 long：单项输入在键盘上方保持完整表单；确认只改草稿，不伪装成父配置已保存。 */
+/** 作者 long：确认只改父列表草稿，保留窗口完成退场；重建仅恢复关闭意图，不能重放已经受理的单项。 */
 @Composable
-internal fun MoreListEntryDialog(title: String, input: String, error: String?, onInput: (String) -> Unit,
-    onDismiss: () -> Unit, onConfirm: () -> Unit) {
-    Dialog(onDismissRequest = onDismiss,
-        properties = DialogProperties(usePlatformDefaultWidth = false, decorFitsSystemWindows = false)) {
-        val dark = LocalKClashDarkTheme.current
-        val window = (LocalView.current.parent as? DialogWindowProvider)?.window
-        // 作者 long：只设置本输入窗口的遮罩，沿Prism深浅色透明度；不能依赖Android默认dim把浅色背景压黑。
-        SideEffect { window?.setDimAmount(if (dark) .48f else .20f) }
-        val panelColor = if (dark) MaterialTheme.colorScheme.surfaceContainerHigh else dashboardCardColor()
-        val inputColor = if (dark) MaterialTheme.colorScheme.surfaceContainerHighest else dashboardPageColor()
-        Box(Modifier.fillMaxSize().pointerInput(onDismiss) { detectTapGestures { onDismiss() } }.safeDrawingPadding().imePadding().padding(horizontal = 40.dp, vertical = 24.dp),
-            contentAlignment = Alignment.Center) {
-            Surface(Modifier.widthIn(max = 348.dp).fillMaxWidth().testTag("more_list_entry_dialog"),
-                shape = AppSuperellipseShape(34.dp), color = panelColor) {
-                Column(Modifier.pointerInput(Unit) { detectTapGestures { } }.verticalScroll(rememberScrollState()), horizontalAlignment = Alignment.CenterHorizontally) {
-                    Text(title, Modifier.padding(start = 30.dp, top = 21.dp, end = 30.dp), style = MaterialTheme.typography.bodyLarge)
-                    Column(Modifier.fillMaxWidth().padding(start = 16.dp, top = 16.dp, end = 16.dp, bottom = 20.dp)) {
-                        Surface(shape = AppSuperellipseShape(24.dp), color = inputColor) {
-                            BasicTextField(input, onInput, Modifier.fillMaxWidth().heightIn(min = 48.dp)
-                                .padding(horizontal = 14.dp, vertical = 12.dp).testTag("more_list_entry_input"),
-                                textStyle = MaterialTheme.typography.bodyLarge.copy(color = MaterialTheme.colorScheme.onSurface),
-                                cursorBrush = SolidColor(MaterialTheme.colorScheme.primary), minLines = 1, maxLines = 5,
-                                decorationBox = { inner -> Box {
-                                    if (input.isEmpty()) Text(tr("值"), color = MaterialTheme.colorScheme.onSurfaceVariant)
-                                    inner()
-                                } })
-                        }
-                        error?.let { Text(tr(it), Modifier.padding(top = 8.dp).testTag("more_list_input_error"),
-                            color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodySmall) }
-                    }
-                    Button(onClick = onConfirm, shape = AppSuperellipseShape(24.dp),
-                        modifier = Modifier.padding(start = 16.dp, end = 16.dp, bottom = 16.dp).fillMaxWidth().height(48.dp)
-                            .testTag("more_list_entry_confirm")) { Text(tr("确定")) }
-                }
-            }
-        }
+internal fun MoreListEntryDialog(title: String, input: TextFieldValue, error: String?, onInput: (TextFieldValue) -> Unit,
+    onDismiss: () -> Unit, onConfirm: () -> Boolean) {
+    var closing by rememberSaveable { mutableStateOf(false) }
+    val motion = remember { ScalarDialogMotion(closing) }
+    // 作者 long：取消/成功受理当帧冻结大小；等待外部状态的LaunchedEffect会让入场多跑一帧后才反向。
+    fun close() { motion.close(); closing = true }
+    FloatingInputDialog(title, "more_list_entry_dialog", busy = false, confirmEnabled = true,
+        onDismiss = ::close, onConfirm = {
+            // 作者 long：同步锁住本次成功提交，阻止动画首帧前的双击或迟到IME再次追加；校验失败不退出。
+            if (!closing && onConfirm()) close()
+        }, confirmLabel = tr("确定"), error = error, errorTag = "more_list_input_error",
+        confirmTag = "more_list_entry_confirm", externallyClosing = closing,
+        dismissAfterAcknowledgement = true, onExitComplete = onDismiss,
+        showCancelButton = false, hideKeyboardOnSubmit = false, motion = motion) { enabled, submit ->
+        FloatingInputField(input, onInput, "more_list_entry_input", enabled, submit,
+            placeholder = tr("值"), invalid = error != null)
     }
 }
 

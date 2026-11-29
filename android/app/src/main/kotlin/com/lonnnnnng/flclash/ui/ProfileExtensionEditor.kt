@@ -1,5 +1,11 @@
 package com.lonnnnnng.flclash.ui
 
+import androidx.compose.animation.*
+import androidx.compose.animation.core.tween
+import androidx.compose.foundation.ScrollState
+import androidx.compose.ui.draw.clipToBounds
+import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.background
 import androidx.compose.foundation.gestures.detectDragGesturesAfterLongPress
@@ -15,6 +21,8 @@ import androidx.compose.runtime.saveable.listSaver
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.foundation.selection.selectable
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
@@ -52,6 +60,12 @@ internal fun ProfileExtensionRoute(id: Long, controller: ProfileExtensionControl
     }
 }
 
+private data class ExtensionPageSnapshot(
+    val owner: Long?, val page: Int, val state: ProfileExtensionUiState, val scripts: List<Script>,
+    val rules: List<ExtensionRule>, val ordered: List<ExtensionRule>, val visible: List<ExtensionRule>,
+    val query: String, val selected: Set<String>, val sorting: Boolean, val selectedVisibleIds: Set<String>,
+)
+
 /** 作者 long：列表操作即时保存为扩展元数据；当前配置显式或退出应用，未选中的配置只保存，不切换核心。 */
 @Composable
 internal fun ProfileExtensionEditor(state: ProfileExtensionUiState, scripts: List<Script>, onDismiss: () -> Unit,
@@ -64,17 +78,17 @@ internal fun ProfileExtensionEditor(state: ProfileExtensionUiState, scripts: Lis
     onRetryPending: () -> Unit = {}, onDiscardPending: () -> Unit = {}) {
     val ownerId = state.draft?.profileId ?: state.profile?.id
     var subpage by rememberSaveable(ownerId) { mutableIntStateOf(0) }
-    var query by rememberSaveable(subpage) { mutableStateOf("") }
-    var formId by rememberSaveable { mutableStateOf<String?>(null) }
+    var query by rememberSaveable(ownerId, subpage) { mutableStateOf("") }
+    var formId by rememberSaveable(ownerId) { mutableStateOf<String?>(null) }
     // 作者 long：表单持有打开时的原规则身份与原值；列表回读失去该ID不能把“编辑”解释为“新增”。
-    var formOriginalValue by rememberSaveable { mutableStateOf<String?>(null) }
-    var pendingRuleId by rememberSaveable { mutableStateOf<String?>(null) }
-    var pendingRuleValue by rememberSaveable { mutableStateOf<String?>(null) }
+    var formOriginalValue by rememberSaveable(ownerId) { mutableStateOf<String?>(null) }
+    var pendingRuleId by rememberSaveable(ownerId) { mutableStateOf<String?>(null) }
+    var pendingRuleValue by rememberSaveable(ownerId) { mutableStateOf<String?>(null) }
     val selectedSaver = listSaver<Set<String>, String>(save = { it.toList() }, restore = { it.toSet() })
     var selected by rememberSaveable(ownerId, subpage, stateSaver = selectedSaver) { mutableStateOf(setOf<String>()) }
-    var sorting by rememberSaveable(subpage) { mutableStateOf(false) }
-    var showTarget by rememberSaveable { mutableStateOf(false) }
-    var showPresets by rememberSaveable { mutableStateOf(false) }
+    var sorting by rememberSaveable(ownerId, subpage) { mutableStateOf(false) }
+    var showTarget by rememberSaveable(ownerId) { mutableStateOf(false) }
+    var showPresets by rememberSaveable(ownerId) { mutableStateOf(false) }
     var confirmDelete by rememberSaveable(ownerId, subpage) { mutableStateOf(false) }
     var deleteAttempted by rememberSaveable(ownerId, subpage) { mutableStateOf(false) }
     var pendingDeleteIds by rememberSaveable(ownerId, subpage) { mutableStateOf(emptyList<String>()) }
@@ -123,110 +137,142 @@ internal fun ProfileExtensionEditor(state: ProfileExtensionUiState, scripts: Lis
             else onDismiss()
         }
     }
-    ProfileEditorPage(onDismissRequest = ::back, backTag = "profile_extension_back",
-        title = { Text(when (subpage) { 1 -> tr("管理全局附加规则"); 2 -> tr("全局附加规则"); else -> tr("扩展") }) },
-        confirmButton = {
-            if (subpage == 0 && state.isCurrent && (!state.applied || state.applying)) TextButton(onClick = onApply, enabled = canChange,
-                modifier = Modifier.testTag("profile_extension_apply")) {
-                if (state.applying) CircularProgressIndicator(Modifier.size(20.dp)) else Text(tr("立即应用"))
-            }
-        }, text = {
-            Column(Modifier.fillMaxWidth().verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                state.error?.let { error ->
-                    Text(tr(error), color = MaterialTheme.colorScheme.error, modifier = Modifier.testTag("profile_extension_error"))
-                    Row {
-                        TextButton(onClick = when { state.draft?.pending != null -> onRetryPending; state.profile == null -> onRetry; else -> onApply },
-                            enabled = !busy && !state.blocked) { Text(if (state.draft?.pending?.committed == true) tr("继续编辑") else tr("重试")) }
-                        if (state.draft?.pending != null) TextButton(onClick = onDiscardPending, enabled = !busy) { Text(tr("放弃这次保存")) }
-                        TextButton(onClick = onSkipApply, enabled = !busy) { Text(tr("暂不应用并退出")) }
-                    }
-                }
-                if (state.loading) CircularProgressIndicator(Modifier.padding(24.dp))
-                state.profile?.let { profile ->
-                    if (subpage == 0) {
-                        Text(profile.realLabel, Modifier.padding(top = 8.dp), style = MaterialTheme.typography.titleMedium, maxLines = 1, overflow = TextOverflow.Ellipsis)
-                        Text(if (state.saving) tr("保存中…") else if (state.draft?.pending != null) tr("上次保存待处理") else if (!state.isCurrent) tr("已保存，选用此配置时应用") else if (state.applied) tr("已应用") else tr("已保存，返回时自动应用"),
-                            style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                        ProfileFormSection {
-                            listOf("standard" to tr("标准"), "script" to tr("脚本")).forEach { (mode, label) ->
-                                Row(Modifier.fillMaxWidth().heightIn(min = 64.dp).clickable(enabled = canChange) { onMode(mode) }.testTag("profile_extension_mode_$mode"), verticalAlignment = Alignment.CenterVertically) {
-                                    RadioButton(selected = state.mode == mode, onClick = null)
-                                    Column(Modifier.padding(start = 12.dp).weight(1f)) {
-                                        Text(label, style = MaterialTheme.typography.titleSmall)
-                                        Text(if (mode == "standard") tr("附加规则并设置默认目标") else tr("通过 JavaScript 修改配置"), style = MaterialTheme.typography.bodySmall,
-                                            color = MaterialTheme.colorScheme.onSurfaceVariant)
-                                    }
+    val rootScroll = rememberSaveable(ownerId, saver = ScrollState.Saver) { ScrollState(0) }
+    val controlsScroll = rememberSaveable(ownerId, saver = ScrollState.Saver) { ScrollState(0) }
+    val globalScroll = rememberSaveable(ownerId, saver = ScrollState.Saver) { ScrollState(0) }
+    val pageSnapshot = ExtensionPageSnapshot(ownerId, subpage, state, scripts, rules, ordered, visible, query, selected, sorting, selectedVisibleIds)
+    val direction = if (LocalLayoutDirection.current == LayoutDirection.Ltr) 1 else -1
+    fun navigate(page: Int) {
+        if (busy) return
+        subpage = page; query = ""; selected = emptySet(); sorting = false
+    }
+    ProfileEditorWindow(onDismissRequest = ::back) {
+        // 作者 long：标题、返回和保存操作与正文共享同一页面快照和时钟，不能先切标题再让旧正文退场。
+        key(ownerId) {
+            // 作者 long：新旧页同时淡变时仍有不透明底面，不能透出Dialog的系统遮罩而让浅色整屏闪灰。
+            AnimatedContent(pageSnapshot, contentKey = { it.page }, modifier = Modifier.fillMaxSize().background(dashboardPageColor()).clipToBounds(),
+                transitionSpec = {
+                    val sign = if (targetState.page > initialState.page) direction else -direction
+                    ((slideInHorizontally(tween(450, easing = SheetPageEasing)) { it * sign / 4 } + fadeIn(tween(180, delayMillis = 68))) togetherWith
+                        (slideOutHorizontally(tween(450, easing = SheetPageEasing)) { -it * sign / 4 } + fadeOut(tween(135)))).using(null)
+                }, label = "extensionPage") { shown ->
+                val pageActive = shown.owner == ownerId && shown.page == subpage
+                val pageCanChange = canChange && pageActive
+                val pageScroll = when (shown.page) { 1 -> controlsScroll; 2 -> globalScroll; else -> rootScroll }
+                Box(Modifier.fillMaxSize().background(dashboardPageColor()).testTag("extension_page_${shown.page}").blockSheetInput(!pageActive)) {
+                    ProfileEditorPageContent(onDismissRequest = { if (pageActive) back() },
+                        title = { Text(when (shown.page) { 1 -> tr("管理全局附加规则"); 2 -> tr("全局附加规则"); else -> tr("扩展") }) },
+                        backTag = "profile_extension_back", navigationButtonSurface = true,
+                        navigationButtonSize = 40.dp, toolbarHeight = 72.dp,
+                        confirmButton = {
+                            if (shown.page == 0 && shown.state.isCurrent && (!shown.state.applied || shown.state.applying)) {
+                                TextButton(onClick = { if (pageActive) onApply() }, enabled = pageCanChange,
+                                    modifier = Modifier.testTag("profile_extension_apply")) {
+                                    if (shown.state.applying) CircularProgressIndicator(Modifier.size(20.dp)) else Text(tr("立即应用"))
                                 }
                             }
-                        }
-                    }
-                    if (subpage == 1) {
-                        OutlinedTextField(query, { query = it }, label = { Text(tr("搜索全局规则")) }, modifier = Modifier.fillMaxWidth().testTag("extension_global_search"), singleLine = true)
-                        state.globalRules.filter { it.value.contains(query, true) }.forEach { rule ->
-                            Row(Modifier.fillMaxWidth().clickable(canChange) { onDisabled(state.settings.disabledGlobalRuleIds.let { if (rule.id in it) it - rule.id else it + rule.id }) }, verticalAlignment = Alignment.CenterVertically) {
-                                Text(rule.value, Modifier.weight(1f), style = MaterialTheme.typography.bodyMedium)
-                                Switch(checked = rule.id !in state.settings.disabledGlobalRuleIds, onCheckedChange = { checked ->
-                                    onDisabled(if (checked) state.settings.disabledGlobalRuleIds - rule.id else state.settings.disabledGlobalRuleIds + rule.id)
-                                }, enabled = canChange, modifier = Modifier.testTag("extension_global_toggle_${rule.id}"))
+                        }, text = {
+                        Column(Modifier.fillMaxWidth().verticalScroll(pageScroll), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                            shown.state.error?.let { error ->
+                                Text(tr(error), color = MaterialTheme.colorScheme.error, modifier = Modifier.testTag("profile_extension_error"))
+                                Row {
+                                    TextButton(onClick = when { shown.state.draft?.pending != null -> onRetryPending; shown.state.profile == null -> onRetry; else -> onApply },
+                                        enabled = pageActive && !busy && !shown.state.blocked) { Text(if (shown.state.draft?.pending?.committed == true) tr("继续编辑") else tr("重试")) }
+                                    if (shown.state.draft?.pending != null) TextButton(onClick = onDiscardPending, enabled = pageActive && !busy) { Text(tr("放弃这次保存")) }
+                                    TextButton(onClick = onSkipApply, enabled = pageActive && !busy) { Text(tr("暂不应用并退出")) }
+                                }
+                            }
+                            if (shown.state.loading) CircularProgressIndicator(Modifier.padding(24.dp))
+                            shown.state.profile?.let { profile ->
+                                if (shown.page == 0) {
+                                    Text(profile.realLabel, Modifier.padding(top = 8.dp), style = MaterialTheme.typography.titleMedium, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                                    Text(if (shown.state.saving) tr("保存中…") else if (shown.state.draft?.pending != null) tr("上次保存待处理") else if (!shown.state.isCurrent) tr("已保存，选用此配置时应用") else if (shown.state.applied) tr("已应用") else tr("已保存，返回时自动应用"),
+                                        style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                                    ProfileFormSection {
+                                        listOf("standard" to tr("标准"), "script" to tr("脚本")).forEach { (mode, label) ->
+                                            Row(Modifier.fillMaxWidth().heightIn(min = 64.dp).clickable(enabled = pageCanChange) { onMode(mode) }.testTag("profile_extension_mode_$mode"), verticalAlignment = Alignment.CenterVertically) {
+                                                RadioButton(selected = shown.state.mode == mode, onClick = null)
+                                                Column(Modifier.padding(start = 12.dp).weight(1f)) {
+                                                    Text(label, style = MaterialTheme.typography.titleSmall)
+                                                    Text(if (mode == "standard") tr("附加规则并设置默认目标") else tr("通过 JavaScript 修改配置"), style = MaterialTheme.typography.bodySmall,
+                                                        color = MaterialTheme.colorScheme.onSurfaceVariant)
+                                                }
+                                            }
+                                        }
+                                    }
+                                }
+                                if (shown.page == 1) {
+                                    OutlinedTextField(shown.query, { if (pageActive) query = it }, label = { Text(tr("搜索全局规则")) }, modifier = Modifier.fillMaxWidth().testTag("extension_global_search"), singleLine = true)
+                                    shown.state.globalRules.filter { it.value.contains(shown.query, true) }.forEach { rule ->
+                                        Row(Modifier.fillMaxWidth().clickable(pageCanChange) { onDisabled(shown.state.settings.disabledGlobalRuleIds.let { if (rule.id in it) it - rule.id else it + rule.id }) }, verticalAlignment = Alignment.CenterVertically) {
+                                            Text(rule.value, Modifier.weight(1f), style = MaterialTheme.typography.bodyMedium)
+                                            Switch(checked = rule.id !in shown.state.settings.disabledGlobalRuleIds, onCheckedChange = { checked ->
+                                                onDisabled(if (checked) shown.state.settings.disabledGlobalRuleIds - rule.id else shown.state.settings.disabledGlobalRuleIds + rule.id)
+                                            }, enabled = pageCanChange, modifier = Modifier.testTag("extension_global_toggle_${rule.id}"))
+                                        }
+                                    }
+                                    if (shown.state.globalRules.isEmpty()) Text(tr("暂无全局附加规则"), color = MaterialTheme.colorScheme.onSurfaceVariant)
+                                    TextButton(onClick = { if (pageActive) navigate(2) }, enabled = pageActive && !busy, modifier = Modifier.testTag("extension_global_edit")) { Text(tr("前往配置全局附加规则")) }
+                                } else if (shown.page == 2 || shown.state.mode == "standard") {
+                                    if (shown.page == 2) OutlinedTextField(shown.query, { if (pageActive) query = it }, label = { Text(tr("搜索规则")) }, modifier = Modifier.fillMaxWidth().testTag("extension_rules_search"), singleLine = true)
+                                    Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                                        Text(if (shown.selected.isEmpty()) tr("附加规则 · {0}", shown.rules.size) else tr("已选 {0} 项", shown.selected.size), Modifier.weight(1f), style = MaterialTheme.typography.titleSmall)
+                                        if (shown.selected.isNotEmpty()) {
+                                            IconButton(onClick = { selected = if (shown.visible.all { it.id in shown.selected }) emptySet() else shown.visible.map { it.id }.toSet() }, enabled = pageCanChange,
+                                                modifier = Modifier.testTag("extension_select_all")) { Icon(Icons.Outlined.SelectAll, null) }
+                                            IconButton(onClick = { deleteAttempted = false; confirmDelete = true }, enabled = pageCanChange && shown.selectedVisibleIds.isNotEmpty(), modifier = Modifier.testTag("extension_delete_selected")) { Icon(Icons.Outlined.Delete, null) }
+                                        } else {
+                                            IconButton(onClick = { sorting = !shown.sorting }, enabled = pageCanChange && shown.rules.size > 1, modifier = Modifier.testTag("extension_sort")) { Icon(Icons.Outlined.SwapVert, null) }
+                                            IconButton(onClick = { showPresets = true }, enabled = pageCanChange, modifier = Modifier.testTag("extension_presets")) { Icon(Icons.Outlined.AutoAwesome, null) }
+                                            IconButton(onClick = { formOriginalValue = null; formId = "new" }, enabled = pageCanChange, modifier = Modifier.testTag("extension_rule_add")) { Icon(Icons.Outlined.Add, null) }
+                                        }
+                                    }
+                                    if (shown.sorting) Text(tr("长按拖动调整顺序，或使用上下移动按钮"), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                                    if (shown.rules.isEmpty()) Text(tr("暂无附加规则"), Modifier.padding(vertical = 24.dp), color = MaterialTheme.colorScheme.onSurfaceVariant)
+                                    shown.visible.forEach { rule -> key(rule.id) {
+                                        ExtensionRuleRow(rule, shown.ordered.indexOf(rule), shown.ordered.size, shown.sorting, pageCanChange, rule.id in shown.selected,
+                                            onSelected = { selected = if (rule.id in shown.selected) shown.selected - rule.id else shown.selected + rule.id },
+                                            onEdit = { formOriginalValue = rule.value; formId = rule.id },
+                                            onMove = { to ->
+                                                val from = ordered.indexOfFirst { it.id == rule.id }
+                                                if (pageActive && from >= 0 && to in ordered.indices) ordered = ordered.toMutableList().apply { add(to, removeAt(from)) }
+                                            // 作者 long：上移按钮同一回调先改顺序再提交；绘制快照尚未重组，提交必须读取当前草稿。
+                                            }, onDrop = { if (pageActive) persist(ordered) }, onCancel = { if (pageActive) ordered = rules })
+                                    } }
+                                    if (shown.page != 2) {
+                                        ProfileSectionRow(tr("默认目标"), modifier = Modifier.testTag("extension_match_target"),
+                                            detail = profile.matchTarget ?: tr("跟随配置"), icon = Icons.Outlined.Route, enabled = pageCanChange) { showTarget = true }
+                                        if (profile.matchTarget != null && profile.matchTarget !in shown.state.targets) Text(tr("默认目标已不在配置中，请重新选择"), color = MaterialTheme.colorScheme.error)
+                                        TextButton(onClick = { if (pageActive) navigate(1) }, enabled = pageActive && !busy, modifier = Modifier.testTag("extension_global_control")) { Text(tr("管理全局附加规则")) }
+                                    }
+                                } else {
+                                    Text(tr("脚本"), style = MaterialTheme.typography.titleSmall)
+                                    if (shown.scripts.isEmpty()) Text(tr("暂无脚本，请先前往配置脚本"), Modifier.padding(vertical = 24.dp), color = MaterialTheme.colorScheme.onSurfaceVariant)
+                                    shown.scripts.forEach { script ->
+                                        Row(Modifier.fillMaxWidth().clickable(enabled = pageCanChange) { onScript(if (profile.scriptId == script.id) null else script.id) }
+                                            .padding(vertical = 8.dp).testTag("extension_script_${script.id}"), verticalAlignment = Alignment.CenterVertically) {
+                                            Icon(Icons.Outlined.Code, null)
+                                            Text(script.label, Modifier.weight(1f).padding(horizontal = 16.dp), maxLines = 2, overflow = TextOverflow.Ellipsis)
+                                            Checkbox(profile.scriptId == script.id, onCheckedChange = null)
+                                        }
+                                    }
+                                    TextButton(onClick = onOpenScripts, enabled = pageCanChange, modifier = Modifier.testTag("extension_manage_scripts")) { Text(tr("前往配置脚本")) }
+                                }
+                                if (shown.page == 0) {
+                                    HorizontalDivider(Modifier.padding(top = 12.dp))
+                                    ProfileSectionRow("DNS", modifier = Modifier.testTag("profile_extension_dns"), detail = tr("覆盖当前配置的 DNS 设置"),
+                                        icon = Icons.Outlined.Dns, enabled = canEditSource && pageCanChange, onClick = onDns)
+                                    ProfileSectionRow("Provider", modifier = Modifier.testTag("profile_extension_providers"), detail = tr("代理和规则资源"),
+                                        icon = Icons.Outlined.Cloud, enabled = canEditSource && pageCanChange, onClick = onProviders)
+                                }
+                                Spacer(Modifier.height(16.dp))
                             }
                         }
-                        if (state.globalRules.isEmpty()) Text(tr("暂无全局附加规则"), color = MaterialTheme.colorScheme.onSurfaceVariant)
-                        TextButton(onClick = { subpage = 2; query = "" }, modifier = Modifier.testTag("extension_global_edit")) { Text(tr("前往配置全局附加规则")) }
-                    } else if (global || state.mode == "standard") {
-                        if (global) OutlinedTextField(query, { query = it }, label = { Text(tr("搜索规则")) }, modifier = Modifier.fillMaxWidth().testTag("extension_rules_search"), singleLine = true)
-                        Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-                            Text(if (selected.isEmpty()) tr("附加规则 · {0}", rules.size) else tr("已选 {0} 项", selected.size), Modifier.weight(1f), style = MaterialTheme.typography.titleSmall)
-                            if (selected.isNotEmpty()) {
-                                IconButton(onClick = { selected = if (visible.all { it.id in selected }) emptySet() else visible.map { it.id }.toSet() }, enabled = canChange,
-                                    modifier = Modifier.testTag("extension_select_all")) { Icon(Icons.Outlined.SelectAll, null) }
-                                IconButton(onClick = { deleteAttempted = false; confirmDelete = true }, enabled = canChange && selectedVisibleIds.isNotEmpty(), modifier = Modifier.testTag("extension_delete_selected")) { Icon(Icons.Outlined.Delete, null) }
-                            } else {
-                                IconButton(onClick = { sorting = !sorting }, enabled = canChange && rules.size > 1, modifier = Modifier.testTag("extension_sort")) { Icon(Icons.Outlined.SwapVert, null) }
-                                IconButton(onClick = { showPresets = true }, enabled = canChange, modifier = Modifier.testTag("extension_presets")) { Icon(Icons.Outlined.AutoAwesome, null) }
-                                IconButton(onClick = { formOriginalValue = null; formId = "new" }, enabled = canChange, modifier = Modifier.testTag("extension_rule_add")) { Icon(Icons.Outlined.Add, null) }
-                            }
-                        }
-                        if (sorting) Text(tr("长按拖动调整顺序，或使用上下移动按钮"), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                        if (rules.isEmpty()) Text(tr("暂无附加规则"), Modifier.padding(vertical = 24.dp), color = MaterialTheme.colorScheme.onSurfaceVariant)
-                        visible.forEach { rule -> key(rule.id) {
-                            ExtensionRuleRow(rule, ordered.indexOf(rule), ordered.size, sorting, canChange, rule.id in selected,
-                                onSelected = { selected = if (rule.id in selected) selected - rule.id else selected + rule.id },
-                                onEdit = { formOriginalValue = rule.value; formId = rule.id },
-                                onMove = { to ->
-                                    val from = ordered.indexOfFirst { it.id == rule.id }
-                                    if (from >= 0 && to in ordered.indices) ordered = ordered.toMutableList().apply { add(to, removeAt(from)) }
-                                }, onDrop = { persist(ordered) }, onCancel = { ordered = rules })
-                        } }
-                        if (!global) {
-                            ProfileSectionRow(tr("默认目标"), modifier = Modifier.testTag("extension_match_target"),
-                                detail = profile.matchTarget ?: tr("跟随配置"), icon = Icons.Outlined.Route, enabled = canChange) { showTarget = true }
-                            if (profile.matchTarget != null && profile.matchTarget !in state.targets) Text(tr("默认目标已不在配置中，请重新选择"), color = MaterialTheme.colorScheme.error)
-                            TextButton(onClick = { subpage = 1; selected = emptySet(); sorting = false }, modifier = Modifier.testTag("extension_global_control")) { Text(tr("管理全局附加规则")) }
-                        }
-                    } else {
-                        Text(tr("脚本"), style = MaterialTheme.typography.titleSmall)
-                        if (scripts.isEmpty()) Text(tr("暂无脚本，请先前往配置脚本"), Modifier.padding(vertical = 24.dp), color = MaterialTheme.colorScheme.onSurfaceVariant)
-                        scripts.forEach { script ->
-                            Row(Modifier.fillMaxWidth().clickable(enabled = canChange) { onScript(if (profile.scriptId == script.id) null else script.id) }
-                                .padding(vertical = 8.dp).testTag("extension_script_${script.id}"), verticalAlignment = Alignment.CenterVertically) {
-                                Icon(Icons.Outlined.Code, null)
-                                Text(script.label, Modifier.weight(1f).padding(horizontal = 16.dp), maxLines = 2, overflow = TextOverflow.Ellipsis)
-                                Checkbox(profile.scriptId == script.id, onCheckedChange = null)
-                            }
-                        }
-                        TextButton(onClick = onOpenScripts, enabled = canChange, modifier = Modifier.testTag("extension_manage_scripts")) { Text(tr("前往配置脚本")) }
-                    }
-                    if (subpage == 0) {
-                        HorizontalDivider(Modifier.padding(top = 12.dp))
-                        ProfileSectionRow("DNS", modifier = Modifier.testTag("profile_extension_dns"), detail = tr("覆盖当前配置的 DNS 设置"),
-                            icon = Icons.Outlined.Dns, enabled = canEditSource && canChange, onClick = onDns)
-                        ProfileSectionRow("Provider", modifier = Modifier.testTag("profile_extension_providers"), detail = tr("代理和规则资源"),
-                            icon = Icons.Outlined.Cloud, enabled = canEditSource && canChange, onClick = onProviders)
-                    }
-                    Spacer(Modifier.height(16.dp))
+                    })
                 }
             }
-        })
+        }
+    }
     if (showTarget) ExtensionTargetPicker(state.profile?.matchTarget, state.targets, true, { showTarget = false }) { onTarget(it); showTarget = false }
     if (showPresets) ExtensionPresets({ showPresets = false }) { values ->
         persist(rules + values.map { ExtensionRule(UUID.randomUUID().toString(), it) }); showPresets = false
@@ -507,11 +553,14 @@ internal fun ExtensionPresets(onDismiss: () -> Unit, onAdd: (List<String>) -> Un
                 })
                 Column(Modifier.weight(1f).verticalScroll(scroll).padding(horizontal = 16.dp)
                     .padding(top = 8.dp, bottom = 20.dp)) {
+                    Surface(shape = AppSuperellipseShape(24.dp), color = dashboardCardColor()) {
+                    Column {
                     extensionPresets.forEachIndexed { index, (label, rules) ->
-                        Row(Modifier.fillMaxWidth().clickable {
+                        Row(Modifier.fillMaxWidth().selectable(index in selected, role = Role.Checkbox) {
                             selected = if (index in selected) selected - index else selected + index
-                        }.padding(vertical = 12.dp).testTag("extension_preset_$index"), verticalAlignment = Alignment.CenterVertically) {
-                            Icon(extensionPresetIcons[index], null, Modifier.padding(end = 16.dp), tint = MaterialTheme.colorScheme.onSurfaceVariant)
+                        }.heightIn(min = 56.dp).padding(horizontal = 16.dp, vertical = 12.dp).testTag("extension_preset_$index"), verticalAlignment = Alignment.CenterVertically) {
+                            Icon(extensionPresetIcons[index], null, Modifier.size(24.dp), tint = MaterialTheme.colorScheme.primary)
+                            Spacer(Modifier.width(16.dp))
                             Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
                                 Text(label, style = MaterialTheme.typography.titleMedium)
                                 rules.forEach { raw ->
@@ -519,9 +568,14 @@ internal fun ExtensionPresets(onDismiss: () -> Unit, onAdd: (List<String>) -> Un
                                         color = MaterialTheme.colorScheme.tertiary, maxLines = 1, overflow = TextOverflow.Ellipsis)
                                 }
                             }
-                            Checkbox(index in selected, onCheckedChange = null)
+                            // 作者 long：原版仅选中行显示勾选标记，保留固定尾槽防止长规则随勾选跳宽。
+                            Box(Modifier.padding(start = 12.dp).size(24.dp)) {
+                                if (index in selected) AppGlyphIcon(AppGlyphs.check, Modifier.testTag("extension_preset_check_$index"), tint = MaterialTheme.colorScheme.primary)
+                            }
                         }
-                        if (index != extensionPresets.lastIndex) HorizontalDivider(Modifier.padding(start = 48.dp), color = MaterialTheme.colorScheme.outlineVariant)
+                        if (index != extensionPresets.lastIndex) HorizontalDivider(Modifier.padding(start = 56.dp, end = 16.dp), color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = .35f))
+                    }
+                    }
                     }
                 }
             }

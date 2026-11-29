@@ -30,6 +30,72 @@ class ProfileMoreEditorInstrumentedTest {
     private var pendingSave: Pair<ProfileNtpOverrides, ProfileSnifferOverrides>? = null
     private var saveCalls = 0
 
+    @Test fun parentRowsWaitForReceiptAndReverseWithoutLosingOldValue() {
+        state = state.copy(ntp = ProfileNtpOverrides(enable = true, server = "time.apple.com", port = 123))
+        render()
+        fun height() = compose.onNodeWithTag("more_parent_row_server").fetchSemanticsNode().boundsInRoot.height
+        val full = height()
+        compose.runOnIdle { holdSave = true }
+        compose.onNodeWithTag("more_remove_server").performClick()
+        compose.runOnIdle { assertEquals(1, saveCalls); completeHeldSave(false) }
+        assertEquals(full, height(), 1f)
+        compose.onNodeWithTag("more_remove_server").performClick()
+        try {
+            compose.mainClock.autoAdvance = false
+            compose.runOnIdle { completeHeldSave(true) }
+            compose.mainClock.advanceTimeByFrame(); compose.mainClock.advanceTimeBy(112); compose.waitForIdle()
+            val leaving = height()
+            assertTrue(leaving > 0f && leaving < full)
+            compose.onNodeWithText("time.apple.com").assertExists()
+            compose.onNodeWithTag("more_remove_server").assertIsNotEnabled()
+            capture("vis106_parent_row_leaving")
+            compose.runOnIdle { state = state.copy(ntp = state.ntp.copy(server = "time.apple.com"), revision = state.revision + 1) }
+            compose.mainClock.advanceTimeByFrame(); compose.mainClock.advanceTimeBy(112); compose.waitForIdle()
+            assertTrue("重加从当前高度继续展开", height() > leaving)
+            compose.mainClock.advanceTimeBy(400); compose.waitForIdle()
+            compose.onAllNodesWithTag("more_field_server").assertCountEquals(1)
+            assertEquals(full, height(), 1f)
+            compose.runOnIdle { assertEquals(2, saveCalls); holdSave = false }
+            compose.onNodeWithTag("more_remove_server").performClick()
+            compose.mainClock.advanceTimeBy(600); compose.waitForIdle()
+            compose.onNodeWithTag("more_field_server").assertDoesNotExist()
+            compose.runOnIdle { state = state.copy(ntp = state.ntp.copy(server = "time.apple.com"), revision = state.revision + 1) }
+            compose.mainClock.advanceTimeByFrame(); compose.mainClock.advanceTimeBy(112); compose.waitForIdle()
+            assertTrue("已完全移除的行再加必须重新入场", height() > 0f && height() < full)
+            capture("vis106_parent_row_readded")
+            compose.mainClock.advanceTimeBy(400); compose.waitForIdle()
+            assertEquals(full, height(), 1f)
+        } finally { compose.mainClock.autoAdvance = true }
+    }
+
+    @Test fun lastProtocolGroupLeavesAsOneBlockAndNewOwnerStartsSettled() {
+        section = "sniffer"
+        state = state.copy(sniffer = ProfileSnifferOverrides.fromJson(com.google.gson.JsonParser.parseString(
+            """{"enable":true,"sniff":{"HTTP":{"ports":["80"]}}}""").asJsonObject))
+        render()
+        val tag = "more_parent_group_true"
+        fun height() = compose.onNodeWithTag(tag).fetchSemanticsNode().boundsInRoot.height
+        val full = height()
+        val row = compose.onNodeWithTag("more_parent_row_sniff.HTTP").fetchSemanticsNode().boundsInRoot.height
+        try {
+            compose.mainClock.autoAdvance = false
+            compose.onNodeWithTag("more_remove_sniff.HTTP").performClick()
+            compose.mainClock.advanceTimeByFrame(); compose.mainClock.advanceTimeBy(112); compose.waitForIdle()
+            assertTrue(height() > 0f && height() < full)
+            compose.onNodeWithTag("more_remove_sniff.HTTP").assertIsNotEnabled()
+            compose.onNodeWithTag("more_remove_enable").assertIsEnabled()
+            // 作者 long：组整体退出时内部行布局不再独立缩小，避免标题/最后一行双重动画相乘。
+            assertEquals(row, compose.onNodeWithTag("more_parent_row_sniff.HTTP").fetchSemanticsNode().layoutInfo.coordinates.size.height.toFloat(), 1f)
+            capture("vis106_protocol_group_leaving")
+            compose.mainClock.advanceTimeBy(500); compose.waitForIdle()
+            compose.onNodeWithTag(tag).assertDoesNotExist()
+            compose.runOnIdle { state = state.copy(profile = Profile.custom(10602, "新配置"), sniffer = ProfileSnifferOverrides(enable = false)) }
+            compose.mainClock.advanceTimeBy(500); compose.waitForIdle()
+            compose.onNodeWithTag("more_field_enable").assertIsDisplayed()
+            compose.onNodeWithTag("more_field_sniff.HTTP").assertDoesNotExist()
+        } finally { compose.mainClock.autoAdvance = true }
+    }
+
     @Test fun snifferDescriptionsStayOnParentAndShortDomainListKeepsContentAtTop() {
         section = "sniffer"
         state = state.copy(sniffer = ProfileSnifferOverrides(forceDnsMapping = true, forceDomain = listOf("example.com", "example.org")))
@@ -760,6 +826,7 @@ class ProfileMoreEditorInstrumentedTest {
             compose.onNodeWithTag("more_list_entry_input").performTextReplacement("8080")
             awaitVisibleIme(); capture("vis057_entry_ime_$theme")
             compose.onNodeWithTag("more_list_entry_confirm").performClick()
+            waitGone("more_list_entry_dialog")
             compose.onNodeWithTag("more_list_add_menu").performClick()
             compose.onNodeWithTag("more_list_add").performClick()
             compose.waitUntil(5_000) { compose.onAllNodesWithTag("more_list_entry_input").fetchSemanticsNodes().isNotEmpty() }
@@ -951,7 +1018,8 @@ class ProfileMoreEditorInstrumentedTest {
                 }
                 amount >= 0f
             }
-            assertEquals(if (dark) .48f else .20f, amount, .001f)
+            // 作者 long：遮罩跟随共享浮框逐帧绘制；系统dim必须为零，防止深浅两层遮罩叠加。
+            assertEquals(0f, amount, .001f)
             capture("vis058_entry_$theme")
             InstrumentationRegistry.getInstrumentation().sendKeyDownUpSync(android.view.KeyEvent.KEYCODE_BACK)
             waitGone("more_list_entry_dialog")

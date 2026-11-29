@@ -1,5 +1,7 @@
 # KUI-VIS-069 资源输入浮框与连续操作
 
+> **2026-11-29后续104**：声明已由用户本人确认；完整DNS／Sniffer与资源浮框运行路线、最终布局修正和四轮同机菜单对照已补。本页以下为前组切片，等待声明／未做运行对照等限制以[104接续](full-reference-route-continuation.md)与[证据](acceptance/full-reference-routes-poco-20261129.json)为当前状态；完整视觉和稳定性能收益仍PARTIAL。
+
 使用 POCO F2 Pro（API 36、竖屏、默认字号）验收“工具→资源”的更新周期和 Geo 地址输入。沿用 068 的 Prism 浮框与 404ms 进退场，替换页面中旧的 Material `AlertDialog` 输入外观；未改资源业务存储、校验范围或 Flutter 代码。
 
 周期输入保留数字键盘和“小时”尾缀，仍由 `GeoResourceSettings.validated()` 拒绝 1～87600 之外的值。Geo 地址保留 URI 键盘、HTTP/HTTPS 与凭据/片段校验；值偏离默认 URL 时，左侧动作改为“恢复默认”，与上游 `InputDialog.resetValue` 一致。恢复默认直接提交并退场；取消、系统返回及点击遮罩只放弃草稿。

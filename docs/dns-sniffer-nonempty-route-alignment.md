@@ -1,5 +1,7 @@
 # DNS／Sniffer 非空布局与连续路线接续
 
+> **2026-11-29后续104**：声明已由用户本人确认；完整DNS／Sniffer与资源浮框运行路线、最终布局修正和四轮同机菜单对照已补。本页以下为前组切片，等待声明／未做运行对照等限制以[104接续](full-reference-route-continuation.md)与[证据](acceptance/full-reference-routes-poco-20261129.json)为当前状态；完整视觉和稳定性能收益仍PARTIAL。
+
 KUI-VIS-103，2026-11-29。产品起点 `95b4648d0fd37b059917c187864b51c8f20726d9`，核心仍为 `a21457eee86c81e891f2cd25419971833efa66d2`，本组不改核心或测速逻辑。指定设备沿用本视觉任务的 POCO F2 Pro（`31936bb6`／API36），竖屏、默认字号，玻璃关闭。
 
 ## 本次实现

@@ -16,8 +16,9 @@ internal val SelectionEntrySizeCurve = CubicBezierEasing(.645f, .045f, .355f, 1f
 
 /** 作者 long：固定Prism EntryTransition用300ms线性时钟分别驱动尺寸和后半段文字透明度；正文只裁剪不压扁，退场项不再提交。 */
 @Composable
-internal fun SelectionEntryTransition(visible: Boolean, modifier: Modifier = Modifier, onHidden: () -> Unit = {}, content: @Composable () -> Unit) {
-    val progress = remember { Animatable(if (visible) 1f else 0f) }
+internal fun SelectionEntryTransition(visible: Boolean, modifier: Modifier = Modifier, onHidden: () -> Unit = {},
+    initiallyVisible: Boolean = visible, content: @Composable () -> Unit) {
+    val progress = remember { Animatable(if (initiallyVisible) 1f else 0f) }
     val hidden by rememberUpdatedState(onHidden)
     LaunchedEffect(visible) {
         progress.animateTo(if (visible) 1f else 0f, tween(300, easing = LinearEasing))

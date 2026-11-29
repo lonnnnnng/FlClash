@@ -1,0 +1,1008 @@
+{
+  "id": "KUI-VIS-104",
+  "date": "2026-11-29",
+  "recordedAt": "2026-11-29T10:20:19.785491+08:00",
+  "status": "SCOPED_FULL_RUNTIME_ROUTES_PASSED_OVERALL_VISUAL_PERFORMANCE_PARTIAL",
+  "repository": {
+    "head": "91c4964d5ab1a7d45af4677614ca0a1a69f0d3dd",
+    "dirtyWorkingTree": true,
+    "sourceSha256": {
+      "android/app/src/main/kotlin/com/lonnnnnng/flclash/ui/GlobalDnsSettingsPage.kt": "a71d52702fc7b88d5fa974936f6e50e209e6f981606cef8022dabc9f7c7449f0",
+      "android/app/src/main/kotlin/com/lonnnnnng/flclash/ui/ProfileMoreEditor.kt": "a22f5697d930a1fca4f8bc67bf2355e46a0125c0acc6db97bfe3b91bab3ff034",
+      "android/app/src/main/kotlin/com/lonnnnnng/flclash/ui/MoreListEditor.kt": "5e68cd84fc48fea221e2f35df8272531f76b8e98861c709e179668a0ff36417c",
+      "tool/perfetto_menu_phase_frames.sql": "f95c16736c1c397c541d90a65869b43a5febd743834e96c031222590806ec866"
+    },
+    "coreGitlink": "a21457eee86c81e891f2cd25419971833efa66d2",
+    "coreWorkingTreeUnchanged": true
+  },
+  "device": {
+    "model": "POCO F2 Pro",
+    "serial": "31936bb6",
+    "api": "36",
+    "fontScale": "1.0",
+    "animations": {
+      "window_animation_scale": "1.0",
+      "transition_animation_scale": "1.0",
+      "animator_duration_scale": "null"
+    },
+    "com.follow.clash": {
+      "installed": true,
+      "metadata": [
+        "versionCode=2026113907 minSdk=24 targetSdk=37",
+        "versionName=0.9.4",
+        "lastUpdateTime=2026-11-22 14:21:51",
+        "firstInstallTime=2026-11-07 02:44:08"
+      ]
+    },
+    "com.lonnnnnng.kclash.reference.full.dev": {
+      "installed": true,
+      "metadata": [
+        "versionCode=2026110401 minSdk=24 targetSdk=37",
+        "versionName=0.9.3",
+        "lastUpdateTime=2026-11-29 02:12:06",
+        "firstInstallTime=2026-11-29 02:12:06"
+      ],
+      "apkSha256": "0d3ab0ee4016bae7c75c727457357222feb3e267444f4c9b19adc9d62a0109d3"
+    },
+    "com.lonnnnnng.flclash": {
+      "installed": false
+    },
+    "com.lonnnnnng.flclash.motion": {
+      "installed": false
+    },
+    "com.lonnnnnng.flclash.performance": {
+      "installed": false
+    },
+    "focus": [
+      "mCurrentFocus=Window{352fba4 u0 com.android.launcher3/com.android.launcher3.uioverrides.QuickstepLauncher}"
+    ]
+  },
+  "flutterReference": {
+    "package": "com.lonnnnnng.kclash.reference.full.dev",
+    "userAcknowledgement": "confirmed directly by user before this turn; real Tools page observed",
+    "version": "0.9.3",
+    "versionCode": 2026110401,
+    "source": "be847366",
+    "prismSource": "63450c0",
+    "apkSha256": "0d3ab0ee4016bae7c75c727457357222feb3e267444f4c9b19adc9d62a0109d3",
+    "fullMainActivity": true,
+    "safeMode": true,
+    "vpnStarted": false,
+    "coreMayInitializeForValidation": true,
+    "routes": {
+      "dns-final": {
+        "devicePath": "/sdcard/Movies/vis104-flutter-dns-final.mp4",
+        "path": "dns-final.mp4",
+        "sha256": "c60e8e064bbf6ee96b7b2c1aeeb4cd8b92c60c36e1de3697c4540d860db44821",
+        "bytes": 20407629,
+        "elapsedSeconds": 86.62830224999925,
+        "performanceEvidence": false,
+        "probe": {
+          "streams": [
+            {
+              "width": 1080,
+              "height": 2400,
+              "duration": "84.260567",
+              "nb_read_frames": "1680"
+            }
+          ]
+        },
+        "pts": {
+          "strictlyIncreasing": true,
+          "frames": 1680,
+          "first": 0.0,
+          "last": 84.245978
+        }
+      },
+      "sniffer-final": {
+        "devicePath": "/sdcard/Movies/vis104-flutter-sniffer-final.mp4",
+        "path": "sniffer-final.mp4",
+        "sha256": "e714404e5324e145f76df54baee063b35d1f94d999b8730f64b89453670ac8de",
+        "bytes": 16243817,
+        "elapsedSeconds": 98.44921816600254,
+        "performanceEvidence": false,
+        "probe": {
+          "streams": [
+            {
+              "width": 1080,
+              "height": 2400,
+              "duration": "97.545878",
+              "nb_read_frames": "1521"
+            }
+          ]
+        },
+        "pts": {
+          "strictlyIncreasing": true,
+          "frames": 1521,
+          "first": 0.0,
+          "last": 97.5289
+        }
+      },
+      "resource-final": {
+        "devicePath": "/sdcard/Movies/vis104-flutter-resources.mp4",
+        "path": "resource-final.mp4",
+        "sha256": "42b889443964102a31769fd2e7cf65d1394094caa101e4f1da09b3f5af907c19",
+        "bytes": 23236213,
+        "elapsedSeconds": 52.61556195799494,
+        "performanceEvidence": false,
+        "probe": {
+          "streams": [
+            {
+              "width": 1080,
+              "height": 2400,
+              "duration": "50.759044",
+              "nb_read_frames": "2488"
+            }
+          ]
+        },
+        "pts": {
+          "strictlyIncreasing": true,
+          "frames": 2488,
+          "first": 0.0,
+          "last": 50.481567
+        }
+      }
+    },
+    "routeCount": 3,
+    "finalKeyImages": {
+      "manifest": "reference-final-images.json",
+      "count": 23,
+      "allHashSizeDimensionsAndVisualReview": true
+    },
+    "limits": [
+      "Old global DNS has 11 keys; use-hosts/use-system-hosts/respect-rules/cache-algorithm remain source/model coverage, not runtime parity from old APK",
+      "Old force-dns-mapping description and empty-list removal semantics differ from deba70d8; do not port them back",
+      "DNS continuous video uses 4 shared fields; matching 5-field final screenshot additionally includes Prefer H3",
+      "Different runtime navigation/framework means these videos do not establish pixel/frame equivalence",
+      "Imported profile converted original YAML to custom model; remote Providers may be fetched by reference import; no upload of original file"
+    ]
+  },
+  "kotlin": {
+    "appTestApks": {
+      "app": {
+        "path": "/Users/long/Documents/CodexProjects/clash-kotlin/FlClash/android/app/build/outputs/apk/motionBenchmark/app-motionBenchmark.apk",
+        "sha256": "f8900d274aa5abb0fb55f2b52c7ce3597d84e2b0b94536ed5d614ef46aa47281",
+        "bytes": 67558533
+      },
+      "test": {
+        "path": "/Users/long/Documents/CodexProjects/clash-kotlin/FlClash/android/app/build/outputs/apk/androidTest/motionBenchmark/app-motionBenchmark-androidTest.apk",
+        "sha256": "fb4f25a5ff66cfe0d461090687a4ce5fb187200f99e4d6f6f8c51b5b868ab4cc",
+        "bytes": 3370463
+      }
+    },
+    "finalRoutes": {
+      "kotlin-dns-final": {
+        "manifest": "kotlin-dns-final/screenshots.json",
+        "returncode": 0,
+        "device": "POCO F2 Pro",
+        "serial": "31936bb6",
+        "tests": [
+          {
+            "class": "com.lonnnnnng.flclash.ui.MainGlobalDnsNaturalInstrumentedTest",
+            "test": "dnsNonEmptyEditorsPersistAndRestoreWithoutReplay",
+            "code": 0
+          }
+        ],
+        "images": {
+          "vis095_light_nonempty": {
+            "count": 4,
+            "bytes": 114928,
+            "sha256": "adc2f22e70940d5126ff09d24265310040f17763a5e591685fb69de568f4e4ab",
+            "width": 1080,
+            "height": 2400
+          },
+          "vis095_light_listen": {
+            "count": 3,
+            "bytes": 99498,
+            "sha256": "bfdde4a04fa776ab75b555681656950d8bd1598159c224b7bbaa5607838a8256",
+            "width": 1080,
+            "height": 2400
+          },
+          "vis095_light_listen_ime": {
+            "count": 5,
+            "bytes": 174779,
+            "sha256": "4c39ff039fde42b8ec05737b6b5d33cc6429cb1a5d39ced730b998cd22968480",
+            "width": 1080,
+            "height": 2400
+          },
+          "vis095_light_mode": {
+            "count": 4,
+            "bytes": 123827,
+            "sha256": "569575fe7d99c3df88ad1404080f88714a4173734f7ca7823b6023240b1c8174",
+            "width": 1080,
+            "height": 2400
+          },
+          "vis095_light_list": {
+            "count": 2,
+            "bytes": 73169,
+            "sha256": "905426893f2535b4fcaefdaab7fe8684cf4ccf85c08c724885d87633a06cc036",
+            "width": 1080,
+            "height": 2400
+          },
+          "vis095_light_list_menu": {
+            "count": 3,
+            "bytes": 87715,
+            "sha256": "9fa92fae19e31a98b6c58a926de055002102b67020d2b39173046248c4e0dd5d",
+            "width": 1080,
+            "height": 2400
+          },
+          "vis095_light_list_add": {
+            "count": 3,
+            "bytes": 89653,
+            "sha256": "07fa58bb5e3d705ba8ceee85951e007e6cc0661d266dbccc20699197d16035ca",
+            "width": 1080,
+            "height": 2400
+          },
+          "vis095_light_list_draft_recreated": {
+            "count": 3,
+            "bytes": 78677,
+            "sha256": "426249d5382915d043933a055bed9cc3856611b610c18c85054a6bd56d7271b7",
+            "width": 1080,
+            "height": 2400
+          },
+          "vis095_light_saved": {
+            "count": 4,
+            "bytes": 117196,
+            "sha256": "ccea50e4d04df0aee4286aca719303f2643b5ff2548b6b2c6b18490eaebbdf84",
+            "width": 1080,
+            "height": 2400
+          },
+          "vis095_light_saved_recreated": {
+            "count": 4,
+            "bytes": 117196,
+            "sha256": "ccea50e4d04df0aee4286aca719303f2643b5ff2548b6b2c6b18490eaebbdf84",
+            "width": 1080,
+            "height": 2400
+          }
+        },
+        "passed": true
+      },
+      "kotlin-sniffer-final": {
+        "manifest": "kotlin-sniffer-final/screenshots.json",
+        "returncode": 0,
+        "device": "POCO F2 Pro",
+        "serial": "31936bb6",
+        "tests": [
+          {
+            "class": "com.lonnnnnng.flclash.ui.MainSnifferNaturalInstrumentedTest",
+            "test": "snifferPortsSaveReopenAndRapidBackUseRealNavigation",
+            "code": 0
+          }
+        ],
+        "images": {
+          "vis056_main_empty": {
+            "count": 3,
+            "bytes": 75632,
+            "sha256": "a8dfe1bcb0af04b968b3181c535bc64940c6234e38a39fc0d745300a338c552f",
+            "width": 1080,
+            "height": 2400
+          },
+          "vis056_main_add": {
+            "count": 4,
+            "bytes": 124717,
+            "sha256": "20bf38a118ff90fab63f7db9b2c39cffa3170341b1eb2e12a81086977cafa531",
+            "width": 1080,
+            "height": 2400
+          },
+          "vis056_main_search_ime": {
+            "count": 4,
+            "bytes": 114460,
+            "sha256": "1f9e9aa720e3fc13f0f0708ffb7ba85568d07a607fed239cc9f8bd9634a49204",
+            "width": 1080,
+            "height": 2400
+          },
+          "vis056_main_protocol": {
+            "count": 2,
+            "bytes": 46772,
+            "sha256": "6aec019042e1e601fab771835c9ffcf1d4a04cc4c0ef6b25f7a3fdb8c246dceb",
+            "width": 1080,
+            "height": 2400
+          },
+          "vis056_main_ports_empty": {
+            "count": 2,
+            "bytes": 47415,
+            "sha256": "99c1412c3da9392995ad94e91b5ee962fea145071d65619090d153a7adaf15ee",
+            "width": 1080,
+            "height": 2400
+          },
+          "vis056_main_ports_ime": {
+            "count": 3,
+            "bytes": 85516,
+            "sha256": "cc91517022831857c098f5ff3cbd5553961d2568e656bbb40a63c93e2775c9c5",
+            "width": 1080,
+            "height": 2400
+          },
+          "vis056_main_ports_draft": {
+            "count": 2,
+            "bytes": 46525,
+            "sha256": "8f8eb8182506bfd4cb3fd717923eb356b253eb5a1550ad56669be28c09b47f60",
+            "width": 1080,
+            "height": 2400
+          },
+          "vis056_main_destination": {
+            "count": 2,
+            "bytes": 45707,
+            "sha256": "f1d7f22338f7bd47fb6d30fb2cdfbebb17f72f7632cd3065046a9276f3c45336",
+            "width": 1080,
+            "height": 2400
+          },
+          "vis056_main_yaml_ime": {
+            "count": 4,
+            "bytes": 140467,
+            "sha256": "1da0bf589fe0b0646b6dd6676178b5314a9bf90d048d5fefac87a60d07e3be1e",
+            "width": 1080,
+            "height": 2400
+          },
+          "vis056_main_yaml_saved": {
+            "count": 4,
+            "bytes": 129664,
+            "sha256": "f0f00346aad69ed53d2c707ed47ac107b22be13175233cb1a3d8517c8675d5e8",
+            "width": 1080,
+            "height": 2400
+          },
+          "vis056_main_domain_list": {
+            "count": 2,
+            "bytes": 57774,
+            "sha256": "ed0b77d038ee52f27c6b79d17945490ac714c594319815edb198d348ccd2fe3e",
+            "width": 1080,
+            "height": 2400
+          },
+          "vis056_main_domain_recreated": {
+            "count": 2,
+            "bytes": 57294,
+            "sha256": "d505bf99d78feb04f57eb08716491d9dd7ed108cac0d6a488c6a00b7a6d3a750",
+            "width": 1080,
+            "height": 2400
+          },
+          "vis056_main_reopened": {
+            "count": 2,
+            "bytes": 44768,
+            "sha256": "6e76d6399d5fc2981df3e551ab8928527074159503b1973e6c0762baa4851c25",
+            "width": 1080,
+            "height": 2400
+          },
+          "vis056_main_recreated": {
+            "count": 2,
+            "bytes": 42467,
+            "sha256": "bdf9d4fe418caff17fc5c751432b9365e00301786fdeeeb35cd68720d7590e88",
+            "width": 1080,
+            "height": 2400
+          }
+        },
+        "passed": true
+      },
+      "kotlin-resources-final": {
+        "manifest": "kotlin-resources-final/screenshots.json",
+        "returncode": 0,
+        "device": "POCO F2 Pro",
+        "serial": "31936bb6",
+        "tests": [
+          {
+            "class": "com.lonnnnnng.flclash.ui.ResourceInputMotionInstrumentedTest",
+            "test": "realToolsResourceInputsValidateSaveResetCancelAndReopenContinuously",
+            "code": 0
+          }
+        ],
+        "images": {
+          "resource_input_page_initial": {
+            "count": 3,
+            "bytes": 83442,
+            "sha256": "e36a7931b197e48f443c40ec6bcac36865cadc3f72f1b66b07e914eda4a14873",
+            "width": 1080,
+            "height": 2400
+          },
+          "resource_input_interval_invalid": {
+            "count": 4,
+            "bytes": 118570,
+            "sha256": "78487ca54ee9c966dc9d7f91891c3c7a88fc7ee2cb76b7bc96eb3b568a6b6764",
+            "width": 1080,
+            "height": 2400
+          },
+          "resource_input_interval_ime": {
+            "count": 4,
+            "bytes": 145889,
+            "sha256": "623f5472614073725dd9ed2093866547a3b99cc733b557e3a73292fd2c470d9f",
+            "width": 1080,
+            "height": 2400
+          },
+          "resource_input_interval_saved_reopened": {
+            "count": 4,
+            "bytes": 111339,
+            "sha256": "174e688100980bdadb7ed083e29d0df6132b285d9c36e33c823c8519d7de9861",
+            "width": 1080,
+            "height": 2400
+          },
+          "resource_input_geo_url_ime": {
+            "count": 5,
+            "bytes": 165071,
+            "sha256": "e290dbe9f3ac10b6c00ffc4732c17bbd9a6a69550e47167fc3c0ea8897aedbd0",
+            "width": 1080,
+            "height": 2400
+          },
+          "resource_input_geo_url_invalid": {
+            "count": 4,
+            "bytes": 113700,
+            "sha256": "9c33a2be7c67a287093df15fa5908dfb772040922c1409560d43652b777b97e8",
+            "width": 1080,
+            "height": 2400
+          },
+          "resource_input_geo_url_saved_reopened": {
+            "count": 4,
+            "bytes": 112351,
+            "sha256": "2e1ee465b3635f35feb5216a3797fc24c042c867761382a266c36fe65778193b",
+            "width": 1080,
+            "height": 2400
+          },
+          "resource_input_geo_url_reset_reopened": {
+            "count": 4,
+            "bytes": 122358,
+            "sha256": "22037402043c1f75a1652973c8a2317aa46b98a925e633d005b26ae0f26a5341",
+            "width": 1080,
+            "height": 2400
+          },
+          "resource_input_resources_returned": {
+            "count": 4,
+            "bytes": 112101,
+            "sha256": "7e8ff72f0522b79a1440f06a92a7c365daba519649b8f525ad7d9c8949304c2a",
+            "width": 1080,
+            "height": 2400
+          }
+        },
+        "passed": true
+      }
+    },
+    "finalTests": 3,
+    "finalImages": 33,
+    "recordings": {
+      "kotlin-dns-final": {
+        "devicePath": "/sdcard/Movies/vis104-kotlin-dns-final.mp4",
+        "path": "route.mp4",
+        "sha256": "f0c35af932bfb5eadb21e19e95884c9e4b011b984fa892b8e2ae5e7a91497af7",
+        "bytes": 30063477,
+        "elapsedSeconds": 56.390714207984274,
+        "performanceEvidence": false,
+        "probe": {
+          "streams": [
+            {
+              "width": 1080,
+              "height": 2400,
+              "duration": "55.052156",
+              "nb_read_frames": "1331"
+            }
+          ]
+        },
+        "ptsStrictlyIncreasing": true
+      },
+      "kotlin-sniffer-final": {
+        "devicePath": "/sdcard/Movies/vis104-kotlin-sniffer-final.mp4",
+        "path": "route.mp4",
+        "sha256": "6ece2c006fbece7fdc0df5aca3eb4502f7daa0b6c9e408b1e35fa1baccd321a3",
+        "bytes": 30844949,
+        "elapsedSeconds": 60.94448508400819,
+        "performanceEvidence": false,
+        "probe": {
+          "streams": [
+            {
+              "width": 1080,
+              "height": 2400,
+              "duration": "59.542389",
+              "nb_read_frames": "1744"
+            }
+          ]
+        },
+        "ptsStrictlyIncreasing": true
+      }
+    },
+    "appMotionJvm": {
+      "tests": 632,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "suites": 84,
+      "archive": "motion-jvm-final.zip",
+      "archiveSha256": "925d65eb5ec4dac14908ce88bd6e6325a7e398ab9f4f4a8151db9df4ff6654a4"
+    },
+    "builds": {
+      "kotlin-final-build.log": {
+        "passed": true,
+        "summary": "BUILD SUCCESSFUL in 2m 16s",
+        "sha256": "bedf6b6c4ac92ffacde4a16a4e68fe83a6f5b8dc2b902dc639735e446fc7d20d"
+      },
+      "kotlin-release-final.log": {
+        "passed": true,
+        "summary": "BUILD SUCCESSFUL in 3m 46s",
+        "sha256": "297a34881d8216947549e4d91a9bc1faab6bd1ccf1afe8b675c62ef84be7e23c"
+      },
+      "kotlin-performance-diagnostic.log": {
+        "passed": true,
+        "summary": "BUILD SUCCESSFUL in 2m 15s",
+        "sha256": "cea175f707299907ece3a9e807f4eecce8ded0e359480efcbb0f119b46cdc5b0"
+      }
+    },
+    "lint": {
+      "motionBenchmark": {
+        "Warning": 12,
+        "Hint": 1
+      },
+      "release": {
+        "Warning": 12,
+        "Hint": 1
+      }
+    },
+    "bilingualPairs": 2182,
+    "mlkitReleaseGate": {
+      "apk": "android/app/build/outputs/apk/release/app-release-unsigned.apk",
+      "registrars": [
+        {
+          "class": "com.google.mlkit.common.internal.CommonComponentRegistrar",
+          "publicNoArgConstructor": true,
+          "concrete": true
+        },
+        {
+          "class": "com.google.mlkit.vision.barcode.internal.BarcodeRegistrar",
+          "publicNoArgConstructor": true,
+          "concrete": true
+        },
+        {
+          "class": "com.google.mlkit.vision.common.internal.VisionCommonRegistrar",
+          "publicNoArgConstructor": true,
+          "concrete": true
+        }
+      ],
+      "errors": [],
+      "passed": true
+    },
+    "unsignedReleaseApk": {
+      "sha256": "bfdf486438f8eb2c254788ef232f3e2dd568c16d6cdb1ecf95bda7aec83c0575",
+      "bytes": 49596493,
+      "installed": false
+    }
+  },
+  "layoutChanges": [
+    "DNS first visible section uses 10dp top inset instead of repeating 24dp inter-section spacing",
+    "More settings parent and protocol/list children use 72dp toolbar and 40dp back button",
+    "Protocol/list body top inset changed from20dp to12dp to preserve content anchor after taller toolbar"
+  ],
+  "menuPerformance": {
+    "type": "matched diagnostic R8 comparison",
+    "order": [
+      "before-r3",
+      "after-r3",
+      "after-r4",
+      "before-r4"
+    ],
+    "device": "POCO F2 Pro /31936bb6",
+    "repeatsPerTrace": 8,
+    "baselineSource": "d9dec0133d49b3282649eb8316bf5133835f5376",
+    "baselineApkSha256": "3d4ef173788d523c3822f54adf4f712253885e83a7688c99648a869dbeeb9941",
+    "baselineWasNewlyRebuilt": false,
+    "currentDiagnostic": {
+      "sha256": "cc9eb9dc788f451494aa08eb2fc5ec53954f685b36e14c8f4da0aaafefbe1eb0",
+      "bytes": 49613641,
+      "source": "91c4964d plus layout-only source diff",
+      "kclashMenuTrace": true,
+      "buildLog": "../kotlin-performance-diagnostic.log",
+      "instrumentation": false,
+      "r8": true
+    },
+    "bothHaveMenuTraceMarkers": true,
+    "phaseCountsVerified": {
+      "firstOpenPerTrace": 1,
+      "warmOpenPerTrace": 7,
+      "closePerTrace": 8
+    },
+    "summary": {
+      "before-r3": {
+        "firstOpen": {
+          "phases": 1,
+          "frames": 23,
+          "appDeadlineMissed": 4,
+          "dropped": 1,
+          "maxUiFrameMs": 74.489
+        },
+        "warmOpen": {
+          "phases": 7,
+          "frames": 192,
+          "appDeadlineMissed": 6,
+          "dropped": 6,
+          "maxUiFrameMs": 45.477
+        },
+        "close": {
+          "phases": 8,
+          "frames": 248,
+          "appDeadlineMissed": 0,
+          "dropped": 0,
+          "maxUiFrameMs": 19.562
+        },
+        "shadowDraw": {
+          "count": 480,
+          "median": 0.294,
+          "max": 7.461,
+          "sum": 356.413
+        },
+        "morphDraw": {
+          "count": 480,
+          "median": 0.343,
+          "max": 4.217,
+          "sum": 210.621
+        },
+        "uiOver16_6": 30,
+        "globalDiscarded": [
+          {
+            "name": "traced_chunks_discarded",
+            "idx": "[NULL]",
+            "severity": "info",
+            "source": "trace",
+            "value": "77"
+          }
+        ],
+        "nonzeroSessionLoss": [],
+        "closeBinderChain": {
+          "ui-root": {
+            "count": 8,
+            "medianMs": 18.1155,
+            "maxMs": 19.562
+          },
+          "onForgotten": {
+            "count": 8,
+            "medianMs": 12.403500000000001,
+            "maxMs": 13.747
+          },
+          "app-binder": {
+            "count": 8,
+            "medianMs": 6.3975,
+            "maxMs": 7.288
+          },
+          "system-reply": {
+            "count": 8,
+            "medianMs": 5.970000000000001,
+            "maxMs": 6.813
+          }
+        },
+        "kgslCloseWaits": {
+          "count": 4,
+          "wallMs": 6.921,
+          "timeOverlapIsCausality": false
+        }
+      },
+      "after-r3": {
+        "firstOpen": {
+          "phases": 1,
+          "frames": 21,
+          "appDeadlineMissed": 5,
+          "dropped": 1,
+          "maxUiFrameMs": 82.003
+        },
+        "warmOpen": {
+          "phases": 7,
+          "frames": 191,
+          "appDeadlineMissed": 5,
+          "dropped": 5,
+          "maxUiFrameMs": 42.652
+        },
+        "close": {
+          "phases": 8,
+          "frames": 248,
+          "appDeadlineMissed": 0,
+          "dropped": 0,
+          "maxUiFrameMs": 21.022
+        },
+        "shadowDraw": {
+          "count": 478,
+          "median": 0.3355,
+          "max": 4.315,
+          "sum": 336.31
+        },
+        "morphDraw": {
+          "count": 478,
+          "median": 0.344,
+          "max": 3.972,
+          "sum": 211.341
+        },
+        "uiOver16_6": 31,
+        "globalDiscarded": [
+          {
+            "name": "traced_chunks_discarded",
+            "idx": "[NULL]",
+            "severity": "info",
+            "source": "trace",
+            "value": "79"
+          }
+        ],
+        "nonzeroSessionLoss": [],
+        "closeBinderChain": {
+          "ui-root": {
+            "count": 8,
+            "medianMs": 18.395000000000003,
+            "maxMs": 21.022
+          },
+          "onForgotten": {
+            "count": 8,
+            "medianMs": 13.150500000000001,
+            "maxMs": 14.213
+          },
+          "app-binder": {
+            "count": 8,
+            "medianMs": 6.917,
+            "maxMs": 8.984
+          },
+          "system-reply": {
+            "count": 8,
+            "medianMs": 6.429,
+            "maxMs": 8.881
+          }
+        },
+        "kgslCloseWaits": {
+          "count": 2,
+          "wallMs": 4.182,
+          "timeOverlapIsCausality": false
+        }
+      },
+      "after-r4": {
+        "firstOpen": {
+          "phases": 1,
+          "frames": 20,
+          "appDeadlineMissed": 5,
+          "dropped": 1,
+          "maxUiFrameMs": 83.591
+        },
+        "warmOpen": {
+          "phases": 7,
+          "frames": 192,
+          "appDeadlineMissed": 8,
+          "dropped": 6,
+          "maxUiFrameMs": 50.409
+        },
+        "close": {
+          "phases": 8,
+          "frames": 248,
+          "appDeadlineMissed": 0,
+          "dropped": 0,
+          "maxUiFrameMs": 23.21
+        },
+        "shadowDraw": {
+          "count": 476,
+          "median": 0.3255,
+          "max": 5.696,
+          "sum": 341.55
+        },
+        "morphDraw": {
+          "count": 476,
+          "median": 0.3295,
+          "max": 3.73,
+          "sum": 205.97
+        },
+        "uiOver16_6": 30,
+        "globalDiscarded": [
+          {
+            "name": "traced_chunks_discarded",
+            "idx": "[NULL]",
+            "severity": "info",
+            "source": "trace",
+            "value": "81"
+          }
+        ],
+        "nonzeroSessionLoss": [],
+        "closeBinderChain": {
+          "ui-root": {
+            "count": 8,
+            "medianMs": 17.7115,
+            "maxMs": 23.21
+          },
+          "onForgotten": {
+            "count": 8,
+            "medianMs": 12.16,
+            "maxMs": 16.696
+          },
+          "app-binder": {
+            "count": 8,
+            "medianMs": 6.573,
+            "maxMs": 9.593
+          },
+          "system-reply": {
+            "count": 8,
+            "medianMs": 6.364,
+            "maxMs": 9.184
+          }
+        },
+        "kgslCloseWaits": {
+          "count": 3,
+          "wallMs": 5.275,
+          "timeOverlapIsCausality": false
+        }
+      },
+      "before-r4": {
+        "firstOpen": {
+          "phases": 1,
+          "frames": 22,
+          "appDeadlineMissed": 5,
+          "dropped": 1,
+          "maxUiFrameMs": 106.467
+        },
+        "warmOpen": {
+          "phases": 7,
+          "frames": 194,
+          "appDeadlineMissed": 10,
+          "dropped": 7,
+          "maxUiFrameMs": 28.028
+        },
+        "close": {
+          "phases": 8,
+          "frames": 248,
+          "appDeadlineMissed": 1,
+          "dropped": 1,
+          "maxUiFrameMs": 21.153
+        },
+        "shadowDraw": {
+          "count": 482,
+          "median": 0.2985,
+          "max": 7.835,
+          "sum": 347.787
+        },
+        "morphDraw": {
+          "count": 482,
+          "median": 0.3425,
+          "max": 4.412,
+          "sum": 212.578
+        },
+        "uiOver16_6": 29,
+        "globalDiscarded": [
+          {
+            "name": "traced_chunks_discarded",
+            "idx": "[NULL]",
+            "severity": "info",
+            "source": "trace",
+            "value": "83"
+          }
+        ],
+        "nonzeroSessionLoss": [],
+        "closeBinderChain": {
+          "ui-root": {
+            "count": 8,
+            "medianMs": 17.744,
+            "maxMs": 21.153
+          },
+          "onForgotten": {
+            "count": 8,
+            "medianMs": 12.0335,
+            "maxMs": 15.727
+          },
+          "app-binder": {
+            "count": 8,
+            "medianMs": 6.4215,
+            "maxMs": 9.329
+          },
+          "system-reply": {
+            "count": 8,
+            "medianMs": 6.2085,
+            "maxMs": 9.081
+          }
+        },
+        "kgslCloseWaits": {
+          "count": 3,
+          "wallMs": 3.975,
+          "timeOverlapIsCausality": false
+        }
+      }
+    },
+    "firstMismatchedBatchRetained": {
+      "phaseComparisonAccepted": false,
+      "reason": "retained pre102 APK has menu trace scopes; current ordinary performance APK has no menu trace scopes, phase-based matched comparison cannot use this pair",
+      "firstRunExtraProbe": "a perfetto service query was executed during first round; first batch retained as diagnostic only",
+      "runs": [
+        "before-r1",
+        "after-r1",
+        "after-r2",
+        "before-r2"
+      ],
+      "followup": "build current with kclashMenuTrace=true; force-stop reference/motion before all rounds; repeat matched diagnostic capture without extra queries"
+    },
+    "idleControl": {
+      "globalDiscarded": 85,
+      "noTargetProcessOrMenuActions": true,
+      "nonzeroSessionDataLoss": [],
+      "globalProducerOwnerIdentified": false
+    },
+    "conclusion": "Shadow draw peaks lower in current sample; first-open/warm/close and total jank do not establish stable overall benefit. Binder links identify synchronous system window removal within Compose disposal; KGSL overlap does not prove GPU causality.",
+    "gpuFenceLimitation": "GPU execution slices and fence fields remain unavailable; source attribution remains incomplete",
+    "screenrecordOrInstrumentationDuringMatchedCapture": false
+  },
+  "preservation": {
+    "authorizedOriginal": {
+      "source": "/Users/long/Documents/CodexProjects/clash-kotlin/1.yaml",
+      "before": {
+        "sha256": "7536dd03c962ad47a076feea860c3a573f338024e60c2853685d91b18aeee8d7",
+        "bytes": 34220,
+        "mtimeNs": 1794392072317864361
+      },
+      "devicePath": "/sdcard/Download/vis104-authorized-original.yaml",
+      "internetUpload": false
+    },
+    "cleanup": {
+      "serial": "31936bb6",
+      "files": [
+        "/sdcard/Movies/vis104-flutter-dns-final.mp4",
+        "/sdcard/Movies/vis104-kotlin-dns.mp4",
+        "/sdcard/Movies/vis104-kotlin-dns-final.mp4",
+        "/sdcard/Movies/vis104-kotlin-dns-r2.mp4",
+        "/sdcard/Movies/vis104-kotlin-sniffer.mp4",
+        "/sdcard/Movies/vis104-kotlin-sniffer-final.mp4",
+        "/sdcard/Movies/vis104-flutter-resources.mp4",
+        "/sdcard/Movies/vis104-flutter-sniffer-final.mp4",
+        "/sdcard/Movies/vis104-flutter-dns.mp4",
+        "/data/misc/perfetto-traces/menu-104-after-r1.perfetto-trace",
+        "/data/misc/perfetto-traces/menu-104-after-r2.perfetto-trace",
+        "/data/misc/perfetto-traces/menu-104-after-r3.perfetto-trace",
+        "/data/misc/perfetto-traces/menu-104-after-r4.perfetto-trace",
+        "/data/misc/perfetto-traces/menu-104-before-r1.perfetto-trace",
+        "/data/misc/perfetto-traces/menu-104-before-r2.perfetto-trace",
+        "/data/misc/perfetto-traces/menu-104-before-r3.perfetto-trace",
+        "/data/misc/perfetto-traces/menu-104-before-r4.perfetto-trace",
+        "/data/misc/perfetto-traces/menu-104-idle-control.perfetto-trace",
+        "/sdcard/Download/vis104-authorized-original.yaml",
+        "/sdcard/Download/vis104-reference-window.xml"
+      ],
+      "packages": [
+        {
+          "name": "com.lonnnnnng.flclash.motion.test",
+          "sha256": "fb4f25a5ff66cfe0d461090687a4ce5fb187200f99e4d6f6f8c51b5b868ab4cc",
+          "removed": true
+        },
+        {
+          "name": "com.lonnnnnng.flclash.motion",
+          "sha256": "f8900d274aa5abb0fb55f2b52c7ce3597d84e2b0b94536ed5d614ef46aa47281",
+          "removed": true
+        },
+        {
+          "name": "com.lonnnnnng.flclash.performance",
+          "sha256": "3d4ef173788d523c3822f54adf4f712253885e83a7688c99648a869dbeeb9941",
+          "removed": true
+        }
+      ],
+      "workspaceOriginalUnchanged": true,
+      "originalFlutterInstallMetadataUnchanged": true,
+      "fullReferencePackageRetained": true,
+      "referenceTestProfileRemoved": true,
+      "referenceGlobalDnsRestoredEmpty": true,
+      "referenceResourceIntervalRestoredHours": 24,
+      "referenceAutoUpdateRestored": false,
+      "referenceImportedSharedLibraryRetained": "Imported proxies/rule resources remain only in full.dev reference library after deleting the owned profile; no user original app data was changed"
+    },
+    "kotlinRowsBodiesScriptsPreferencesSelectionPreserved": true,
+    "kotlinDnsAndResourcePreferencesRestored": true,
+    "originalFlutterComFollowClashUnmodified": true
+  },
+  "retainedFailures": [
+    "Exploration DNS video reached180s; preserved, replaced by successful84.26s complete route",
+    "Labels 自定义配置/导入文件/更新周期 did not match real full-app labels; corrected to observed labels",
+    "Rust editor Ctrl+A text replacement was not effective; restored original and used actual per-field/list editing",
+    "First Kotlin DNS route failed behind system notification prompt; after granting own package permission, repeat and final routes passed",
+    "First performance pair mixed traced historical baseline with untraced current APK; not used for phase comparison",
+    "Some cleanup navigation attempted while target reference was force-stopped; no changes, restarted and located owned fixture before deletion"
+  ],
+  "remaining": [
+    "Remaining page/panel visual details, current-upstream container morph and item transitions",
+    "Switch materials/font metrics and remaining row-height differences",
+    "First Popup composition/measure and closing disposal stable performance improvement",
+    "discarded producer ownership and GPU/fence causality",
+    "Latency A/B/A independent functional retest, then upstream enhancements"
+  ],
+  "delivery": {
+    "committed": false,
+    "pushed": false,
+    "released": false,
+    "publicVersion": "0.1.24"
+  },
+  "rawEvidenceRoot": "../../../acceptance-artifacts/full-reference-continuation-poco-20261129/",
+  "independentFinalReview": {
+    "result": "no blocking issues found",
+    "sourceHashesVerified": true,
+    "fourTraceSqlReexecutionMatches": true,
+    "finalScreenshotManifestsVerified": true,
+    "limits": [
+      "No new NTP-specific real-device regression in this group",
+      "No live device cleanup recheck by reviewer; main agent recorded exact cleanup results",
+      "Current upstream extra DNS fields and full morph/frame equivalence remain incomplete"
+    ]
+  }
+}

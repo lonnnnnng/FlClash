@@ -1,3 +1,11 @@
+> **2026-11-29 KUI-VIS-107完成本组**：扩展三级页标题／返回／操作区与正文同步转场，修复同时淡变时的浅色闪灰；快捷操作面板改分组表面与仅选中显示勾标。POCO最终22/22、634项App JVM，Motion/Test／Release-R8及诊断R8、双Lint／DEX通过；完整旧Flutter FILE扩展路线52.093秒，Kotlin真实DNS／组件自然路线55.717／41.884秒。菜单首次建窗统计补漏，当前两轮约70～72ms，稳定收益仍未确认。三测试包及9文件精确回收，原版／原文件／系统设置保持，未提交／发布。[实现与边界](extension-chrome-reference-alignment.md)、[验收](acceptance/extension-chrome-poco-20261129.json)。
+
+> **2026-11-29 KUI-VIS-105／106真机接续完成**：POCO已完成原8项浮框回归；修复入场取消多跑一帧。NTP／Sniffer父列表增删／快速重加／整组退场、扩展三级独立滚动与正文双向转场已落地；最终17项回归＋真实DNS／自然深浅路线各1项共19/19，634项App JVM、Motion/Test／Release-R8、双Lint／DEX通过，83张PNG和三份录像留证。隔离参考DNS恢复、双包与4个设备文件核SHA回收。扩展标题栏同步运动／完整Flutter同态及菜单归因仍待，未提交／发布。[实现与边界](parent-extension-continuity.md)、[验收](acceptance/parent-extension-continuity-poco-20261129.json)。
+
+> **历史切片（后续已完成真机，见上方）2026-11-29 KUI-VIS-105本地完成、真机待验**：按app-style-design的FlClash风格补齐DNS／Sniffer列表单项浮框，共享404ms进退场、单按钮、错误留键盘、选区保持与关闭防重放。632项App Motion JVM、Motion/Test及Release-R8、双Lint与扫码DEX通过；POCO正被使用，按用户指示停止设备操作，8项具名真机回归未跑。隔离参考Nameserver状态及本轮临时XML待下轮核对恢复，不能写已清理。本组未提交／发布。[实现与下一步](list-input-continuity-alignment.md)、[证据](acceptance/list-input-continuity-poco-20261129.json)。
+
+> **2026-11-29 VIS-104接续**：DNS／Sniffer与资源浮框完整Flutter实际路线已运行，Kotlin最终3/3／632项App Motion JVM与双Lint通过；菜单新增四轮同标记对照和空闲控制，尚无稳定总体收益。继续其余面板／连续形变，测速A/B/A独立；本组未发布，公开版0.1.24。[104记录](full-reference-route-continuation.md)。
+
 > **2026-11-29发布接续**：0.1.24/code1024已正式发布，上游首组修复与DNS／Sniffer非空布局已包含；完整Flutter连续对照、菜单归因和独立测速A/B/A仍未收口。[发布证据](acceptance/release-0.1.24-20261129.json)、[当前roadmap](roadmap.md#3-当前快照2026-11-29核对)。
 
 # 功能性剩余项收尾

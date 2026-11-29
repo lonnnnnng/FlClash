@@ -39,6 +39,8 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
+private data class MoreParentGroup(val protocols: Boolean, val values: List<Pair<MoreField, JsonElement>>)
+
 /** 作者 long：分区逐项保存并留页；子页未确认的输入只留在当前窗口，保存失败也不能丢失。 */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -82,7 +84,9 @@ internal fun ProfileMoreEditor(state: ProfileMoreEditorUiState, section: String,
     fun change(field: MoreField, value: JsonElement?, child: String? = null) {
         val next = root.deepCopy(); setMoreField(next, field, value); submit(next, child)
     }
-    ProfileEditorPage({ if (!state.isSaving) onDismiss() }, title = { Text(if (ntp) "NTP" else tr("域名嗅探")) }, backTag = "profile_more_editor_back", navigationButtonSurface = true, confirmButton = {
+    // 作者 long：分区父页与协议子页沿完整Flutter的72dp浮动栏，返回按钮用40dp，避免进退页时标题跳高。
+    ProfileEditorPage({ if (!state.isSaving) onDismiss() }, title = { Text(if (ntp) "NTP" else tr("域名嗅探")) }, backTag = "profile_more_editor_back",
+        navigationButtonSurface = true, navigationButtonSize = 40.dp, toolbarHeight = 72.dp, confirmButton = {
         Surface(Modifier.padding(end = 12.dp), shape = AppSuperellipseShape(24.dp), color = dashboardCardColor()) {
             Row {
                 if (listed.isNotEmpty()) IconButton(onClick = { adding = true }, enabled = !state.isSaving && remaining.isNotEmpty(), modifier = Modifier.size(44.dp).testTag("profile_more_add")) { AppGlyphIcon(AppGlyphs.addCircle) }
@@ -135,24 +139,31 @@ internal fun ProfileMoreEditor(state: ProfileMoreEditorUiState, section: String,
                         }
                     }
                 } else {
-                    Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                        listOf(false, true).forEach { protocols ->
-                            val entries = visibleFields.filter { (it.kind == MoreFieldKind.PROTOCOL) == protocols }
-                            if (entries.isNotEmpty()) {
-                                Text(if (protocols) tr("协议") else tr("选项"), Modifier.padding(start = 16.dp, top = 12.dp),
-                                    style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                                Surface(shape = AppSuperellipseShape(24.dp), color = dashboardCardColor()) {
-                                    Column {
-                                        entries.forEachIndexed { index, field ->
-                                            if (index > 0) HorizontalDivider(Modifier.padding(start = 56.dp, end = 16.dp), color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.35f))
-                                            MoreSettingRow(field, checkNotNull(moreFieldValue(snapshot, field)), !state.isSaving && currentContent,
-                                                onRemove = { change(field, null) }, onEdit = { editing = field.key }, onToggle = { change(field, Gson().toJsonTree(it)) })
+                    Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState())) {
+                        val groups = listOf(false, true).mapNotNull { protocols ->
+                            visibleFields.filter { (it.kind == MoreFieldKind.PROTOCOL) == protocols }
+                                .map { it to checkNotNull(moreFieldValue(snapshot, it)).deepCopy() }
+                                .takeIf { it.isNotEmpty() }?.let { MoreParentGroup(protocols, it) }
+                        }
+                        key(profile.id, section) {
+                            RetainedEntryColumn(groups, { it.protocols }, "more_parent_group") { group, groupActive, _ ->
+                                // 作者 long：最后一行消失时仅收缩整个分组，组内保留最后非空快照，避免两层高度相乘。
+                                Column(Modifier.padding(bottom = 12.dp)) {
+                                    Text(if (group.protocols) tr("协议") else tr("选项"), Modifier.padding(start = 16.dp, top = 10.dp, bottom = 12.dp),
+                                        style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                                    Surface(shape = AppSuperellipseShape(24.dp), color = dashboardCardColor()) {
+                                        RetainedEntryColumn(group.values, { it.first.key }, "more_parent_row") { (field, value), rowActive, index ->
+                                            Column {
+                                                if (index > 0) HorizontalDivider(Modifier.padding(start = 56.dp, end = 16.dp), color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.35f))
+                                                MoreSettingRow(field, value, !state.isSaving && currentContent && groupActive && rowActive,
+                                                    onRemove = { change(field, null) }, onEdit = { editing = field.key }, onToggle = { change(field, Gson().toJsonTree(it)) })
+                                            }
                                         }
                                     }
+                                    val description = group.values.map { it.first.description }.filter(String::isNotEmpty).joinToString("\n")
+                                    if (description.isNotEmpty()) Text(description, Modifier.padding(horizontal = 16.dp).padding(top = 12.dp),
+                                        style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                                 }
-                                val description = entries.map { it.description }.filter(String::isNotEmpty).joinToString("\n")
-                                if (description.isNotEmpty()) Text(description, Modifier.padding(horizontal = 16.dp),
-                                    style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                             }
                         }
                         val dialer = if (ntp) snapshot.get("dialer-proxy")?.asString.orEmpty() else ""
@@ -307,8 +318,9 @@ private fun MoreProtocolEditor(field: MoreField, value: JsonObject, root: JsonOb
     val currentDestination = value.get("override-destination")?.asBoolean
     val portCount = value.get("ports")?.asJsonArray?.size() ?: 0
     val destinationSource = rememberAppMenuSource()
-    ProfileEditorPage({ if (!saving) onDismiss() }, title = { Text(field.label) }, backTag = "more_protocol_back", navigationButtonSurface = true, text = {
-        Column(Modifier.fillMaxWidth().padding(top = 20.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+    ProfileEditorPage({ if (!saving) onDismiss() }, title = { Text(field.label) }, backTag = "more_protocol_back",
+        navigationButtonSurface = true, navigationButtonSize = 40.dp, toolbarHeight = 72.dp, text = {
+        Column(Modifier.fillMaxWidth().padding(top = 12.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
             if (saving) LinearProgressIndicator(Modifier.fillMaxWidth())
             saveError?.let { Text(tr(it), color = MaterialTheme.colorScheme.error) }
             Surface(shape = AppSuperellipseShape(24.dp), color = dashboardCardColor()) {

@@ -69,18 +69,22 @@ internal fun ProfileEditorPage(
             navigationButtonSize)
         return
     }
+    ProfileEditorWindow(onDismissRequest) {
+        ProfileEditorPageContent(onDismissRequest, title, text, confirmButton, dismissButton, contentPadding,
+            backTag, bottomBar, topBarSearch, navigationButtonSurface, navigationButtonSize, searchActionFirst,
+            containerColor, toolbarHeight, bodyBehindToolbar)
+    }
+}
+
+/** 作者 long：分离窗口和页面布局，让多级编辑共用焦点、系统栏及加密保存树，不为退场页再建Dialog。 */
+@Composable
+internal fun ProfileEditorWindow(onDismissRequest: () -> Unit, content: @Composable () -> Unit) {
     val draftRegistry = rememberEditorWindowRegistry()
     Dialog(
         onDismissRequest = onDismissRequest,
         properties = DialogProperties(usePlatformDefaultWidth = false, decorFitsSystemWindows = false),
     ) {
       ProvideEditorWindowRegistry(draftRegistry) {
-        val searchFocus = remember { FocusRequester() }
-        ProfileEditorSearchFocus(topBarSearch, searchFocus)
-        androidx.activity.compose.BackHandler(enabled = topBarSearch?.expanded == true) {
-            topBarSearch?.onQueryChange?.invoke("")
-            topBarSearch?.onExpandedChange?.invoke(false)
-        }
         val view = LocalView.current
         val window = (view.parent as? DialogWindowProvider)?.window
         val entrance = remember { Animatable(0f) }
@@ -99,58 +103,86 @@ internal fun ProfileEditorPage(
                 if (navigation != null) controller.isAppearanceLightNavigationBars = navigation
             }
         }
-        Scaffold(
-            modifier = Modifier.fillMaxSize().graphicsLayer {
-                // 作者 long：沿Flutter整页共享X轴的四分之一页宽进入，保留原页面状态；Compose时钟遵循系统动画缩放，不延迟返回确认或保存回调。
-                translationX = size.width * .25f * (1f - SheetPageEasing.transform(entrance.value))
-                val fade = ((entrance.value - .15f) / .4f).coerceIn(0f, 1f)
-                alpha = 1f - (1f - fade) * (1f - fade) * (1f - fade)
-            }.testTag("profile_editor_page"),
-            containerColor = containerColor,
-            contentWindowInsets = WindowInsets.safeDrawing,
-            topBar = {
-                TopAppBar(
-                    expandedHeight = toolbarHeight,
-                    title = {
-                        if (topBarSearch != null) {
-                            AnimatedContent(topBarSearch.expanded, transitionSpec = {
-                                fadeIn(tween(180)) togetherWith fadeOut(tween(80))
-                            }, label = "profileEditorSearchTitle") { searching ->
-                                if (searching) ProfileEditorSearchInput(topBarSearch, searchFocus,
-                                    Modifier.fillMaxWidth().height(44.dp).testTag("profile_top_search"))
-                                else Box(Modifier.testTag("profile_page_title")) { title() }
-                            }
-                        } else Box(Modifier.padding(start = if (navigationButtonSurface) 8.dp else 0.dp)
-                            .testTag("profile_page_title")) { title() }
-                    },
-                    navigationIcon = {
-                        val modifier = if (navigationButtonSurface) {
-                            Modifier.padding(start = 12.dp).size(navigationButtonSize)
-                                .background(dashboardCardColor(), CircleShape)
-                        } else Modifier
-                        IconButton(onClick = onDismissRequest, modifier = modifier.testTag(backTag)) {
-                        Icon(Icons.AutoMirrored.Outlined.ArrowBack, null, modifier = Modifier.testTag("action:返回"))
-                    } },
-                    actions = {
-                        if (searchActionFirst) topBarSearch?.let { ProfileEditorSearchToggle(it, surface = true) }
-                        confirmButton()
-                        if (!searchActionFirst) topBarSearch?.let { ProfileEditorSearchToggle(it) }
-                    },
-                    colors = TopAppBarDefaults.topAppBarColors(containerColor = containerColor),
-                )
-            },
-        ) { padding ->
-            // 作者 long：Scaffold 已计入安全区；消费后再补键盘差值，避免输入时把可用高度扣两次。
-            // 作者 long：Flutter空态以整窗而不是扣除浮动标题栏后的区域对齐；普通编辑正文继续避让标题和系统安全区。
-            val bodyPadding = if (bodyBehindToolbar) PaddingValues(0.dp) else padding
-            Column(Modifier.fillMaxSize().padding(bodyPadding).consumeWindowInsets(padding).imePadding().padding(contentPadding)) {
-                Box(Modifier.weight(1f).fillMaxWidth()) { text() }
-                if (dismissButton != null) Row(Modifier.fillMaxWidth().padding(vertical = 8.dp), horizontalArrangement = Arrangement.End) { dismissButton() }
-                // 作者 long：输入停靠当前Dialog的可用下沿，安全区/IME只由本层消费，长列表不能把搜索推走。
-                if (bottomBar != null) Box(Modifier.fillMaxWidth().padding(top = 12.dp, bottom = 16.dp)) { bottomBar() }
-            }
-        }
+        Box(Modifier.fillMaxSize().graphicsLayer {
+            // 作者 long：窗口只做一次初始入场；其内各级页面由同一动画同时移动标题、操作区和正文。
+            translationX = size.width * .25f * (1f - SheetPageEasing.transform(entrance.value))
+            val fade = ((entrance.value - .15f) / .4f).coerceIn(0f, 1f)
+            alpha = 1f - (1f - fade) * (1f - fade) * (1f - fade)
+        }) { content() }
       }
+    }
+}
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+internal fun ProfileEditorPageContent(
+    onDismissRequest: () -> Unit,
+    title: @Composable () -> Unit,
+    text: @Composable () -> Unit,
+    confirmButton: @Composable () -> Unit = {},
+    dismissButton: (@Composable () -> Unit)? = null,
+    contentPadding: PaddingValues = PaddingValues(horizontal = 16.dp),
+    backTag: String = "profile_editor_back",
+    bottomBar: (@Composable () -> Unit)? = null,
+    topBarSearch: ProfileEditorSearchState? = null,
+    navigationButtonSurface: Boolean = false,
+    navigationButtonSize: Dp = 44.dp,
+    searchActionFirst: Boolean = false,
+    containerColor: androidx.compose.ui.graphics.Color = dashboardPageColor(),
+    toolbarHeight: Dp = 64.dp,
+    bodyBehindToolbar: Boolean = false,
+) {
+    val searchFocus = remember { FocusRequester() }
+    ProfileEditorSearchFocus(topBarSearch, searchFocus)
+    androidx.activity.compose.BackHandler(enabled = topBarSearch?.expanded == true) {
+        topBarSearch?.onQueryChange?.invoke("")
+        topBarSearch?.onExpandedChange?.invoke(false)
+    }
+    Scaffold(
+        modifier = Modifier.fillMaxSize().testTag("profile_editor_page"),
+        containerColor = containerColor,
+        contentWindowInsets = WindowInsets.safeDrawing,
+        topBar = {
+            TopAppBar(
+                expandedHeight = toolbarHeight,
+                title = {
+                    if (topBarSearch != null) {
+                        AnimatedContent(topBarSearch.expanded, transitionSpec = {
+                            fadeIn(tween(180)) togetherWith fadeOut(tween(80))
+                        }, label = "profileEditorSearchTitle") { searching ->
+                            if (searching) ProfileEditorSearchInput(topBarSearch, searchFocus,
+                                Modifier.fillMaxWidth().height(44.dp).testTag("profile_top_search"))
+                            else Box(Modifier.testTag("profile_page_title")) { title() }
+                        }
+                    } else Box(Modifier.padding(start = if (navigationButtonSurface) 8.dp else 0.dp)
+                        .testTag("profile_page_title")) { title() }
+                },
+                navigationIcon = {
+                    val modifier = if (navigationButtonSurface) {
+                        Modifier.padding(start = 12.dp).size(navigationButtonSize)
+                            .background(dashboardCardColor(), CircleShape)
+                    } else Modifier
+                    IconButton(onClick = onDismissRequest, modifier = modifier.testTag(backTag)) {
+                    Icon(Icons.AutoMirrored.Outlined.ArrowBack, null, modifier = Modifier.testTag("action:返回"))
+                } },
+                actions = {
+                    if (searchActionFirst) topBarSearch?.let { ProfileEditorSearchToggle(it, surface = true) }
+                    confirmButton()
+                    if (!searchActionFirst) topBarSearch?.let { ProfileEditorSearchToggle(it) }
+                },
+                colors = TopAppBarDefaults.topAppBarColors(containerColor = containerColor),
+            )
+        },
+    ) { padding ->
+        // 作者 long：Scaffold 已计入安全区；消费后再补键盘差值，避免输入时把可用高度扣两次。
+        // 作者 long：Flutter空态以整窗而不是扣除浮动标题栏后的区域对齐；普通编辑正文继续避让标题和系统安全区。
+        val bodyPadding = if (bodyBehindToolbar) PaddingValues(0.dp) else padding
+        Column(Modifier.fillMaxSize().padding(bodyPadding).consumeWindowInsets(padding).imePadding().padding(contentPadding)) {
+            Box(Modifier.weight(1f).fillMaxWidth()) { text() }
+            if (dismissButton != null) Row(Modifier.fillMaxWidth().padding(vertical = 8.dp), horizontalArrangement = Arrangement.End) { dismissButton() }
+            // 作者 long：输入停靠当前Dialog的可用下沿，安全区/IME只由本层消费，长列表不能把搜索推走。
+            if (bottomBar != null) Box(Modifier.fillMaxWidth().padding(top = 12.dp, bottom = 16.dp)) { bottomBar() }
+        }
     }
 }
 

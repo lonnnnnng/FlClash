@@ -40,11 +40,12 @@ internal fun FloatingInputDialog(
     dismissAfterAcknowledgement: Boolean = false,
     onExitComplete: (() -> Unit)? = null,
     cancelButtonAction: (() -> Unit)? = null, cancelTag: String = "${tag}_cancel",
+    showCancelButton: Boolean = true, hideKeyboardOnSubmit: Boolean = true,
+    motion: ScalarDialogMotion = remember { ScalarDialogMotion() },
     field: @Composable (enabled: Boolean, submit: () -> Unit) -> Unit,
 ) {
     val registry = rememberEditorWindowRegistry()
     var closing by remember { mutableStateOf(false) }
-    val motion = remember { ScalarDialogMotion() }
     var requestedClose by remember { mutableStateOf(false) }
     val dismiss by rememberUpdatedState(onDismiss)
     val exit by rememberUpdatedState(onExitComplete)
@@ -80,6 +81,10 @@ internal fun FloatingInputDialog(
             val dark = LocalKClashDarkTheme.current
             val focus = LocalFocusManager.current
             val keyboard = LocalSoftwareKeyboardController.current
+            LaunchedEffect(closing, externallyClosing) {
+                // 作者 long：单项校验失败保留键盘，只有成功或取消进入退场时才清焦，避免错误修正反复开关输入法。
+                if (closing || externallyClosing) { focus.clearFocus(force = true); keyboard?.hide() }
+            }
             val view = LocalView.current
             val window = (view.parent as? DialogWindowProvider)?.window
             fun ownVeil() {
@@ -96,9 +101,12 @@ internal fun FloatingInputDialog(
                 onDispose { view.removeOnAttachStateChangeListener(listener) }
             }
             fun cancel() { if (enabled) { focus.clearFocus(force = true); keyboard?.hide(); requestClose() } }
-            fun submit() { if (latestCanSubmit) { focus.clearFocus(force = true); keyboard?.hide(); latestConfirm() } }
+            fun submit() { if (latestCanSubmit) {
+                if (hideKeyboardOnSubmit) { focus.clearFocus(force = true); keyboard?.hide() }
+                latestConfirm()
+            } }
             val inputColor = if (dark) MaterialTheme.colorScheme.surfaceContainerHighest else dashboardPageColor()
-            Box(Modifier.fillMaxSize().drawBehind { drawRect(Color.Black.copy(alpha = (if (dark) .48f else .2f) * motion.alpha)) }
+            Box(Modifier.fillMaxSize().testTag("${tag}_outside").drawBehind { drawRect(Color.Black.copy(alpha = (if (dark) .48f else .2f) * motion.alpha)) }
                 .pointerInput(enabled) { detectTapGestures { cancel() } }.safeDrawingPadding().imePadding()
                 .padding(horizontal = 40.dp, vertical = 24.dp), contentAlignment = Alignment.Center) {
                 Surface(Modifier.widthIn(max = 348.dp).fillMaxWidth().graphicsLayer {
@@ -115,7 +123,7 @@ internal fun FloatingInputDialog(
                             if (busy) LinearProgressIndicator(Modifier.fillMaxWidth().padding(top = 8.dp).testTag("${tag}_busy"))
                         }
                         Row(Modifier.fillMaxWidth().padding(start = 16.dp, end = 16.dp, bottom = 16.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                            Button({ if (cancelButtonAction != null) { focus.clearFocus(force = true); keyboard?.hide(); cancelButtonAction() } else cancel() },
+                            if (showCancelButton) Button({ if (cancelButtonAction != null) { focus.clearFocus(force = true); keyboard?.hide(); cancelButtonAction() } else cancel() },
                                 Modifier.weight(1f).heightIn(min = 48.dp).testTag(cancelTag), enabled = enabled,
                                 shape = AppSuperellipseShape(24.dp), colors = ButtonDefaults.buttonColors(containerColor = inputColor,
                                     contentColor = MaterialTheme.colorScheme.onSurface,

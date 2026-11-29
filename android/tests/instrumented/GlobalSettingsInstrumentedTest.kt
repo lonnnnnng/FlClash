@@ -136,12 +136,14 @@ class GlobalSettingsInstrumentedTest {
         compose.onNodeWithTag("more_list_entry_input").performTextInput("1.1.1.1")
         capture("vis095_list_add")
         compose.onNodeWithTag("more_list_entry_confirm").performClick()
+        compose.waitUntil(5_000) { compose.onAllNodesWithTag("more_list_entry_dialog").fetchSemanticsNodes().isEmpty() }
         compose.onNodeWithTag("global_dns_list_row_2").performClick()
         compose.onNodeWithTag("more_list_entry_input").performTextReplacement("tls://223.5.5.5:853")
         compose.onNodeWithTag("more_list_entry_confirm").performClick()
         compose.onNodeWithTag("more_list_input_error").assertTextContains("已存在相同的项")
         compose.onNodeWithTag("more_list_entry_input").performTextReplacement("9.9.9.9")
         compose.onNodeWithTag("more_list_entry_confirm").performClick()
+        compose.waitUntil(5_000) { compose.onAllNodesWithTag("more_list_entry_dialog").fetchSemanticsNodes().isEmpty() }
         compose.onNodeWithTag("global_dns_list_add_menu").performClick()
         compose.onNodeWithTag("global_dns_list_quick").performClick()
         compose.onNodeWithTag("global_dns_list_quick_input").performTextReplacement("9.9.9.9\n1.1.1.1")

@@ -1,0 +1,174 @@
+{
+  "id": "KUI-VIS-105",
+  "date": "2026-11-29",
+  "status": "VERIFIED_SCOPED",
+  "sourceHead": "91c4964d5ab1a7d45af4677614ca0a1a69f0d3dd",
+  "sourceTree": "uncommitted; final source includes VIS-104/105/106",
+  "coreGitlink": "a21457eee86c81e891f2cd25419971833efa66d2",
+  "rawEvidenceRoot": "/Users/long/Documents/CodexProjects/clash-kotlin/acceptance-artifacts/list-input-continuity-poco-20261129",
+  "skill": {
+    "name": "app-style-design",
+    "style": "flclash",
+    "patterns": [
+      "ui-continuity",
+      "overlay-selection"
+    ],
+    "sourceSnapshot": "be847366 / Prism 63450c0",
+    "role": "audit checklist; not current runtime or pixel parity proof"
+  },
+  "flutterSourceReference": "deba70d80d2af509171f9c6465de9d14719f0399",
+  "device": {
+    "serial": "31936bb6",
+    "model": "POCO F2 Pro",
+    "api": 36,
+    "instrumentation": "8/8 named methods passed across final 17 plus Main DNS route",
+    "apkInstalled": true,
+    "reason": "User authorized POCO regression on continuation",
+    "originalFlutterOperated": false,
+    "referencePackage": "com.lonnnnnng.kclash.reference.full.dev",
+    "referenceAttempt": "Full isolated Flutter Nameserver empty validation/input/draft/save route recorded; original empty DNS restored by UI",
+    "referenceFinalStateVerified": true,
+    "cleanupPending": [],
+    "systemAndPackageFinalSnapshot": "verified unchanged; own motion/test packages removed"
+  },
+  "performance": "NOT_MEASURED; no claimed stable frame improvement",
+  "committed": false,
+  "pushed": false,
+  "released": false,
+  "publicVersionUnchanged": "0.1.24",
+  "sourceManifestSha256": "0bf32b2c94ad16a7bc0696a092c7965c8436f4bed4f05dc415bff6e38937650c",
+  "evidenceFiles": {
+    "before.json": "d7629375924f023be3d4ba0fe8913369b2342184362970b5977142bad80fccce",
+    "release-build.log": "a817614a7ca8b9c268226a6ad731f5d34121f81b70b36e8d50181a256fc59688",
+    "test-final-build.log": "5bb8d4a26dfcde71bf8056683a51ab20ffa7f1d269042c92d5cb433cd399b697",
+    "mlkit-release.json": "6371512ad3aa342f5732145fd0e4d1000e475a2fbf388580a2379478b034dee0",
+    "motion-jvm-results.zip": "ba6406c8b72689b6e025febdfb9bde2c5a75e9322a1d6647b65828208b960dac",
+    "source-final.json": "0bf32b2c94ad16a7bc0696a092c7965c8436f4bed4f05dc415bff6e38937650c",
+    "build-validation.json": "12daa0c9f65eaba9bfb21154e0d1cdc026cf33aa0dfcd2e29500ce94649c3b9e",
+    "build.log": "41358f4f268c782b79dcfe68a090f2a83e46a9bd4f374674fd7453cffceb47f5"
+  },
+  "initialLocalValidation": {
+    "jvm": {
+      "tests": 632,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "suites": 84
+    },
+    "apks": {
+      "android/app/build/outputs/apk/motionBenchmark/app-motionBenchmark.apk": {
+        "sha256": "4905565624b26ba040cf3bc28b2901fe83899c669a2525be9d37283915d16639",
+        "bytes": 67557433
+      },
+      "android/app/build/outputs/apk/androidTest/motionBenchmark/app-motionBenchmark-androidTest.apk": {
+        "sha256": "54948d6727cbeace79c21ff8defdd700aaa4606505e437291b02b855c3d55dcb",
+        "bytes": 3379339
+      },
+      "android/app/build/outputs/apk/release/app-release-unsigned.apk": {
+        "sha256": "000fe17ee349ffd1ff3a5d6cedf4f490b0b1732efd791c5315235335e82b8016",
+        "bytes": 49595425
+      }
+    },
+    "lint": {
+      "motionBenchmark": {
+        "Warning": 12,
+        "Hint": 1
+      },
+      "release": {
+        "Warning": 12,
+        "Hint": 1
+      }
+    },
+    "mlkit": true,
+    "originalYamlUnchanged": true
+  },
+  "localValidation": {
+    "jvm": {
+      "tests": 634,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "lint": {
+      "motionBenchmark": {
+        "Warning": 12,
+        "Hint": 1
+      },
+      "release": {
+        "Warning": 12,
+        "Hint": 1
+      }
+    },
+    "apks": {
+      "app": {
+        "path": "android/app/build/outputs/apk/motionBenchmark/app-motionBenchmark.apk",
+        "sha256": "04e2293b2d728cd5130aec89c761e05985c4c4c1400001bb60829cd7cb5dfa6c",
+        "bytes": 67573801,
+        "installedVerified": true
+      },
+      "test": {
+        "path": "android/app/build/outputs/apk/androidTest/motionBenchmark/app-motionBenchmark-androidTest.apk",
+        "sha256": "11d5676fb4d597d4ba1263d3b86b1c871cb7754d445a564795d3ab39b71b7390",
+        "bytes": 3383647,
+        "installedVerified": true
+      },
+      "release": {
+        "path": "android/app/build/outputs/apk/release/app-release-unsigned.apk",
+        "sha256": "ad27f9bad0637798b5803296ad404d7d023d1ee2b92a7e4f7d3b4a424380167f",
+        "bytes": 49600629,
+        "installed": false,
+        "signed": false
+      }
+    }
+  },
+  "completedTests": [
+    {
+      "selector": "com.lonnnnnng.flclash.ui.ListEntryMotionInstrumentedTest#entryAndEarlyCancelKeepScaleAndSingleScrimAcrossThemes",
+      "status": "PASSED"
+    },
+    {
+      "selector": "com.lonnnnnng.flclash.ui.ListEntryMotionInstrumentedTest#invalidImeKeepsInputAndRestoredClosingDoesNotReplayDraftCommit",
+      "status": "PASSED"
+    },
+    {
+      "selector": "com.lonnnnnng.flclash.ui.ProfileMoreEditorInstrumentedTest#vis056SnifferListDraftValidationReorderAndReceipt",
+      "status": "PASSED"
+    },
+    {
+      "selector": "com.lonnnnnng.flclash.ui.ProfileMoreEditorInstrumentedTest#vis057EntryToolbarAndQuickEditorAcrossThemes",
+      "status": "PASSED"
+    },
+    {
+      "selector": "com.lonnnnnng.flclash.ui.ProfileMoreEditorInstrumentedTest#vis058SearchEmptyAndEntryScrimAcrossThemes",
+      "status": "PASSED"
+    },
+    {
+      "selector": "com.lonnnnnng.flclash.ui.GlobalSettingsInstrumentedTest#dnsListDraftReorderQuickEditAndDiscard",
+      "status": "PASSED"
+    },
+    {
+      "selector": "com.lonnnnnng.flclash.ui.ResourceInputMotionInstrumentedTest#realToolsResourceInputsValidateSaveResetCancelAndReopenContinuously",
+      "status": "PASSED"
+    },
+    {
+      "selector": "com.lonnnnnng.flclash.ui.MainGlobalDnsNaturalInstrumentedTest#dnsNonEmptyEditorsPersistAndRestoreWithoutReplay",
+      "status": "PASSED"
+    }
+  ],
+  "continuationEvidence": "parent-extension-continuity-poco-20261129.json",
+  "continuationRawRoot": "/Users/long/Documents/CodexProjects/clash-kotlin/acceptance-artifacts/parent-extension-continuity-poco-20261129",
+  "protection": {
+    "referenceInstallUnchanged": true,
+    "settingsUnchanged": true,
+    "originalYamlUnchanged": true,
+    "referenceDnsRestored": true
+  },
+  "failureHistory": [
+    {
+      "path": "/Users/long/Documents/CodexProjects/clash-kotlin/acceptance-artifacts/list-input-continuity-poco-20261129/device-resume/component-1/instrumentation.log",
+      "result": "1/2; entry cancel width 922.29346 -> 908.37756 before fix",
+      "cause": "external closing effect let entry progress advance one more frame",
+      "fixed": "synchronous motion.close at accepted cancellation/confirmation; final 2/2"
+    }
+  ]
+}

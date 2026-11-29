@@ -1,0 +1,624 @@
+{
+  "id": "KUI-VIS-107",
+  "date": "2026-11-29",
+  "status": "VERIFIED_SCOPED",
+  "sourceHead": "91c4964d5ab1a7d45af4677614ca0a1a69f0d3dd",
+  "sourceTree": "uncommitted VIS-104 through VIS-107",
+  "coreGitlink": "a21457eee86c81e891f2cd25419971833efa66d2",
+  "rawEvidenceRoot": "/Users/long/Documents/CodexProjects/clash-kotlin/acceptance-artifacts/extension-chrome-poco-20261129",
+  "sourceManifestSha256": "63c795d8c35c7ebca6427a84a53ee23bbaf8d6fd7b0efef78b048a7766163a33",
+  "device": {
+    "serial": "31936bb6",
+    "model": "POCO F2 Pro",
+    "api": 36,
+    "onlyDeviceOperated": true
+  },
+  "build": {
+    "jvm": {
+      "tests": 634,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "lint": {
+      "motionBenchmark": {
+        "Warning": 12,
+        "Hint": 1
+      },
+      "release": {
+        "Warning": 12,
+        "Hint": 1
+      }
+    },
+    "apks": {
+      "app": {
+        "path": "android/app/build/outputs/apk/motionBenchmark/app-motionBenchmark.apk",
+        "bytes": 67576889,
+        "sha256": "b096548c4e28a09dae9e23208234cc4afefd0b73f89981a105062d8881cdd8b5",
+        "installedVerified": true
+      },
+      "test": {
+        "path": "android/app/build/outputs/apk/androidTest/motionBenchmark/app-motionBenchmark-androidTest.apk",
+        "bytes": 3385115,
+        "sha256": "ac63c9968f905a5e4244253febcbe54263968307aa815417c2246b583e56b716",
+        "installedVerified": true
+      },
+      "release": {
+        "path": "android/app/build/outputs/apk/release/app-release-unsigned.apk",
+        "bytes": 49606197,
+        "sha256": "1ad82cb5875b2ea9268c3a4203beeaba52a7ab4b42d4089fafb039ed778529c9"
+      },
+      "performance": {
+        "path": "android/app/build/outputs/apk/performanceBenchmark/app-performanceBenchmark.apk",
+        "bytes": 49624449,
+        "sha256": "fd14f18ee887734952afefca311b5e9a4526f2e101f4af0b8a7d7443db274b5d",
+        "installedVerified": true
+      }
+    }
+  },
+  "instrumentation": {
+    "device-final2": {
+      "passed": true,
+      "tests": [
+        {
+          "class": "com.lonnnnnng.flclash.ui.ListEntryMotionInstrumentedTest",
+          "test": "invalidImeKeepsInputAndRestoredClosingDoesNotReplayDraftCommit",
+          "code": 0
+        },
+        {
+          "class": "com.lonnnnnng.flclash.ui.ListEntryMotionInstrumentedTest",
+          "test": "entryAndEarlyCancelKeepScaleAndSingleScrimAcrossThemes",
+          "code": 0
+        },
+        {
+          "class": "com.lonnnnnng.flclash.ui.ProfileMoreEditorInstrumentedTest",
+          "test": "vis057EntryToolbarAndQuickEditorAcrossThemes",
+          "code": 0
+        },
+        {
+          "class": "com.lonnnnnng.flclash.ui.ProfileMoreEditorInstrumentedTest",
+          "test": "lastProtocolGroupLeavesAsOneBlockAndNewOwnerStartsSettled",
+          "code": 0
+        },
+        {
+          "class": "com.lonnnnnng.flclash.ui.ProfileMoreEditorInstrumentedTest",
+          "test": "vis056SnifferListDraftValidationReorderAndReceipt",
+          "code": 0
+        },
+        {
+          "class": "com.lonnnnnng.flclash.ui.ProfileMoreEditorInstrumentedTest",
+          "test": "parentRowsWaitForReceiptAndReverseWithoutLosingOldValue",
+          "code": 0
+        },
+        {
+          "class": "com.lonnnnnng.flclash.ui.ProfileMoreEditorInstrumentedTest",
+          "test": "vis058SearchEmptyAndEntryScrimAcrossThemes",
+          "code": 0
+        },
+        {
+          "class": "com.lonnnnnng.flclash.ui.ProfileMoreEditorInstrumentedTest",
+          "test": "emptyStateAndConfiguredRowsCrossfadeWithoutLeavingOutgoingActionsEnabled",
+          "code": 0
+        },
+        {
+          "class": "com.lonnnnnng.flclash.ui.GlobalSettingsInstrumentedTest",
+          "test": "dnsListDraftReorderQuickEditAndDiscard",
+          "code": 0
+        },
+        {
+          "class": "com.lonnnnnng.flclash.ui.ResourceInputMotionInstrumentedTest",
+          "test": "realToolsResourceInputsValidateSaveResetCancelAndReopenContinuously",
+          "code": 0
+        },
+        {
+          "class": "com.lonnnnnng.flclash.ui.ProfileExtensionEditorInstrumentedTest",
+          "test": "presetsOnlyShowSelectedChecksAndRestoreWithoutApplyingAcrossThemes",
+          "code": 0
+        },
+        {
+          "class": "com.lonnnnnng.flclash.ui.ProfileExtensionEditorInstrumentedTest",
+          "test": "subpageTransitionsReverseAndOwnerChangeDropsOutgoingState",
+          "code": 0
+        },
+        {
+          "class": "com.lonnnnnng.flclash.ui.ProfileExtensionEditorInstrumentedTest",
+          "test": "presetsKeepLogicalRuleAndNoncurrentProfileHasNoApplyButton",
+          "code": 0
+        },
+        {
+          "class": "com.lonnnnnng.flclash.ui.ProfileExtensionEditorInstrumentedTest",
+          "test": "pendingBatchDeleteBlocksRepeatedConfirmAndCancelUntilAcknowledged",
+          "code": 0
+        },
+        {
+          "class": "com.lonnnnnng.flclash.ui.ProfileExtensionEditorInstrumentedTest",
+          "test": "rulesFormReorderAndBatchDeletePersistTheDisplayedOrder",
+          "code": 0
+        },
+        {
+          "class": "com.lonnnnnng.flclash.ui.ProfileExtensionEditorInstrumentedTest",
+          "test": "selectionNeverLeaksAcrossProfileOrGlobalSubpage",
+          "code": 0
+        },
+        {
+          "class": "com.lonnnnnng.flclash.ui.ProfileExtensionEditorInstrumentedTest",
+          "test": "failedBatchDeleteKeepsSelectionAndConfirmationForRetry",
+          "code": 0
+        },
+        {
+          "class": "com.lonnnnnng.flclash.ui.ProfileExtensionEditorInstrumentedTest",
+          "test": "threePagesKeepIndependentScrollThroughBackAndRestoration",
+          "code": 0
+        },
+        {
+          "class": "com.lonnnnnng.flclash.ui.ProfileExtensionEditorInstrumentedTest",
+          "test": "globalControlsSearchDisableAndEditKeepStableRuleIdentity",
+          "code": 0
+        },
+        {
+          "class": "com.lonnnnnng.flclash.ui.ProfileExtensionEditorInstrumentedTest",
+          "test": "titleAndBodyShareDisplacementAndOneWindowAcrossForwardAndBack",
+          "code": 0
+        }
+      ],
+      "imageCount": 67,
+      "reportSha256": "960aa79601fdbbf8ee389bc6d546ed90bbdee4756a2fcd8ef4f6bd63c555eb83"
+    },
+    "main-dns-final2": {
+      "passed": true,
+      "tests": [
+        {
+          "class": "com.lonnnnnng.flclash.ui.MainGlobalDnsNaturalInstrumentedTest",
+          "test": "dnsNonEmptyEditorsPersistAndRestoreWithoutReplay",
+          "code": 0
+        }
+      ],
+      "imageCount": 10,
+      "reportSha256": "e814e5cced30566bb3114f6c8e08ed7cdeb1c777e68c934587996b82df3d928e"
+    },
+    "extension-natural-final2": {
+      "passed": true,
+      "tests": [
+        {
+          "class": "com.lonnnnnng.flclash.ui.VisualMotionNaturalInstrumentedTest",
+          "test": "parentRowsAndExtensionPagesUseNaturalFramesAcrossThemes",
+          "code": 0
+        }
+      ],
+      "imageCount": 16,
+      "reportSha256": "cc82e5682b2e4fffb554f9bd5d613a4e7ac83ed27e8df454931d73a9a6c521db"
+    }
+  },
+  "finalTotal": {
+    "tests": 22,
+    "failures": 0,
+    "screenshots": 93
+  },
+  "videos": [
+    {
+      "path": "/Users/long/Documents/CodexProjects/clash-kotlin/acceptance-artifacts/extension-chrome-poco-20261129/reference-extension.mp4",
+      "bytes": 16018985,
+      "sha256": "fd94a0a0019a51d1ea48cc0894c1dc6db34b31e6e680f0f933edb95d550dcdc1",
+      "frames": 620,
+      "durationSeconds": 52.092744,
+      "ptsStrictlyIncreasing": true,
+      "performanceEvidence": false
+    },
+    {
+      "path": "/Users/long/Documents/CodexProjects/clash-kotlin/acceptance-artifacts/extension-chrome-poco-20261129/main-dns-final2/route.mp4",
+      "bytes": 33370969,
+      "sha256": "2e8cb52263cfed899866fdeb09a623c3718e6e273e31ff58c7f7c299b5ab002b",
+      "frames": 1421,
+      "durationSeconds": 55.716778,
+      "ptsStrictlyIncreasing": true,
+      "performanceEvidence": false
+    },
+    {
+      "path": "/Users/long/Documents/CodexProjects/clash-kotlin/acceptance-artifacts/extension-chrome-poco-20261129/extension-natural-final2/route.mp4",
+      "bytes": 35684309,
+      "sha256": "725a6fc2590076d962df778dc5ce6f42f531675c9ef7a9e60857315228e34eac",
+      "frames": 1173,
+      "durationSeconds": 41.883644,
+      "ptsStrictlyIncreasing": true,
+      "performanceEvidence": false
+    }
+  ],
+  "reference": {
+    "package": "com.lonnnnnng.kclash.reference.full.dev",
+    "version": "0.9.3",
+    "source": "be84736605527034689c95bf27828ff27d912c5e",
+    "fullMainActivity": true,
+    "fileImport": "ACTION_OPEN_DOCUMENT, original 1.yaml byte-identical copy",
+    "route": "FILE profile > extension > presets select/cancel > global rule control > rules sheet > presets select/cancel > back > exit/reopen",
+    "temporaryGlobalRule": "single STUN preset; initial rules empty; deleted via real UI",
+    "restored": {
+      "profilesEmpty": true,
+      "globalRulesEmpty": true,
+      "originalPackageUntouched": true
+    },
+    "originalFlutterPackageUntouched": true,
+    "vpnNotStarted": true,
+    "coreMayInitializeForValidationOrProviders": true
+  },
+  "upstreamSource": {
+    "flutter": "deba70d80d2af509171f9c6465de9d14719f0399",
+    "prism": "cae9a43572bddb9b20b9350ef7fde3f434a758c7",
+    "modeCompositionChangeNotImplemented": true
+  },
+  "performance": {
+    "constructionQuery": "tool/perfetto_menu_construction_frames.sql",
+    "historicalFourTraces": {
+      "before-r3": {
+        "cycle": "1",
+        "open_id": "2090",
+        "compose_id": "1021",
+        "frame_id": "316",
+        "ts": "860121186726895",
+        "dur": "71767708",
+        "wall_ms": "71.768000",
+        "running_ms": "54.314000",
+        "marker_after_frame_ms": "0.427000",
+        "popup_measure_ms": "6.719000",
+        "popup_compose_ms": "7.223000"
+      },
+      "after-r3": {
+        "cycle": "1",
+        "open_id": "2472",
+        "compose_id": "1214",
+        "frame_id": "837",
+        "ts": "860159002952505",
+        "dur": "64757553",
+        "wall_ms": "64.758000",
+        "running_ms": "49.533000",
+        "marker_after_frame_ms": "0.391000",
+        "popup_measure_ms": "6.596000",
+        "popup_compose_ms": "6.843000"
+      },
+      "after-r4": {
+        "cycle": "1",
+        "open_id": "2013",
+        "compose_id": "1016",
+        "frame_id": "269",
+        "ts": "860196828555512",
+        "dur": "73348073",
+        "wall_ms": "73.348000",
+        "running_ms": "50.188000",
+        "marker_after_frame_ms": "0.386000",
+        "popup_measure_ms": "7.003000",
+        "popup_compose_ms": "6.470000"
+      },
+      "before-r4": {
+        "cycle": "1",
+        "open_id": "2312",
+        "compose_id": "1151",
+        "frame_id": "474",
+        "ts": "860234667192060",
+        "dur": "67599531",
+        "wall_ms": "67.600000",
+        "running_ms": "49.221000",
+        "marker_after_frame_ms": "0.443000",
+        "popup_measure_ms": "6.680000",
+        "popup_compose_ms": "6.832000"
+      }
+    },
+    "currentTwoTraces": {
+      "current-r1": {
+        "construction": {
+          "cycle": "1",
+          "open_id": "3551",
+          "compose_id": "2210",
+          "frame_id": "1727",
+          "ts": "879151066430833",
+          "dur": "71694375",
+          "wall_ms": "71.694000",
+          "running_ms": "50.486000",
+          "marker_after_frame_ms": "0.432000",
+          "popup_measure_ms": "6.839000",
+          "popup_compose_ms": "6.864000"
+        },
+        "constructionWork": {
+          "role": "UI",
+          "id": "1727",
+          "token": "66410295",
+          "ts": "879151066430833",
+          "dur": "71694375",
+          "wall_ms": "71.694000",
+          "running_ms": "50.486000",
+          "runnable_ms": "1.602000",
+          "waiting_ms": "19.607000",
+          "timeline_rows": "2",
+          "recompose_ms": "16.965000",
+          "remembered_ms": "10.269000",
+          "forgotten_ms": "[NULL]",
+          "measure_ms": "7.586000",
+          "relayout_ms": "7.525000",
+          "layout_ms": "4.494000",
+          "draw_ms": "13.619000",
+          "buffer_release_wait_ms": "[NULL]",
+          "binder_ms": "10.630000"
+        },
+        "firstAnimationPhase": {
+          "phase_id": "3551",
+          "name": "kclash/menu/open-window",
+          "cycle": "1",
+          "kind": "first-open",
+          "ts": "879151138557604",
+          "dur": "445380677",
+          "frame_rows": "21",
+          "app_deadline_missed": "5",
+          "dropped_frame": "1",
+          "buffer_stuffing": "20",
+          "populated_fence_state": "0",
+          "max_ui_frame_wall_ms": "71.450000",
+          "first_ui_frame_wall_ms": "27.887000"
+        },
+        "scopeWallMs": {
+          "kclash/menu/goo-outline": {
+            "median": 0.667,
+            "max": 4.485
+          },
+          "kclash/menu/platter-shadow-draw": {
+            "median": 0.335,
+            "max": 4.661
+          },
+          "kclash/menu/popup-content-compose": {
+            "median": 4.199,
+            "max": 6.864
+          },
+          "kclash/popup-root/measure": {
+            "median": 5.1565,
+            "max": 7.255
+          }
+        },
+        "traceSha256": "88cf6e25a2f77e32801c36df3981c81a85914141dcc4c89475900899126b82a9"
+      },
+      "current-r2": {
+        "construction": {
+          "cycle": "1",
+          "open_id": "2285",
+          "compose_id": "764",
+          "frame_id": "269",
+          "ts": "879215127280549",
+          "dur": "69951927",
+          "wall_ms": "69.952000",
+          "running_ms": "55.627000",
+          "marker_after_frame_ms": "0.414000",
+          "popup_measure_ms": "7.585000",
+          "popup_compose_ms": "8.960000"
+        },
+        "constructionWork": {
+          "role": "UI",
+          "id": "269",
+          "token": "66431188",
+          "ts": "879215127280549",
+          "dur": "69951927",
+          "wall_ms": "69.952000",
+          "running_ms": "55.627000",
+          "runnable_ms": "1.532000",
+          "waiting_ms": "12.793000",
+          "timeline_rows": "2",
+          "recompose_ms": "17.866000",
+          "remembered_ms": "8.432000",
+          "forgotten_ms": "[NULL]",
+          "measure_ms": "8.317000",
+          "relayout_ms": "5.787000",
+          "layout_ms": "5.285000",
+          "draw_ms": "14.824000",
+          "buffer_release_wait_ms": "[NULL]",
+          "binder_ms": "10.124000"
+        },
+        "firstAnimationPhase": {
+          "phase_id": "2285",
+          "name": "kclash/menu/open-window",
+          "cycle": "1",
+          "kind": "first-open",
+          "ts": "879215197646486",
+          "dur": "452907969",
+          "frame_rows": "27",
+          "app_deadline_missed": "1",
+          "dropped_frame": "0",
+          "buffer_stuffing": "27",
+          "populated_fence_state": "0",
+          "max_ui_frame_wall_ms": "24.076000",
+          "first_ui_frame_wall_ms": "24.076000"
+        },
+        "scopeWallMs": {
+          "kclash/menu/goo-outline": {
+            "median": 0.71,
+            "max": 5.892
+          },
+          "kclash/menu/platter-shadow-draw": {
+            "median": 0.336,
+            "max": 6.197
+          },
+          "kclash/menu/popup-content-compose": {
+            "median": 4.061,
+            "max": 8.96
+          },
+          "kclash/popup-root/measure": {
+            "median": 4.8895,
+            "max": 7.605
+          }
+        },
+        "traceSha256": "b14694f7949c49112827821a5e2c9bf090f7b2846c4b498175439d12a204c076"
+      }
+    },
+    "closeSummary": {
+      "current-r1": {
+        "app-binder": {
+          "count": 8,
+          "median": 6.241,
+          "max": 7.638
+        },
+        "nested-binder-reply": {
+          "count": 24,
+          "median": 0.163,
+          "max": 0.283
+        },
+        "onForgotten": {
+          "count": 8,
+          "median": 12.735,
+          "max": 13.807
+        },
+        "system-reply": {
+          "count": 8,
+          "median": 6.022,
+          "max": 7.232
+        },
+        "system-work": {
+          "count": 24,
+          "median": 1.707,
+          "max": 2.429
+        },
+        "ui-root": {
+          "count": 8,
+          "median": 17.941499999999998,
+          "max": 19.447
+        }
+      },
+      "current-r2": {
+        "app-binder": {
+          "count": 8,
+          "median": 6.746,
+          "max": 7.579
+        },
+        "nested-binder-reply": {
+          "count": 24,
+          "median": 0.156,
+          "max": 0.731
+        },
+        "onForgotten": {
+          "count": 8,
+          "median": 12.6,
+          "max": 14.03
+        },
+        "system-reply": {
+          "count": 8,
+          "median": 6.602,
+          "max": 7.451
+        },
+        "system-work": {
+          "count": 24,
+          "median": 1.7175,
+          "max": 2.592
+        },
+        "ui-root": {
+          "count": 8,
+          "median": 17.999000000000002,
+          "max": 19.926
+        }
+      }
+    },
+    "gpuExecutionRows": [
+      0,
+      0
+    ],
+    "populatedFenceRows": [
+      0,
+      0
+    ],
+    "discarded": [
+      87,
+      89
+    ],
+    "stablePerformanceGain": false,
+    "menuAlgorithmChanged": false,
+    "measurement": "same POCO, empty profile, 20s, 8 open/close cycles, R8 diagnostic markers, no screenshots/recording/instrumentation during trace",
+    "sourceBoundary": "Performance APK built before removal of unused page Modifier and extension transition background fix; menu source unchanged, trace not claimed exact final app UI performance"
+  },
+  "failureHistory": [
+    {
+      "path": "/Users/long/Documents/CodexProjects/clash-kotlin/acceptance-artifacts/extension-chrome-poco-20261129/device1/instrumentation.log",
+      "result": "19/20; new chrome test froze clock before completed Back",
+      "fixed": "wait for root displayed/idle and use unclipped coordinates; final20/20"
+    },
+    {
+      "path": "/Users/long/Documents/CodexProjects/clash-kotlin/acceptance-artifacts/extension-chrome-poco-20261129/chrome-recheck",
+      "result": "geometry test passed but images exposed gray transition backdrop",
+      "fixed": "opaque transition host background plus mid-frame color assertions; final20/20"
+    },
+    {
+      "path": "/Users/long/Documents/CodexProjects/clash-kotlin/acceptance-artifacts/extension-chrome-poco-20261129/reference-controls.png",
+      "result": "Exploratory label mismatch observed in tool output before recorded route; screenshot preserves actual old-reference label",
+      "fixed": "use observed old reference labels; recorded complete route"
+    }
+  ],
+  "protection": {
+    "referenceInstallUnchanged": true,
+    "settingsUnchanged": true,
+    "originalYamlUnchanged": true
+  },
+  "cleanup": [
+    {
+      "path": "/sdcard/Movies/vis107-flutter-extension.mp4",
+      "sha256": "fd94a0a0019a51d1ea48cc0894c1dc6db34b31e6e680f0f933edb95d550dcdc1",
+      "removed": true
+    },
+    {
+      "path": "/sdcard/Download/vis107-original.yaml",
+      "sha256": "7536dd03c962ad47a076feea860c3a573f338024e60c2853685d91b18aeee8d7",
+      "removed": true
+    },
+    {
+      "path": "/sdcard/Movies/vis107-main-dns-final.mp4",
+      "sha256": "08b33b4be5eebb70bb3129bd5a52aaeb436ee8f410ee8156f026e0525a47c499",
+      "removed": true
+    },
+    {
+      "path": "/sdcard/Movies/vis107-extension-natural-final.mp4",
+      "sha256": "db7adc8e0a4ae9deeec52cb2f4ee9cde641c05967dd9c034d8e4f17a6dc57e32",
+      "removed": true
+    },
+    {
+      "path": "/sdcard/Movies/vis107-main-dns-final2.mp4",
+      "sha256": "2e8cb52263cfed899866fdeb09a623c3718e6e273e31ff58c7f7c299b5ab002b",
+      "removed": true
+    },
+    {
+      "path": "/sdcard/Movies/vis107-extension-natural-final2.mp4",
+      "sha256": "725a6fc2590076d962df778dc5ce6f42f531675c9ef7a9e60857315228e34eac",
+      "removed": true
+    },
+    {
+      "path": "/data/misc/perfetto-traces/menu-107-current-r1.perfetto-trace",
+      "sha256": "88cf6e25a2f77e32801c36df3981c81a85914141dcc4c89475900899126b82a9",
+      "removed": true
+    },
+    {
+      "path": "/data/misc/perfetto-traces/menu-107-current-r2.perfetto-trace",
+      "sha256": "b14694f7949c49112827821a5e2c9bf090f7b2846c4b498175439d12a204c076",
+      "removed": true
+    },
+    {
+      "path": "/sdcard/Download/vis107-reference-window.xml",
+      "sha256": "f23ded79f68c6f0724fcc3b3fdaf97abae0a0aa5bcb2b10f11381e50e043ef26",
+      "removed": true
+    },
+    {
+      "package": "com.lonnnnnng.flclash.motion.test",
+      "sha256": "ac63c9968f905a5e4244253febcbe54263968307aa815417c2246b583e56b716",
+      "removed": true
+    },
+    {
+      "package": "com.lonnnnnng.flclash.motion",
+      "sha256": "b096548c4e28a09dae9e23208234cc4afefd0b73f89981a105062d8881cdd8b5",
+      "removed": true
+    },
+    {
+      "package": "com.lonnnnnng.flclash.performance",
+      "sha256": "fd14f18ee887734952afefca311b5e9a4526f2e101f4af0b8a7d7443db274b5d",
+      "removed": true
+    }
+  ],
+  "limitations": [
+    "Runtime reference old0.9.3 third level Sheet differs from Kotlin full page",
+    "Current upstream script plus rule combination remains separate feature work",
+    "Search dock/rule row/material and remaining panels not fully aligned",
+    "No complete pixel/frame equivalence or stable menu performance claim",
+    "GPU/fence and discarded producer attribution still unresolved"
+  ],
+  "committed": false,
+  "pushed": false,
+  "released": false,
+  "publicVersionUnchanged": "0.1.24"
+}
