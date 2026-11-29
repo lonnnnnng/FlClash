@@ -429,8 +429,10 @@ internal fun AppDropdownMenuItem(
     }
     Row(modifier.fillMaxWidth().then(if (requestInitialFocus && level != null) Modifier.focusRequester(level.initialFocusRequester) else Modifier)
         .onGloballyPositioned { coordinates ->
-        itemBounds = coordinates.boundsInWindow()
-        registry?.items?.set(identity, AppMenuCarriedItem(coordinates.boundsInWindow(), active, opensSubmenu) { latestAction() })
+        // 作者 long：子菜单来源与拖入命中使用同一窗口坐标，避免每次布局为同一行重复遍历坐标链。
+        val bounds = coordinates.boundsInWindow()
+        itemBounds = bounds
+        registry?.items?.set(identity, AppMenuCarriedItem(bounds, active, opensSubmenu) { latestAction() })
     }.graphicsLayer {
         val child = stack?.levels?.firstOrNull { it.owner?.identity === identity }
         alpha = if (child != null && level !== stack.levels.lastOrNull()) 0f

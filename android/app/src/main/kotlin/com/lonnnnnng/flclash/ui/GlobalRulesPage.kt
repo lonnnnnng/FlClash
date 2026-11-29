@@ -25,9 +25,6 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.lonnnnnng.flclash.service.ExtensionRule
-import com.lonnnnnng.flclash.service.ExtensionRules
-import com.lonnnnnng.flclash.ui.theme.proxyDelaySuccessColor
-import com.lonnnnnng.flclash.ui.theme.proxyDelayWarningColor
 import java.util.UUID
 
 @Composable
@@ -205,7 +202,7 @@ internal fun GlobalRulesPage(state: GlobalRulesUiState, onDismiss: () -> Unit, o
                     }, Modifier.fillMaxWidth().weight(1f), compactRows = true, rowContent = { item ->
                         Row(Modifier.fillMaxWidth().heightIn(min = 56.dp).padding(horizontal = 16.dp, vertical = 7.dp),
                             verticalAlignment = Alignment.CenterVertically) {
-                            GlobalRuleLabel(ordered.first { it.id == item.id }, Modifier.weight(1f))
+                            ExtensionRuleLabel(ordered.first { it.id == item.id }, Modifier.weight(1f))
                             Icon(Icons.Outlined.DragHandle, null, Modifier.padding(start = 12.dp).size(24.dp))
                         }
                     })
@@ -227,7 +224,7 @@ internal fun GlobalRulesPage(state: GlobalRulesUiState, onDismiss: () -> Unit, o
                             if (selecting) selected = if (rule.id in selected) selected - rule.id else selected + rule.id
                             else { form = rule.id; originalValue = rule.value }
                         }.padding(horizontal = 16.dp, vertical = 7.dp).testTag("global_rule_${rule.id}"), verticalAlignment = Alignment.CenterVertically) {
-                            GlobalRuleLabel(rule, Modifier.weight(1f))
+                            ExtensionRuleLabel(rule, Modifier.weight(1f))
                             Spacer(Modifier.width(12.dp))
                             IconToggleButton(rule.id in selected, {
                                 selecting = true
@@ -286,29 +283,4 @@ internal fun GlobalRulesPage(state: GlobalRulesUiState, onDismiss: () -> Unit, o
             TextButton({ delete = emptyList(); deleteVersion = null; if (state.interrupted) onDiscardPending() }, enabled = !busy,
                 modifier = Modifier.testTag("global_rules_delete_cancel")) { Text(tr("取消")) }
         })
-}
-
-@Composable
-private fun GlobalRuleLabel(rule: ExtensionRule, modifier: Modifier) {
-    // 作者 long：仅拆分展示；逻辑表达式内部的逗号必须由现有解析器保留，不能影响保存正文或把no-resolve当成分流目标。
-    val fields = remember(rule.value) { ExtensionRules.fields(rule.value) }
-    val targetIndex = if (fields.last().equals("no-resolve", true)) fields.lastIndex - 1 else fields.lastIndex
-    val target = fields[targetIndex]
-    val content = fields.subList(1, targetIndex).joinToString(",")
-    val targetColor = when (target.uppercase()) {
-        "DIRECT", "COMPATIBLE" -> proxyDelaySuccessColor()
-        "REJECT", "REJECT-DROP" -> proxyDelayWarningColor()
-        else -> MaterialTheme.colorScheme.tertiary
-    }
-    Row(modifier, verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(16.dp)) {
-        Column(Modifier.weight(1f)) {
-            Text(fields.first(), style = MaterialTheme.typography.bodyLarge,
-                maxLines = 1, overflow = TextOverflow.Ellipsis)
-            if (content.isNotEmpty()) Text(content,
-                style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onSurface.copy(alpha = .6f), maxLines = 1, overflow = TextOverflow.Ellipsis)
-        }
-        Text(target, Modifier.widthIn(max = 140.dp), color = targetColor,
-            style = MaterialTheme.typography.bodyMedium, maxLines = 1, overflow = TextOverflow.Ellipsis)
-    }
 }

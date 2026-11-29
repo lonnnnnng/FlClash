@@ -164,6 +164,13 @@ internal fun ProfileExtensionEditor(state: ProfileExtensionUiState, scripts: Lis
                         title = { Text(when (shown.page) { 1 -> tr("管理全局附加规则"); 2 -> tr("全局附加规则"); else -> tr("扩展") }) },
                         backTag = "profile_extension_back", navigationButtonSurface = true,
                         navigationButtonSize = 40.dp, toolbarHeight = 72.dp,
+                        bottomBar = if (shown.page == 0) null else ({
+                            // 作者 long：停靠条与退场页共用冻结快照；隐藏页不得消费新查询或在转场中修改当前草稿。
+                            DockedProfileSearch(shown.query, { if (pageActive) query = it },
+                                tag = if (shown.page == 1) "extension_global_search" else "extension_rules_search",
+                                placeholder = if (shown.page == 1) tr("搜索全局规则") else tr("搜索规则"),
+                                enabled = pageActive && !busy)
+                        }),
                         confirmButton = {
                             if (shown.page == 0 && shown.state.isCurrent && (!shown.state.applied || shown.state.applying)) {
                                 TextButton(onClick = { if (pageActive) onApply() }, enabled = pageCanChange,
@@ -202,10 +209,9 @@ internal fun ProfileExtensionEditor(state: ProfileExtensionUiState, scripts: Lis
                                     }
                                 }
                                 if (shown.page == 1) {
-                                    OutlinedTextField(shown.query, { if (pageActive) query = it }, label = { Text(tr("搜索全局规则")) }, modifier = Modifier.fillMaxWidth().testTag("extension_global_search"), singleLine = true)
                                     shown.state.globalRules.filter { it.value.contains(shown.query, true) }.forEach { rule ->
-                                        Row(Modifier.fillMaxWidth().clickable(pageCanChange) { onDisabled(shown.state.settings.disabledGlobalRuleIds.let { if (rule.id in it) it - rule.id else it + rule.id }) }, verticalAlignment = Alignment.CenterVertically) {
-                                            Text(rule.value, Modifier.weight(1f), style = MaterialTheme.typography.bodyMedium)
+                                        Row(Modifier.fillMaxWidth().heightIn(min = 76.dp).clickable(pageCanChange) { onDisabled(shown.state.settings.disabledGlobalRuleIds.let { if (rule.id in it) it - rule.id else it + rule.id }) }, verticalAlignment = Alignment.CenterVertically) {
+                                            ExtensionRuleLabel(rule, Modifier.weight(1f).padding(end = 12.dp))
                                             Switch(checked = rule.id !in shown.state.settings.disabledGlobalRuleIds, onCheckedChange = { checked ->
                                                 onDisabled(if (checked) shown.state.settings.disabledGlobalRuleIds - rule.id else shown.state.settings.disabledGlobalRuleIds + rule.id)
                                             }, enabled = pageCanChange, modifier = Modifier.testTag("extension_global_toggle_${rule.id}"))
@@ -214,7 +220,6 @@ internal fun ProfileExtensionEditor(state: ProfileExtensionUiState, scripts: Lis
                                     if (shown.state.globalRules.isEmpty()) Text(tr("暂无全局附加规则"), color = MaterialTheme.colorScheme.onSurfaceVariant)
                                     TextButton(onClick = { if (pageActive) navigate(2) }, enabled = pageActive && !busy, modifier = Modifier.testTag("extension_global_edit")) { Text(tr("前往配置全局附加规则")) }
                                 } else if (shown.page == 2 || shown.state.mode == "standard") {
-                                    if (shown.page == 2) OutlinedTextField(shown.query, { if (pageActive) query = it }, label = { Text(tr("搜索规则")) }, modifier = Modifier.fillMaxWidth().testTag("extension_rules_search"), singleLine = true)
                                     Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
                                         Text(if (shown.selected.isEmpty()) tr("附加规则 · {0}", shown.rules.size) else tr("已选 {0} 项", shown.selected.size), Modifier.weight(1f), style = MaterialTheme.typography.titleSmall)
                                         if (shown.selected.isNotEmpty()) {
@@ -346,8 +351,8 @@ private fun ExtensionRuleRow(rule: ExtensionRule, index: Int, count: Int, sortin
         })
     } else Modifier), verticalAlignment = Alignment.CenterVertically) {
         Checkbox(selected, { onSelected() }, enabled = enabled, modifier = Modifier.testTag("extension_rule_select_${rule.id}"))
-        Text(rule.value, Modifier.weight(1f).clickable(enabled) { onEdit() }.padding(vertical = 12.dp).testTag("extension_rule_${rule.id}"), maxLines = 3, overflow = TextOverflow.Ellipsis,
-            style = MaterialTheme.typography.bodyMedium)
+        ExtensionRuleLabel(rule, Modifier.weight(1f).clickable(enabled) { onEdit() }
+            .padding(vertical = 12.dp).testTag("extension_rule_${rule.id}"))
         if (sorting) {
             IconButton(onClick = { move(index - 1); drop() }, enabled = enabled && index > 0, modifier = Modifier.testTag("extension_up_${rule.id}")) { Icon(Icons.Outlined.KeyboardArrowUp, null) }
             IconButton(onClick = { move(index + 1); drop() }, enabled = enabled && index < count - 1, modifier = Modifier.testTag("extension_down_${rule.id}")) { Icon(Icons.Outlined.KeyboardArrowDown, null) }
@@ -360,14 +365,16 @@ private fun ExtensionTargetPicker(selected: String?, targets: List<String>, foll
     var query by rememberSaveable { mutableStateOf("") }
     ProfileEditorPage(onDismiss, { Text(tr("选择目标")) }, {
         Column(Modifier.fillMaxWidth().verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            OutlinedTextField(query, { query = it }, label = { Text(tr("搜索目标")) }, modifier = Modifier.fillMaxWidth(), singleLine = true)
             if (follow && query.isBlank()) TextButton(onClick = { onSelect(null) }, modifier = Modifier.testTag("extension_follow_profile")) { Text(tr("跟随配置")) }
             targets.filter { it.contains(query, true) }.forEach { target ->
                 Row(Modifier.fillMaxWidth().clickable { onSelect(target) }.padding(vertical = 12.dp).testTag("extension_target_$target"), verticalAlignment = Alignment.CenterVertically) {
-                    Text(target, Modifier.weight(1f)); if (target == selected) Icon(Icons.Outlined.Check, null)
+                    Text(target, Modifier.weight(1f), maxLines = 2, overflow = TextOverflow.Ellipsis)
+                    Box(Modifier.size(24.dp)) { if (target == selected) Icon(Icons.Outlined.Check, null) }
                 }
             }
         }
+    }, bottomBar = {
+        DockedProfileSearch(query, { query = it }, "extension_target_search", placeholder = tr("搜索目标"))
     })
 }
 

@@ -23,6 +23,102 @@ class ProfileExtensionEditorInstrumentedTest {
     private var exits = 0
     private var scriptsOpened = 0
 
+    @Test fun bottomSearchKeepsImeSelectionAndRestorationInBothRulePages() {
+        val restoration = StateRestorationTester(compose)
+        render(restoration = restoration)
+        compose.runOnIdle { screen = screen.copy(globalRules = (0..30).map {
+            ExtensionRule("g$it", "DOMAIN,global-$it.test,DIRECT")
+        }) }
+        compose.onNodeWithTag("extension_global_control").performScrollTo().performClick()
+        for (page in 1..2) {
+            compose.runOnIdle { dark = page == 2 }
+            val tag = if (page == 1) "extension_global_search" else "extension_rules_search"
+            val result = if (page == 1) "extension_global_toggle_g30" else "extension_rule_g30"
+            val field = compose.onNodeWithTag(tag)
+            field.performClick().performTextReplacement("global-30.test")
+            compose.waitUntil(5_000) { imeTop() != null }
+            val dock = compose.onNodeWithTag("${tag}_dock").fetchSemanticsNode().boundsInWindow
+            assertTrue("停靠搜索不得被IME覆盖", dock.bottom <= checkNotNull(imeTop()) + 1)
+            assertTrue("末行不得被搜索栏遮住", compose.onNodeWithTag(result).fetchSemanticsNode().boundsInWindow.bottom <= dock.top)
+            if (page == 2) compose.onNodeWithTag("extension_rule_select_g30").performClick()
+            capture("vis108_search_${page}_ime")
+            compose.onNodeWithTag("${tag}_clear").performClick()
+            assertNotNull("清空保留键盘", imeTop())
+            field.performTextReplacement("global-30.test")
+            restoration.emulateSavedInstanceStateRestore()
+            compose.onNodeWithTag(tag).assertTextContains("global-30.test")
+            compose.onNodeWithTag("${tag}_cancel").performClick()
+            compose.waitUntil(5_000) { imeTop() == null }
+            assertEquals("", compose.onNodeWithTag(tag).fetchSemanticsNode().config[androidx.compose.ui.semantics.SemanticsProperties.EditableText].text)
+            if (page == 2) compose.onNodeWithTag("extension_rule_select_g30").assertIsOn()
+            compose.runOnIdle { assertEquals(31, screen.globalRules.size); assertEquals(0, exits); assertEquals(0, applies) }
+            capture("vis108_search_${page}_cancel")
+            compose.runOnIdle { screen = screen.copy(saving = true) }
+            compose.onNodeWithTag(tag).assertIsNotEnabled()
+            compose.runOnIdle { screen = screen.copy(saving = false) }
+            if (page == 1) compose.onNodeWithTag("extension_global_edit").performScrollTo().performClick()
+        }
+    }
+
+    @Test fun targetSearchRestoresWithoutSelectingAndLongTargetRemainsReachable() {
+        val restoration = StateRestorationTester(compose)
+        render(restoration = restoration)
+        val target = "Long target with multiple sections and a very long region label"
+        compose.runOnIdle { screen = screen.copy(targets = listOf("DIRECT", target)) }
+        compose.onNodeWithTag("extension_match_target").performScrollTo().performClick()
+        compose.onNodeWithTag("extension_target_search").performClick().performTextReplacement("Long target")
+        compose.waitUntil(5_000) { imeTop() != null }
+        val dock = compose.onNodeWithTag("extension_target_search_dock").fetchSemanticsNode().boundsInWindow
+        assertTrue(dock.bottom <= checkNotNull(imeTop()) + 1)
+        assertTrue(compose.onNodeWithTag("extension_target_$target").fetchSemanticsNode().boundsInWindow.bottom <= dock.top)
+        capture("vis108_target_ime")
+        restoration.emulateSavedInstanceStateRestore()
+        compose.onNodeWithTag("extension_target_search").assertTextContains("Long target")
+        compose.onNodeWithTag("extension_target_search_cancel").performClick()
+        compose.waitUntil(5_000) { imeTop() == null }
+        compose.onNodeWithTag("extension_follow_profile").assertIsDisplayed()
+        compose.runOnIdle { assertNull(screen.profile?.matchTarget); assertEquals(0, exits) }
+        compose.onNodeWithTag("extension_target_$target").performClick()
+        compose.runOnIdle { assertEquals(target, screen.profile?.matchTarget) }
+        compose.onNodeWithTag("extension_match_target").assertIsDisplayed()
+    }
+
+    @Test fun ruleColumnsPreserveLogicalPayloadNoResolveAndLongTargetAcrossThemes() {
+        render()
+        val rules = listOf(
+            ExtensionRule("logic", "AND,((NETWORK,UDP),(DST-PORT,443)),REJECT-DROP"),
+            ExtensionRule("ip", "IP-CIDR,192.0.2.0/24,Long target with many regions,no-resolve"),
+            ExtensionRule("match", "MATCH,DIRECT"))
+        compose.runOnIdle { screen = screen.copy(settings = screen.settings.copy(rules = rules)) }
+        for (theme in listOf(false, true)) {
+            compose.runOnIdle { dark = theme }
+            compose.onNodeWithTag("extension_label_content_logic", true).assertTextEquals("((NETWORK,UDP),(DST-PORT,443))")
+            compose.onNodeWithTag("extension_label_target_ip", true).assertTextEquals("Long target with many regions")
+            compose.onNodeWithTag("extension_label_content_match", true).assertDoesNotExist()
+            for (rule in rules) {
+                fun bounds(part: String) = compose.onNodeWithTag("extension_label_${part}_${rule.id}", true).fetchSemanticsNode().boundsInWindow
+                val row = compose.onNodeWithTag("extension_rule_${rule.id}").fetchSemanticsNode().boundsInWindow
+                val target = bounds("target")
+                assertTrue("类型和目标不重叠", bounds("type").right < target.left)
+                assertTrue("目标至多占半行", target.width <= row.width / 2 + 1)
+                assertTrue(target.right <= row.right + 1)
+            }
+            capture("vis108_rules_${if (theme) "dark" else "light"}")
+        }
+        compose.runOnIdle { assertEquals(rules, screen.settings.rules) }
+    }
+
+    private fun imeTop(): Int? {
+        var result: Int? = null
+        InstrumentationRegistry.getInstrumentation().runOnMainSync {
+            val view = android.view.inspector.WindowInspector.getGlobalWindowViews().lastOrNull { it.hasWindowFocus() }
+            val insets = view?.let(androidx.core.view.ViewCompat::getRootWindowInsets)
+            if (view != null && insets?.isVisible(androidx.core.view.WindowInsetsCompat.Type.ime()) == true)
+                result = view.height - insets.getInsets(androidx.core.view.WindowInsetsCompat.Type.ime()).bottom
+        }
+        return result
+    }
+
     @Test fun titleAndBodyShareDisplacementAndOneWindowAcrossForwardAndBack() {
         render()
         compose.onNodeWithTag("extension_global_control").performScrollTo().performClick()
@@ -168,7 +264,7 @@ class ProfileExtensionEditorInstrumentedTest {
         compose.onNodeWithTag("extension_global_edit").performScrollTo().performClick()
         compose.onNodeWithTag("extension_rule_select_g").performClick()
         compose.onNodeWithTag("extension_select_all").performClick()
-        compose.onNodeWithText("搜索规则").performTextInput("visible.test")
+        compose.onNodeWithTag("extension_rules_search").performTextInput("visible.test")
         androidx.test.espresso.Espresso.closeSoftKeyboard()
         compose.onNodeWithTag("extension_delete_selected").performClick()
         compose.onNodeWithText("删除所选 1 条规则？").assertIsDisplayed()
@@ -176,7 +272,7 @@ class ProfileExtensionEditorInstrumentedTest {
         compose.runOnIdle { assertEquals(listOf("hidden"), screen.globalRules.map { it.id }) }
         compose.onNodeWithText("已选 1 项").assertIsDisplayed()
         compose.onNodeWithTag("extension_delete_selected").assertIsNotEnabled()
-        compose.onNodeWithText("搜索规则").performTextClearance()
+        compose.onNodeWithTag("extension_rules_search").performTextClearance()
         androidx.test.espresso.Espresso.closeSoftKeyboard()
         compose.onNodeWithTag("extension_rule_select_hidden").assertIsOn()
         capture("extension_batch_hidden_retained")

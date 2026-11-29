@@ -1,0 +1,647 @@
+{
+  "id": "KUI-VIS-108",
+  "date": "2026-11-29",
+  "baseCommit": "b94c89f6",
+  "device": {
+    "serial": "31936bb6",
+    "model": "POCO F2 Pro",
+    "api": 36
+  },
+  "scope": "Extension search dock and shared rule labels, adjacent target picker, menu coordinate deduplication",
+  "artifactRoot": "/Users/long/Documents/CodexProjects/clash-kotlin/acceptance-artifacts/extension-search-rules-poco-20261129",
+  "glassDefault": false,
+  "publicVersion": "0.1.24",
+  "previousGroupCommit": "b94c89f6",
+  "currentGroupCommitted": false,
+  "pushed": false,
+  "released": false,
+  "sourceManifest": "/Users/long/Documents/CodexProjects/clash-kotlin/acceptance-artifacts/extension-search-rules-poco-20261129/source-final.json",
+  "build": {
+    "motion": "/Users/long/Documents/CodexProjects/clash-kotlin/acceptance-artifacts/extension-search-rules-poco-20261129/build-motion2.log",
+    "tests": "/Users/long/Documents/CodexProjects/clash-kotlin/acceptance-artifacts/extension-search-rules-poco-20261129/build-tests3.log",
+    "releasePerformance": "/Users/long/Documents/CodexProjects/clash-kotlin/acceptance-artifacts/extension-search-rules-poco-20261129/build-release-performance.log",
+    "jvm": {
+      "tests": 634,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "lint": {
+      "release": {
+        "Error": 0,
+        "Warning": 12,
+        "Hint": 1
+      },
+      "motionBenchmark": {
+        "Error": 0,
+        "Warning": 12,
+        "Hint": 1
+      }
+    },
+    "releaseDex": {
+      "apk": "android/app/build/outputs/apk/release/app-release-unsigned.apk",
+      "registrars": [
+        {
+          "class": "com.google.mlkit.common.internal.CommonComponentRegistrar",
+          "publicNoArgConstructor": true,
+          "concrete": true
+        },
+        {
+          "class": "com.google.mlkit.vision.barcode.internal.BarcodeRegistrar",
+          "publicNoArgConstructor": true,
+          "concrete": true
+        },
+        {
+          "class": "com.google.mlkit.vision.common.internal.VisionCommonRegistrar",
+          "publicNoArgConstructor": true,
+          "concrete": true
+        }
+      ],
+      "errors": [],
+      "passed": true
+    },
+    "apks": {
+      "motion": {
+        "path": "/Users/long/Documents/CodexProjects/clash-kotlin/acceptance-artifacts/extension-search-rules-poco-20261129/installed-app.apk",
+        "bytes": 67577861,
+        "sha256": "b3b97a3859b9d8c582eca5eedce5c87c0e753c2c2af5f9f5bdd6eb0229636501"
+      },
+      "test": {
+        "path": "/Users/long/Documents/CodexProjects/clash-kotlin/acceptance-artifacts/extension-search-rules-poco-20261129/installed-test.apk",
+        "bytes": 3388511,
+        "sha256": "aa2ca7fd85cfc59bb6e6efc1ac259650338a55ef1e25021da48ab9866d96f148"
+      },
+      "release": {
+        "path": "/Users/long/Documents/CodexProjects/clash-kotlin/acceptance-artifacts/extension-search-rules-poco-20261129/current-release.apk",
+        "bytes": 49605773,
+        "sha256": "d354f5e89d9b3bb62df4ddd05122c2397096f5e6ff14f7d47308865ef5d74496"
+      },
+      "performance": {
+        "path": "/Users/long/Documents/CodexProjects/clash-kotlin/acceptance-artifacts/extension-search-rules-poco-20261129/current-performanceBenchmark.apk",
+        "bytes": 49623405,
+        "sha256": "e6a4692d5ea5ff50d408010ba85a845dd5be461ba114c47f76b194b12d399a9a"
+      },
+      "baselinePerformance": {
+        "path": "/Users/long/Documents/CodexProjects/clash-kotlin/acceptance-artifacts/extension-search-rules-poco-20261129/baseline-performance.apk",
+        "bytes": 49624449,
+        "sha256": "fd14f18ee887734952afefca311b5e9a4526f2e101f4af0b8a7d7443db274b5d"
+      }
+    },
+    "finalMotionLint": "/Users/long/Documents/CodexProjects/clash-kotlin/acceptance-artifacts/extension-search-rules-poco-20261129/lint-final.log"
+  },
+  "deviceTests": [
+    {
+      "class": "com.lonnnnnng.flclash.ui.ProfileExtensionEditorInstrumentedTest",
+      "test": "presetsOnlyShowSelectedChecksAndRestoreWithoutApplyingAcrossThemes",
+      "code": 0
+    },
+    {
+      "class": "com.lonnnnnng.flclash.ui.ProfileExtensionEditorInstrumentedTest",
+      "test": "bottomSearchKeepsImeSelectionAndRestorationInBothRulePages",
+      "code": 0
+    },
+    {
+      "class": "com.lonnnnnng.flclash.ui.ProfileExtensionEditorInstrumentedTest",
+      "test": "externallyRemovedVisibleSelectionClosesConfirmationButKeepsHiddenChoice",
+      "code": 0
+    },
+    {
+      "class": "com.lonnnnnng.flclash.ui.ProfileExtensionEditorInstrumentedTest",
+      "test": "subpageTransitionsReverseAndOwnerChangeDropsOutgoingState",
+      "code": 0
+    },
+    {
+      "class": "com.lonnnnnng.flclash.ui.ProfileExtensionEditorInstrumentedTest",
+      "test": "presetsKeepLogicalRuleAndNoncurrentProfileHasNoApplyButton",
+      "code": 0
+    },
+    {
+      "class": "com.lonnnnnng.flclash.ui.ProfileExtensionEditorInstrumentedTest",
+      "test": "pendingBatchDeleteBlocksRepeatedConfirmAndCancelUntilAcknowledged",
+      "code": 0
+    },
+    {
+      "class": "com.lonnnnnng.flclash.ui.ProfileExtensionEditorInstrumentedTest",
+      "test": "targetSearchRestoresWithoutSelectingAndLongTargetRemainsReachable",
+      "code": 0
+    },
+    {
+      "class": "com.lonnnnnng.flclash.ui.ProfileExtensionEditorInstrumentedTest",
+      "test": "rulesFormReorderAndBatchDeletePersistTheDisplayedOrder",
+      "code": 0
+    },
+    {
+      "class": "com.lonnnnnng.flclash.ui.ProfileExtensionEditorInstrumentedTest",
+      "test": "selectionNeverLeaksAcrossProfileOrGlobalSubpage",
+      "code": 0
+    },
+    {
+      "class": "com.lonnnnnng.flclash.ui.ProfileExtensionEditorInstrumentedTest",
+      "test": "externallyRemovedRulesShrinkConfirmationAndNeverDeleteEmptySelection",
+      "code": 0
+    },
+    {
+      "class": "com.lonnnnnng.flclash.ui.ProfileExtensionEditorInstrumentedTest",
+      "test": "failedBatchDeleteKeepsSelectionAndConfirmationForRetry",
+      "code": 0
+    },
+    {
+      "class": "com.lonnnnnng.flclash.ui.ProfileExtensionEditorInstrumentedTest",
+      "test": "ruleColumnsPreserveLogicalPayloadNoResolveAndLongTargetAcrossThemes",
+      "code": 0
+    },
+    {
+      "class": "com.lonnnnnng.flclash.ui.ProfileExtensionEditorInstrumentedTest",
+      "test": "threePagesKeepIndependentScrollThroughBackAndRestoration",
+      "code": 0
+    },
+    {
+      "class": "com.lonnnnnng.flclash.ui.ProfileExtensionEditorInstrumentedTest",
+      "test": "globalControlsSearchDisableAndEditKeepStableRuleIdentity",
+      "code": 0
+    },
+    {
+      "class": "com.lonnnnnng.flclash.ui.ProfileExtensionEditorInstrumentedTest",
+      "test": "titleAndBodyShareDisplacementAndOneWindowAcrossForwardAndBack",
+      "code": 0
+    },
+    {
+      "class": "com.lonnnnnng.flclash.ui.ProfileExtensionEditorInstrumentedTest",
+      "test": "standardScriptAndAppliedStatesRenderAcrossThemes",
+      "code": 0
+    },
+    {
+      "class": "com.lonnnnnng.flclash.ui.ProfileExtensionEditorInstrumentedTest",
+      "test": "filteredBatchDeleteOnlyRemovesVisibleSelectionAndKeepsHiddenSelection",
+      "code": 0
+    },
+    {
+      "class": "com.lonnnnnng.flclash.ui.GlobalSettingsInstrumentedTest",
+      "test": "globalRulesSearchPresetSortSelectDeleteAndBothThemes",
+      "code": 0
+    },
+    {
+      "class": "com.lonnnnnng.flclash.ui.LiquidMenuInstrumentedTest",
+      "test": "longPressCarriesOriginalPointerIntoNodeMenuAndReleasesOnce",
+      "code": 0
+    },
+    {
+      "class": "com.lonnnnnng.flclash.ui.LiquidMenuInstrumentedTest",
+      "test": "carriedDragSelectsOnlyReleaseRowAndBackgroundRevokesPendingAction",
+      "code": 0
+    },
+    {
+      "class": "com.lonnnnnng.flclash.ui.LiquidMenuInstrumentedTest",
+      "test": "nestedSelectionReturnsOnlyTopCardBeforeRunningAction",
+      "code": 0
+    },
+    {
+      "class": "com.lonnnnnng.flclash.ui.LiquidMenuInstrumentedTest",
+      "test": "sourceReturnsBeforeActionAndInterruptedOpeningRestoresInBothMaterialsAndThemes",
+      "code": 0
+    },
+    {
+      "class": "com.lonnnnnng.flclash.ui.LiquidMenuInstrumentedTest",
+      "test": "longMenuFingerScrollDoesNotExecuteHoveredRows",
+      "code": 0
+    },
+    {
+      "class": "com.lonnnnnng.flclash.ui.VisualMotionNaturalInstrumentedTest",
+      "test": "parentRowsAndExtensionPagesUseNaturalFramesAcrossThemes",
+      "code": 0
+    }
+  ],
+  "pngCount": 57,
+  "testCount": 24,
+  "video": {
+    "streams": [
+      {
+        "width": 1080,
+        "height": 2400,
+        "duration": "42.162344",
+        "nb_frames": "1180"
+      }
+    ],
+    "monotonicPts": true,
+    "frameCount": 1180,
+    "sha256": "7cc6e50bdd5d204a964f4ef45b0da07e8657048e3f896ce91e3869c4b2646510",
+    "host": "VisualMotionTestActivity; natural system clock; not performance evidence"
+  },
+  "performance": {
+    "runs": {
+      "baseline-r1b": {
+        "firstConstruction": {
+          "cycle": "1",
+          "open_id": "2752",
+          "compose_id": "1459",
+          "frame_id": "998",
+          "ts": "882404707322874",
+          "dur": "74706718",
+          "wall_ms": "74.707000",
+          "running_ms": "51.440000",
+          "marker_after_frame_ms": "0.401000",
+          "popup_measure_ms": "6.583000",
+          "popup_compose_ms": "6.951000"
+        },
+        "firstWork": {
+          "role": "UI",
+          "id": "998",
+          "token": "66986793",
+          "ts": "882404707322874",
+          "dur": "74706718",
+          "wall_ms": "74.707000",
+          "running_ms": "51.440000",
+          "runnable_ms": "2.794000",
+          "waiting_ms": "20.472000",
+          "timeline_rows": "2",
+          "recompose_ms": "20.930000",
+          "remembered_ms": "10.766000",
+          "forgotten_ms": "[NULL]",
+          "measure_ms": "7.310000",
+          "relayout_ms": "10.299000",
+          "layout_ms": "4.195000",
+          "draw_ms": "12.564000",
+          "buffer_release_wait_ms": "[NULL]",
+          "binder_ms": "10.259000"
+        },
+        "closeSummary": {
+          "ui-root": {
+            "count": 8,
+            "median": 18.087,
+            "max": 18.908
+          },
+          "onForgotten": {
+            "count": 8,
+            "median": 12.536000000000001,
+            "max": 13.902
+          },
+          "app-binder": {
+            "count": 8,
+            "median": 6.558,
+            "max": 8.369
+          },
+          "system-reply": {
+            "count": 8,
+            "median": 6.0725,
+            "max": 7.65
+          }
+        },
+        "discarded": [
+          {
+            "name": "traced_chunks_discarded",
+            "idx": "[NULL]",
+            "severity": "info",
+            "source": "trace",
+            "value": "91"
+          }
+        ],
+        "gpu": [
+          {
+            "execution_rows": "0"
+          }
+        ],
+        "traceSha256": "a2d2f0e1c9d45fd8fb5fce1b08cce39c41903f7591c51d8fcfc4ae82758808c4",
+        "installed": {
+          "source": "/Users/long/Documents/CodexProjects/clash-kotlin/acceptance-artifacts/extension-search-rules-poco-20261129/baseline-performance.apk",
+          "sha256": "fd14f18ee887734952afefca311b5e9a4526f2e101f4af0b8a7d7443db274b5d",
+          "installedVerified": true
+        }
+      },
+      "current-r1": {
+        "firstConstruction": {
+          "cycle": "1",
+          "open_id": "2419",
+          "compose_id": "1011",
+          "frame_id": "379",
+          "ts": "882444432612858",
+          "dur": "64454792",
+          "wall_ms": "64.455000",
+          "running_ms": "48.268000",
+          "marker_after_frame_ms": "0.405000",
+          "popup_measure_ms": "6.263000",
+          "popup_compose_ms": "6.609000"
+        },
+        "firstWork": {
+          "role": "UI",
+          "id": "379",
+          "token": "66999603",
+          "ts": "882444432612858",
+          "dur": "64454792",
+          "wall_ms": "64.455000",
+          "running_ms": "48.268000",
+          "runnable_ms": "0.715000",
+          "waiting_ms": "15.472000",
+          "timeline_rows": "2",
+          "recompose_ms": "17.167000",
+          "remembered_ms": "10.501000",
+          "forgotten_ms": "[NULL]",
+          "measure_ms": "6.950000",
+          "relayout_ms": "5.328000",
+          "layout_ms": "4.447000",
+          "draw_ms": "12.370000",
+          "buffer_release_wait_ms": "[NULL]",
+          "binder_ms": "10.697000"
+        },
+        "closeSummary": {
+          "ui-root": {
+            "count": 8,
+            "median": 17.7855,
+            "max": 18.946
+          },
+          "onForgotten": {
+            "count": 8,
+            "median": 12.323,
+            "max": 12.939
+          },
+          "app-binder": {
+            "count": 8,
+            "median": 6.3195,
+            "max": 7.109
+          },
+          "system-reply": {
+            "count": 8,
+            "median": 6.1145,
+            "max": 6.734
+          }
+        },
+        "discarded": [
+          {
+            "name": "traced_chunks_discarded",
+            "idx": "[NULL]",
+            "severity": "info",
+            "source": "trace",
+            "value": "93"
+          }
+        ],
+        "gpu": [
+          {
+            "execution_rows": "0"
+          }
+        ],
+        "traceSha256": "9ea8c8bf40464dc6e4c3b84205dc32a44b6618ee962ca694a55b91b6a5cdea83",
+        "installed": {
+          "source": "/Users/long/Documents/CodexProjects/clash-kotlin/acceptance-artifacts/extension-search-rules-poco-20261129/current-performanceBenchmark.apk",
+          "sha256": "e6a4692d5ea5ff50d408010ba85a845dd5be461ba114c47f76b194b12d399a9a",
+          "installedVerified": true
+        }
+      },
+      "baseline-r2": {
+        "firstConstruction": {
+          "cycle": "1",
+          "open_id": "2505",
+          "compose_id": "1136",
+          "frame_id": "363",
+          "ts": "882484764667895",
+          "dur": "68318021",
+          "wall_ms": "68.318000",
+          "running_ms": "54.267000",
+          "marker_after_frame_ms": "0.355000",
+          "popup_measure_ms": "6.572000",
+          "popup_compose_ms": "7.805000"
+        },
+        "firstWork": {
+          "role": "UI",
+          "id": "363",
+          "token": "67012544",
+          "ts": "882484764667895",
+          "dur": "68318021",
+          "wall_ms": "68.318000",
+          "running_ms": "54.267000",
+          "runnable_ms": "1.097000",
+          "waiting_ms": "12.954000",
+          "timeline_rows": "2",
+          "recompose_ms": "16.790000",
+          "remembered_ms": "7.083000",
+          "forgotten_ms": "[NULL]",
+          "measure_ms": "7.240000",
+          "relayout_ms": "5.170000",
+          "layout_ms": "4.505000",
+          "draw_ms": "14.596000",
+          "buffer_release_wait_ms": "[NULL]",
+          "binder_ms": "8.730000"
+        },
+        "closeSummary": {
+          "ui-root": {
+            "count": 8,
+            "median": 17.5075,
+            "max": 20.677
+          },
+          "onForgotten": {
+            "count": 8,
+            "median": 12.521,
+            "max": 15.276
+          },
+          "app-binder": {
+            "count": 8,
+            "median": 6.731,
+            "max": 8.57
+          },
+          "system-reply": {
+            "count": 8,
+            "median": 6.0055,
+            "max": 7.672
+          }
+        },
+        "discarded": [
+          {
+            "name": "traced_chunks_discarded",
+            "idx": "[NULL]",
+            "severity": "info",
+            "source": "trace",
+            "value": "95"
+          }
+        ],
+        "gpu": [
+          {
+            "execution_rows": "0"
+          }
+        ],
+        "traceSha256": "b123edc798fffe07d422d3c2538031305c91291db6bfb59ee997310b2a3d4323",
+        "installed": {
+          "source": "/Users/long/Documents/CodexProjects/clash-kotlin/acceptance-artifacts/extension-search-rules-poco-20261129/baseline-performance.apk",
+          "sha256": "fd14f18ee887734952afefca311b5e9a4526f2e101f4af0b8a7d7443db274b5d",
+          "installedVerified": true
+        }
+      },
+      "current-r2": {
+        "firstConstruction": {
+          "cycle": "1",
+          "open_id": "2801",
+          "compose_id": "1317",
+          "frame_id": "819",
+          "ts": "882524825260067",
+          "dur": "71577657",
+          "wall_ms": "71.578000",
+          "running_ms": "50.405000",
+          "marker_after_frame_ms": "0.436000",
+          "popup_measure_ms": "6.137000",
+          "popup_compose_ms": "6.954000"
+        },
+        "firstWork": {
+          "role": "UI",
+          "id": "819",
+          "token": "67025166",
+          "ts": "882524825260067",
+          "dur": "71577657",
+          "wall_ms": "71.578000",
+          "running_ms": "50.405000",
+          "runnable_ms": "1.832000",
+          "waiting_ms": "19.342000",
+          "timeline_rows": "2",
+          "recompose_ms": "21.543000",
+          "remembered_ms": "11.031000",
+          "forgotten_ms": "[NULL]",
+          "measure_ms": "6.785000",
+          "relayout_ms": "6.757000",
+          "layout_ms": "4.621000",
+          "draw_ms": "12.500000",
+          "buffer_release_wait_ms": "[NULL]",
+          "binder_ms": "11.549000"
+        },
+        "closeSummary": {
+          "ui-root": {
+            "count": 8,
+            "median": 17.996499999999997,
+            "max": 18.791
+          },
+          "onForgotten": {
+            "count": 8,
+            "median": 12.6555,
+            "max": 13.412
+          },
+          "app-binder": {
+            "count": 8,
+            "median": 6.6965,
+            "max": 7.254
+          },
+          "system-reply": {
+            "count": 8,
+            "median": 6.481999999999999,
+            "max": 6.952
+          }
+        },
+        "discarded": [
+          {
+            "name": "traced_chunks_discarded",
+            "idx": "[NULL]",
+            "severity": "info",
+            "source": "trace",
+            "value": "97"
+          }
+        ],
+        "gpu": [
+          {
+            "execution_rows": "0"
+          }
+        ],
+        "traceSha256": "194b315af660dca06eef81098d3e661cbd1655fd4e5d42ac9902e76fd5a1339a",
+        "installed": {
+          "source": "/Users/long/Documents/CodexProjects/clash-kotlin/acceptance-artifacts/extension-search-rules-poco-20261129/current-performanceBenchmark.apk",
+          "sha256": "e6a4692d5ea5ff50d408010ba85a845dd5be461ba114c47f76b194b12d399a9a",
+          "installedVerified": true
+        }
+      }
+    },
+    "stableGainVerified": false,
+    "gpuFenceAttributionComplete": false,
+    "details": "/Users/long/Documents/CodexProjects/clash-kotlin/acceptance-artifacts/extension-search-rules-poco-20261129/performance/comparison.json",
+    "measurement": "baseline/current/baseline/current; four cold-process 20s captures with8 cycles each; R8 diagnostic package; no recording/screenshots/instrumentation during capture",
+    "baselineBoundary": "saved VIS-107 APK, not rebuilt this turn; full APK also differs in extension UI; no strict single-change causal claim"
+  },
+  "protectionAndCleanup": {
+    "cleanup": [
+      {
+        "package": "com.lonnnnnng.flclash.motion.test",
+        "sha256": "aa2ca7fd85cfc59bb6e6efc1ac259650338a55ef1e25021da48ab9866d96f148",
+        "removed": true
+      },
+      {
+        "package": "com.lonnnnnng.flclash.motion",
+        "sha256": "b3b97a3859b9d8c582eca5eedce5c87c0e753c2c2af5f9f5bdd6eb0229636501",
+        "removed": true
+      },
+      {
+        "package": "com.lonnnnnng.flclash.performance",
+        "sha256": "e6a4692d5ea5ff50d408010ba85a845dd5be461ba114c47f76b194b12d399a9a",
+        "removed": true
+      },
+      {
+        "path": "/sdcard/Movies/vis108-extension-natural.mp4",
+        "sha256": "7cc6e50bdd5d204a964f4ef45b0da07e8657048e3f896ce91e3869c4b2646510",
+        "removed": true
+      },
+      {
+        "path": "/data/misc/perfetto-traces/menu-108-baseline-r1b.perfetto-trace",
+        "sha256": "a2d2f0e1c9d45fd8fb5fce1b08cce39c41903f7591c51d8fcfc4ae82758808c4",
+        "removed": true
+      },
+      {
+        "path": "/data/misc/perfetto-traces/menu-108-current-r1.perfetto-trace",
+        "sha256": "9ea8c8bf40464dc6e4c3b84205dc32a44b6618ee962ca694a55b91b6a5cdea83",
+        "removed": true
+      },
+      {
+        "path": "/data/misc/perfetto-traces/menu-108-baseline-r2.perfetto-trace",
+        "sha256": "b123edc798fffe07d422d3c2538031305c91291db6bfb59ee997310b2a3d4323",
+        "removed": true
+      },
+      {
+        "path": "/data/misc/perfetto-traces/menu-108-current-r2.perfetto-trace",
+        "sha256": "194b315af660dca06eef81098d3e661cbd1655fd4e5d42ac9902e76fd5a1339a",
+        "removed": true
+      }
+    ],
+    "settingsUnchanged": true,
+    "originalYamlUnchanged": true,
+    "referenceInstallUnchanged": true,
+    "settings": {
+      "system/font_scale": "1.0",
+      "system/user_rotation": "0",
+      "system/accelerometer_rotation": "1",
+      "global/window_animation_scale": "1.0",
+      "global/transition_animation_scale": "1.0",
+      "global/animator_duration_scale": "null"
+    },
+    "referencePackages": {
+      "com.follow.clash": [
+        "versionCode=2026113907 minSdk=24 targetSdk=37",
+        "versionName=0.9.4",
+        "lastUpdateTime=2026-11-22 14:21:51",
+        "firstInstallTime=2026-11-07 02:44:08"
+      ],
+      "com.lonnnnnng.kclash.reference.full.dev": [
+        "versionCode=2026110401 minSdk=24 targetSdk=37",
+        "versionName=0.9.3",
+        "lastUpdateTime=2026-11-29 02:12:06",
+        "firstInstallTime=2026-11-29 02:12:06"
+      ]
+    },
+    "input": {
+      "sha256": "7536dd03c962ad47a076feea860c3a573f338024e60c2853685d91b18aeee8d7",
+      "bytes": 34220,
+      "mtimeNs": 1794392072317864361
+    }
+  },
+  "failureHistory": [
+    {
+      "file": "build-motion.log",
+      "reason": "missing constrainHeight import; corrected in build-motion2"
+    },
+    {
+      "file": "performance-run.log",
+      "reason": "first launch notification dialog blocked navigation, no trace; excluded and recaptured"
+    },
+    {
+      "step": "cleanup first attempt",
+      "reason": "pm path absent-package exit1 after successful test package uninstall; corrected absent check and verified remaining cleanup"
+    }
+  ],
+  "limitations": [
+    "No new full Flutter runtime route this turn; VIS-107 old0.9.3 runtime reused as reference",
+    "Android system monospace is not JetBrainsMono pixel equivalence",
+    "Third-level full page vs old Flutter Sheet and checkbox/card style differences remain",
+    "No new Room cold-process or core/network coverage",
+    "Menu first-window, GPU/fence and discarded attribution not closed",
+    "No push or release"
+  ]
+}
