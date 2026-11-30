@@ -264,6 +264,14 @@ class VisualMotionNaturalInstrumentedTest {
             back(); settle()
             scenario.onActivity { assertEquals(3, it.moreSaveRequests); assertFalse(it.showMoreEditor); it.showExtensionEditor = true }
             await("管理全局附加规则"); settle(); capture("vis106_extension_root_$theme")
+            // 作者 long：真实触点选择后返回只清批选，再打开相邻目标层；不能用测试时钟截图替代圆标和面板的自然交接。
+            val choice = checkNotNull(root()?.let { nodes(it).singleOrNull { node ->
+                node.isCheckable && node.className?.toString() == "android.widget.CheckBox"
+            } })
+            tap(bounds(choice)); await("已选 1 项"); settle(); capture("vis109_extension_selected_$theme")
+            back(); await("附加规则 · 1"); settle()
+            click("默认目标"); await("选择目标"); settle(); capture("vis109_target_group_$theme")
+            back(); await("管理全局附加规则"); settle()
             val rulesHeading = bounds(checkNotNull(find("附加规则 · 1")))
             val buttons = checkNotNull(root()).let { nodes(it).filter { node ->
                 val r = bounds(node); node.isClickable && r.left > rulesHeading.left &&

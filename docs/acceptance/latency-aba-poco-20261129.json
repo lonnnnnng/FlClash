@@ -1,0 +1,292 @@
+{
+  "date": "2026-11-29",
+  "device": "POCO F2 Pro",
+  "serial": "31936bb6",
+  "mode": "STOPPED / Flutter SAFE_MODE",
+  "input": {
+    "sha256": "7536dd03c962ad47a076feea860c3a573f338024e60c2853685d91b18aeee8d7",
+    "bytes": 34220,
+    "nodeCount": 6,
+    "types": [
+      "vless",
+      "vmess"
+    ],
+    "unifiedDelay": true,
+    "tcpConcurrent": true,
+    "ipv6": false,
+    "proxyProviderCount": 0,
+    "groupCount": 34
+  },
+  "leafIndex": 2,
+  "leafNameSha256": "0122ae14e168b715f06b20baf3cbda281ffd243c9b893b5dd2b430bad512be6e",
+  "url": "https://www.gstatic.com/generate_204",
+  "timeoutMs": 8000,
+  "unifiedDelay": true,
+  "unifiedDelayEvidence": {
+    "Kotlin": "staged config readback",
+    "Flutter": "authorized source true; UI core overrides empty; no direct live flag readback"
+  },
+  "segments": {
+    "A1": {
+      "valuesMs": [
+        353,
+        366,
+        409,
+        411,
+        1229
+      ],
+      "successCount": 5,
+      "failureCount": 0,
+      "successfulMedianMs": 409,
+      "samples": [
+        {
+          "index": 0,
+          "startedAtEpochMs": 1795957748582,
+          "before": "318 ms",
+          "valueMs": 353,
+          "terminalLabel": "353 ms",
+          "loadingObservedInTree": true,
+          "newResultObserved": true,
+          "observations": [
+            "",
+            "353 ms"
+          ],
+          "observedElapsedMs": 6445
+        },
+        {
+          "index": 1,
+          "startedAtEpochMs": 1795957759320,
+          "before": "353 ms",
+          "valueMs": 366,
+          "terminalLabel": "366 ms",
+          "loadingObservedInTree": true,
+          "newResultObserved": true,
+          "observations": [
+            "",
+            "366 ms"
+          ],
+          "observedElapsedMs": 5726
+        },
+        {
+          "index": 2,
+          "startedAtEpochMs": 1795957769446,
+          "before": "366 ms",
+          "valueMs": 409,
+          "terminalLabel": "409 ms",
+          "loadingObservedInTree": true,
+          "newResultObserved": true,
+          "observations": [
+            "",
+            "409 ms"
+          ],
+          "observedElapsedMs": 5840
+        },
+        {
+          "index": 3,
+          "startedAtEpochMs": 1795957779663,
+          "before": "409 ms",
+          "valueMs": 411,
+          "terminalLabel": "411 ms",
+          "loadingObservedInTree": true,
+          "newResultObserved": true,
+          "observations": [
+            "",
+            "411 ms"
+          ],
+          "observedElapsedMs": 5865
+        },
+        {
+          "index": 4,
+          "startedAtEpochMs": 1795957789951,
+          "before": "411 ms",
+          "valueMs": 1229,
+          "terminalLabel": "1229 ms",
+          "loadingObservedInTree": true,
+          "newResultObserved": true,
+          "observations": [
+            "",
+            "1229 ms"
+          ],
+          "observedElapsedMs": 5736
+        }
+      ]
+    },
+    "B": {
+      "valuesMs": [
+        309,
+        -2,
+        1690,
+        306,
+        367
+      ],
+      "successCount": 4,
+      "failureCount": 1,
+      "successfulMedianMs": 338.0,
+      "samples": [
+        {
+          "index": 0,
+          "startedAtEpochMs": 1795957838067,
+          "valueMs": 309,
+          "elapsedMs": 2006
+        },
+        {
+          "index": 1,
+          "startedAtEpochMs": 1795957842074,
+          "valueMs": -2,
+          "elapsedMs": 4929
+        },
+        {
+          "index": 2,
+          "startedAtEpochMs": 1795957849004,
+          "valueMs": 1690,
+          "elapsedMs": 4667
+        },
+        {
+          "index": 3,
+          "startedAtEpochMs": 1795957855673,
+          "valueMs": 306,
+          "elapsedMs": 1939
+        },
+        {
+          "index": 4,
+          "startedAtEpochMs": 1795957859613,
+          "valueMs": 367,
+          "elapsedMs": 3323
+        }
+      ]
+    },
+    "A2": {
+      "valuesMs": [
+        307,
+        409,
+        365,
+        500,
+        307
+      ],
+      "successCount": 5,
+      "failureCount": 0,
+      "successfulMedianMs": 365,
+      "samples": [
+        {
+          "index": 0,
+          "startedAtEpochMs": 1795958321739,
+          "before": "325 ms",
+          "valueMs": 307,
+          "terminalLabel": "307 ms",
+          "loadingObservedInTree": true,
+          "newResultObserved": true,
+          "observations": [
+            "",
+            "307 ms"
+          ],
+          "observedElapsedMs": 6317
+        },
+        {
+          "index": 1,
+          "startedAtEpochMs": 1795958332508,
+          "before": "307 ms",
+          "valueMs": 409,
+          "terminalLabel": "409 ms",
+          "loadingObservedInTree": true,
+          "newResultObserved": true,
+          "observations": [
+            "",
+            "409 ms"
+          ],
+          "observedElapsedMs": 5792
+        },
+        {
+          "index": 2,
+          "startedAtEpochMs": 1795958342662,
+          "before": "409 ms",
+          "valueMs": 365,
+          "terminalLabel": "365 ms",
+          "loadingObservedInTree": true,
+          "newResultObserved": true,
+          "observations": [
+            "",
+            "365 ms"
+          ],
+          "observedElapsedMs": 5800
+        },
+        {
+          "index": 3,
+          "startedAtEpochMs": 1795958352882,
+          "before": "365 ms",
+          "valueMs": 500,
+          "terminalLabel": "500 ms",
+          "loadingObservedInTree": true,
+          "newResultObserved": true,
+          "observations": [
+            "",
+            "500 ms"
+          ],
+          "observedElapsedMs": 5922
+        },
+        {
+          "index": 4,
+          "startedAtEpochMs": 1795958363239,
+          "before": "500 ms",
+          "valueMs": 307,
+          "terminalLabel": "307 ms",
+          "loadingObservedInTree": true,
+          "newResultObserved": true,
+          "observations": [
+            "",
+            "307 ms"
+          ],
+          "observedElapsedMs": 5964
+        }
+      ]
+    }
+  },
+  "limits": [
+    "5 samples per segment, one VMess leaf, no Proxy Provider",
+    "Flutter full isolation 0.9.3/code2026110401 vs current Kotlin core a21457ee",
+    "one Kotlin -2 failure retained, not attributed",
+    "successful medians are not failure-inclusive scores",
+    "not an explanation for historical 2733/3969 ms; no active VPN or protocol-wide conclusion"
+  ],
+  "cleanup": {
+    "removed": [
+      {
+        "path": "/sdcard/Download/aba-original.yaml",
+        "sha256": "7536dd03c962ad47a076feea860c3a573f338024e60c2853685d91b18aeee8d7",
+        "bytes": 34220
+      },
+      {
+        "path": "/sdcard/Download/1.yaml",
+        "sha256": "7536dd03c962ad47a076feea860c3a573f338024e60c2853685d91b18aeee8d7",
+        "bytes": 34220
+      },
+      {
+        "path": "/sdcard/Download/aba-reference-window.xml",
+        "sha256": "f23ded79f68c6f0724fcc3b3fdaf97abae0a0aa5bcb2b10f11381e50e043ef26",
+        "bytes": 9058
+      }
+    ],
+    "originalMtimeNs": 1794392072317864361,
+    "referenceTemporaryProfileRemoved": true,
+    "motionEmptyStoreVerifiedByTest": true,
+    "finalPackageCleanup": {
+      "items": [
+        {
+          "package": "com.lonnnnnng.flclash.motion.test",
+          "sha256": "4f3df486b82e967bdd4ad59deb71ac174baed8ef32b3ddb18f0cbee046c47e7f",
+          "removed": true
+        },
+        {
+          "package": "com.lonnnnnng.flclash.motion",
+          "sha256": "9dee390fd6c1ce795f497a5a98ba1fd22ab86b66a79c8093ba7ecbda5da4384f",
+          "removed": true
+        }
+      ],
+      "settingsUnchanged": true,
+      "originalYamlUnchanged": true,
+      "referenceInstallsUnchanged": true,
+      "noOwnTestPackageRemains": true
+    }
+  },
+  "kotlinInstrumentation": "1/1",
+  "artifacts": "/Users/long/Documents/CodexProjects/clash-kotlin/acceptance-artifacts/latency-aba-poco-20261129"
+}

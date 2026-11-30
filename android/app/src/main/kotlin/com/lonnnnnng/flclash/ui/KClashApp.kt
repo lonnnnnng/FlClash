@@ -1083,6 +1083,7 @@ fun KClashApp(
                             onSelectedTabChange = { selectedObservationTabIndex = it }, stateHolder = observationStateHolder,
                             onDismiss = ::returnFromToolsSubpage, onClearDns = runtimeViewModel::clearDns,
                             onClearDnsCache = runtimeViewModel::clearDnsCache, onClearLogs = runtimeViewModel::clearLogs,
+                            onLookupRuntimeRule = runtimeViewModel::lookupRuntimeRule,
                             onExportLogs = { onExportLogs(runtimeLogs.entries) }, onCopyText = { value ->
                                 checkNotNull(context.getSystemService(ClipboardManager::class.java))
                                     .setPrimaryClip(ClipData.newPlainText("KClash", value))
@@ -1128,6 +1129,7 @@ fun KClashApp(
                                         { serviceStatusViewModel?.refreshExit(it) }, { serviceStatusViewModel?.openQuality(it) },
                                         { serviceStatusViewModel?.closeQuality() }, { serviceStatusViewModel?.refreshQuality(force = true) },
                                         onReorder = { serviceStatusViewModel?.reorder(it) },
+                                        onOpenServiceQuality = { serviceStatusViewModel?.openServiceQuality(it) },
                                     )
                                     DashboardSection.VPN -> DashboardVpnCard(
                                         vpnSettings, vpnSaving || runtimeState == CoreRuntimeStatus.STARTING || runtimeState == CoreRuntimeStatus.STOPPING,
@@ -1565,6 +1567,9 @@ internal fun ObservationPage(
     onDismiss: () -> Unit = {},
     onClearDnsCache: suspend () -> Result<Unit> = { Result.failure(IllegalStateException("DNS cache unavailable")) },
     onCopyText: (String) -> Unit = {},
+    onLookupRuntimeRule: suspend (com.lonnnnnng.flclash.core.CoreRulePosition) -> com.lonnnnnng.flclash.core.CoreRuntimeRulePage = {
+        error("运行规则查询不可用")
+    },
     stateHolder: androidx.compose.runtime.saveable.SaveableStateHolder = rememberSaveableStateHolder(),
 ) {
     val order = listOf(ObservationTab.REQUESTS, ObservationTab.CONNECTIONS, ObservationTab.DNS, ObservationTab.LOGS)
@@ -1586,10 +1591,11 @@ internal fun ObservationPage(
         stateHolder.SaveableStateProvider(selectedTab.name) {
             Box(Modifier.fillMaxSize().testTag("page_${selectedTab.name.lowercase()}")) {
                 when (selectedTab) {
-                    ObservationTab.REQUESTS -> RequestsDialog(requests, onCopyText, embedded = true, tabs = tabs, onDismiss = onDismiss)
+                    ObservationTab.REQUESTS -> RequestsDialog(requests, onCopyText, embedded = true, tabs = tabs,
+                        onLookupRuntimeRule = onLookupRuntimeRule, onDismiss = onDismiss)
                     ObservationTab.CONNECTIONS -> RequestsDialog(RequestsUiState(connections.connections), onCopyText,
                         embedded = true, tabs = tabs, activeConnections = true, connectionState = connections,
-                        runtimeState = runtimeState, onDismiss = onDismiss)
+                        runtimeState = runtimeState, onLookupRuntimeRule = onLookupRuntimeRule, onDismiss = onDismiss)
                     ObservationTab.DNS -> DnsDialog(dns, onDismiss, onClearDnsCache, onCopyText,
                         embedded = true, tabs = tabs, onClearHistory = onClearDns)
                     ObservationTab.LOGS -> LogsDialog(logs, onDismiss, onExportLogs,
@@ -3508,10 +3514,19 @@ private fun ConnectionDetailSheet(
     onCopyText: (String) -> Unit,
     contentHorizontalPadding: Dp = 24.dp,
     activityPageStyle: Boolean = false,
+    onLookupRuntimeRule: suspend (com.lonnnnnng.flclash.core.CoreRulePosition) -> com.lonnnnnng.flclash.core.CoreRuntimeRulePage = {
+        error("运行规则查询不可用")
+    },
 ) {
     val metadata = connection.metadata
     val contentScrollState = rememberScrollState()
     var copyMessage by remember { mutableStateOf<String?>(null) }
+    var runtimeRulePage by remember(connection.id) {
+        mutableStateOf<com.lonnnnnng.flclash.core.CoreRuntimeRulePage?>(null)
+    }
+    var ruleLookupLoading by remember(connection.id) { mutableStateOf(false) }
+    var ruleLookupError by remember(connection.id) { mutableStateOf<String?>(null) }
+    val detailScope = rememberCoroutineScope()
     LaunchedEffect(copyMessage) {
         if (copyMessage != null) {
             kotlinx.coroutines.delay(2_000)
@@ -3553,9 +3568,16 @@ private fun ConnectionDetailSheet(
             ) {
                 ConnectionDetailSection(
                     title = tr("基本信息"),
-                    rows = listOf(
+                    rows = listOfNotNull(
                         tr("创建时间") to formatConnectionStart(connection.start),
+                        when {
+                            connection.failed -> tr("状态") to tr("连接失败")
+                            connection.closed -> tr("状态") to tr("已关闭")
+                            else -> null
+                        },
+                        connection.failureCategory.takeIf(String::isNotBlank)?.let { tr("失败类别") to dialFailureLabel(it) },
                         tr("网络类型") to metadata.network,
+                        connection.attemptedTarget.takeIf(String::isNotBlank)?.let { tr("拨号目标") to it },
                         tr("进程") to connectionProcessText(metadata.process, metadata.uid),
                         tr("规则") to connectionRuleText(connection),
                         tr("上传") to formatBytes(connection.upload),
@@ -3577,6 +3599,77 @@ private fun ConnectionDetailSheet(
                     onCopyText = copyValue,
                     activityPageStyle = activityPageStyle,
                 )
+                connection.observation?.rule?.let { position ->
+                    ConnectionDetailSection(
+                        title = tr("实际命中规则"),
+                        rows = listOf(tr("规则位置") to tr("{0} · 序号 {1}",
+                            position.scope.ifBlank { tr("默认规则") }, position.index + 1)),
+                        onCopyText = copyValue,
+                        trailingRow = {
+                            TextButton(
+                                enabled = !ruleLookupLoading,
+                                onClick = {
+                                    ruleLookupLoading = true
+                                    ruleLookupError = null
+                                    runtimeRulePage = null
+                                    detailScope.launch {
+                                        try {
+                                            runtimeRulePage = onLookupRuntimeRule(position)
+                                        } catch (error: kotlinx.coroutines.CancellationException) {
+                                            throw error
+                                        } catch (_: Exception) {
+                                            ruleLookupError = tr("规则表已变化或无法读取")
+                                        } finally {
+                                            ruleLookupLoading = false
+                                        }
+                                    }
+                                },
+                                modifier = Modifier.testTag("request_runtime_rule_lookup"),
+                            ) { Text(if (ruleLookupLoading) tr("正在读取运行规则…") else tr("定位运行规则")) }
+                        },
+                    )
+                    when {
+                        ruleLookupLoading -> CircularProgressIndicator(Modifier.size(20.dp))
+                        ruleLookupError != null -> Text(checkNotNull(ruleLookupError), color = MaterialTheme.colorScheme.error)
+                        runtimeRulePage?.stale == true || (runtimeRulePage != null &&
+                            runtimeRulePage?.generation != position.generation) ->
+                            Text(tr("规则表已变化，无法核实"), color = MaterialTheme.colorScheme.error)
+                        runtimeRulePage != null -> {
+                            val page = checkNotNull(runtimeRulePage)
+                            val match = page.rows.firstOrNull {
+                                it.index == position.index && page.generation == position.generation
+                            }
+                            if (match == null) Text(tr("规则表已变化，无法核实"), color = MaterialTheme.colorScheme.error)
+                            else ConnectionDetailSection(
+                                title = tr("运行规则"),
+                                rows = listOf(
+                                    tr("类型") to match.type,
+                                    tr("内容") to match.payload.ifBlank { "—" },
+                                    tr("目标") to match.target,
+                                ),
+                                onCopyText = copyValue,
+                            )
+                        }
+                    }
+                }
+                connection.observation?.let { observation ->
+                    if (observation.dns.isNotEmpty() || observation.dnsOmitted > 0) {
+                        ConnectionDetailSection(
+                            title = tr("本请求上下文收到的 DNS 查询"),
+                            rows = observation.dns.flatMapIndexed { index, lookup ->
+                                val prefix = "${index + 1}. ${lookup.domain} (${lookup.type})"
+                                listOf(
+                                    "$prefix · ${tr("响应状态")}" to lookup.status,
+                                    "$prefix · ${tr("来源")}" to lookup.initiator,
+                                    "$prefix · ${tr("地址")}" to lookup.addresses.joinToString().ifBlank { "—" },
+                                    "$prefix · ${tr("缓存结果")}" to if (lookup.cached) tr("是") else tr("否"),
+                                )
+                            } + listOfNotNull(observation.dnsOmitted.takeIf { it > 0 }
+                                ?.let { tr("省略的查询") to it.toString() }),
+                            onCopyText = copyValue,
+                        )
+                    }
+                }
                 ConnectionDetailSection(
                     title = tr("代理"),
                     rows = listOf(
@@ -3597,6 +3690,15 @@ private fun ConnectionDetailSheet(
             Spacer(Modifier.height(24.dp))
         }
     }
+}
+
+private fun dialFailureLabel(category: String): String = when (category) {
+    "timeout" -> tr("超时")
+    "refused" -> tr("连接被拒绝")
+    "unreachable" -> tr("网络不可达")
+    "dns" -> tr("DNS 解析失败")
+    "handshake" -> tr("握手失败")
+    else -> tr("其他")
 }
 
 @Composable
@@ -3787,6 +3889,9 @@ internal fun RequestsDialog(
     activeConnections: Boolean = false,
     connectionState: ConnectionsUiState = ConnectionsUiState(),
     runtimeState: CoreRuntimeStatus = CoreRuntimeStatus.RUNNING,
+    onLookupRuntimeRule: suspend (com.lonnnnnng.flclash.core.CoreRulePosition) -> com.lonnnnnng.flclash.core.CoreRuntimeRulePage = {
+        error("运行规则查询不可用")
+    },
     onDismiss: () -> Unit,
 ) {
     var query by rememberSaveable { mutableStateOf("") }
@@ -3794,6 +3899,12 @@ internal fun RequestsDialog(
     var keywords by rememberSaveable { mutableStateOf(emptyList<String>()) }
     var selectedConnection by rememberSaveable(stateSaver = ConnectionDetailSaver) { mutableStateOf<CoreConnection?>(null) }
     val filtered = filterRequests(state.requests, query, keywords)
+    // 作者 long：详情打开期间也接收同ID关闭终态；历史行被清理时保留最后快照，不把消失推断成已关闭。
+    LaunchedEffect(state.requests, selectedConnection?.id) {
+        selectedConnection?.let { selected ->
+            state.requests.firstOrNull { it.id == selected.id }?.let { latest -> selectedConnection = latest.copy(closed = selected.closed || latest.closed) }
+        }
+    }
     ObservationListPage(
         title = if (embedded) tr("网络活动") else tr("最近请求"),
         embedded = embedded, tabs = tabs,
@@ -3848,6 +3959,7 @@ internal fun RequestsDialog(
             onCopyText = onCopyText,
             contentHorizontalPadding = if (activeConnections) 16.dp else 24.dp,
             activityPageStyle = activeConnections,
+            onLookupRuntimeRule = onLookupRuntimeRule,
         )
     }
 }

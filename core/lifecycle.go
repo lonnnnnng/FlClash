@@ -43,6 +43,7 @@ func handleGetIsInit() bool {
 func handleStartListener() bool {
 	configMu.Lock()
 	defer configMu.Unlock()
+	requestObservationEpoch.Add(1)
 	isRunning.Store(true)
 	updateListeners(currentConfig)
 	resolver.ResetConnection()
@@ -56,6 +57,7 @@ func handleStopListener() bool {
 	configMu.Lock()
 	defer configMu.Unlock()
 	isRunning.Store(false)
+	requestObservationEpoch.Add(1)
 	listener.StopListener()
 	resolver.ResetConnection()
 	return true
@@ -93,6 +95,7 @@ func handleShutdown() bool {
 
 	configMu.Lock()
 	isRunning.Store(false)
+	requestObservationEpoch.Add(1)
 	listener.StopListener()
 	updater.StopGeoUpdater()
 	executor.Shutdown()

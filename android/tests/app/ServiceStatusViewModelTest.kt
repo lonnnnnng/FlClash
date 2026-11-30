@@ -272,6 +272,114 @@ class ServiceStatusViewModelTest {
         } finally { model.viewModelScope.cancel(); runCurrent() }
     }
 
+    @Test fun retriesUseOneTwoFiveMinutesKeepTerminalAndStopAfterSuccess() = runTest {
+        val dispatcher = StandardTestDispatcher(testScheduler); Dispatchers.setMain(dispatcher)
+        val runtime = FakeServiceRuntime()
+        runtime.read = { result(it, runtime.stamp).copy(status = if (it == ServiceTarget.GOOGLE) ServiceStatus.TIMEOUT else ServiceStatus.AVAILABLE) }
+        val model = ServiceStatusViewModel(runtime, FakeServiceStore(), dispatcher)
+        try {
+            model.setForeground(true); model.setVisible(true); runCurrent(); advanceTimeBy(1_500); runCurrent()
+            var count = 1
+            for (wait in listOf(60_000L, 120_000L, 300_000L, 300_000L)) {
+                val pending = CompletableDeferred<CoreServiceCheck>()
+                runtime.read = { if (it == ServiceTarget.GOOGLE) pending.await() else result(it, runtime.stamp) }
+                advanceTimeBy(wait - 1); runCurrent(); assertEquals(count, runtime.calls.count { it == ServiceTarget.GOOGLE })
+                advanceTimeBy(1); runCurrent(); count++
+                assertEquals(count, runtime.calls.count { it == ServiceTarget.GOOGLE })
+                val entry = model.state.value.entries.getValue(ServiceTarget.GOOGLE)
+                assertTrue(entry.refreshing); assertFalse(entry.loading); assertEquals(ServiceStatus.TIMEOUT, entry.result?.status)
+                model.check(listOf(ServiceTarget.GOOGLE)); runCurrent(); assertEquals(count, runtime.calls.count { it == ServiceTarget.GOOGLE })
+                pending.complete(result(ServiceTarget.GOOGLE, runtime.stamp).copy(status = if (count == 5) ServiceStatus.AVAILABLE else ServiceStatus.TIMEOUT))
+                runCurrent(); assertFalse(model.state.value.entries.getValue(ServiceTarget.GOOGLE).refreshing)
+            }
+            advanceTimeBy(600_000); runCurrent(); assertEquals(5, runtime.calls.count { it == ServiceTarget.GOOGLE })
+            assertEquals(1, runtime.calls.count { it == ServiceTarget.GITHUB })
+        } finally { model.viewModelScope.cancel(); runCurrent() }
+    }
+
+    @Test fun backgroundRestartsSameBackoffButHiddenOrRouteResetStartsAtOneMinute() = runTest {
+        val dispatcher = StandardTestDispatcher(testScheduler); Dispatchers.setMain(dispatcher)
+        val runtime = FakeServiceRuntime()
+        runtime.read = { result(it, runtime.stamp).copy(status = ServiceStatus.FAILED) }
+        val model = ServiceStatusViewModel(runtime, FakeServiceStore(), dispatcher)
+        try {
+            model.setForeground(true); model.setVisible(true); runCurrent(); advanceTimeBy(1_500); runCurrent()
+            advanceTimeBy(60_000); runCurrent(); assertEquals(4, runtime.calls.size)
+            advanceTimeBy(30_000); model.setForeground(false); runCurrent()
+            advanceTimeBy(400_000); runCurrent(); assertEquals(4, runtime.calls.size)
+            model.setForeground(true); runCurrent(); advanceTimeBy(119_999); runCurrent(); assertEquals(4, runtime.calls.size)
+            advanceTimeBy(1); runCurrent(); assertEquals(6, runtime.calls.size)
+            model.setVisible(false); runCurrent(); advanceTimeBy(400_000); runCurrent(); assertEquals(6, runtime.calls.size)
+            model.setVisible(true); runCurrent()
+            model.check(listOf(ServiceTarget.GOOGLE)); runCurrent(); assertEquals(7, runtime.calls.size)
+            advanceTimeBy(59_999); runCurrent(); assertEquals(7, runtime.calls.size)
+            // 作者 long：重新显示后两个失败服务都从一分钟开始，手动重试只重置其中一个，不能漏算另一项自动复查。
+            advanceTimeBy(1); runCurrent(); assertEquals(9, runtime.calls.size)
+            runtime.stamp = CoreRouteStamp(2, 1); runtime.ipRouteRevision.value++; runCurrent()
+            advanceTimeBy(1_500); runCurrent(); val afterRoute = runtime.calls.size
+            advanceTimeBy(59_999); runCurrent(); assertEquals(afterRoute, runtime.calls.size)
+            advanceTimeBy(1); runCurrent(); assertEquals(afterRoute + 2, runtime.calls.size)
+        } finally { model.viewModelScope.cancel(); runCurrent() }
+    }
+
+    @Test fun serviceSpecificIpsNeverShareNodeQualityOrMakeFallbackRequests() = runTest {
+        val dispatcher = StandardTestDispatcher(testScheduler); Dispatchers.setMain(dispatcher)
+        val runtime = FakeServiceRuntime(); val exits = FakeServiceExits()
+        runtime.read = { result(it, runtime.stamp).copy(ip = if (it == ServiceTarget.GOOGLE) "1.1.1.1" else "8.8.4.4") }
+        val model = ServiceStatusViewModel(runtime, FakeServiceStore(), dispatcher, exits)
+        val pending = CompletableDeferred<IpQuality>()
+        try {
+            model.setForeground(true); model.setVisible(true); model.setDetailVisible(true)
+            runCurrent(); advanceTimeBy(1_500); runCurrent(); advanceTimeBy(3_000); runCurrent()
+            assertEquals(0, exits.lookups); assertTrue(model.state.value.exits.isEmpty())
+            assertEquals("1.1.1.1", model.state.value.serviceExits[ServiceTarget.GOOGLE]?.info?.ip)
+            assertEquals("8.8.4.4", model.state.value.serviceExits[ServiceTarget.GITHUB]?.info?.ip)
+            exits.describe = { withContext(NonCancellable) { pending.await() } }
+            model.openServiceQuality(ServiceTarget.GOOGLE); runCurrent(); assertEquals("1.1.1.1", exits.qualityIp)
+            model.closeQuality(); exits.describe = { qualitySample.copy(ip = "8.8.4.4") }
+            model.openServiceQuality(ServiceTarget.GITHUB); runCurrent(); assertEquals("8.8.4.4", exits.qualityIp)
+            pending.complete(qualitySample.copy(ip = "1.1.1.1")); runCurrent()
+            assertNull(model.state.value.serviceExits[ServiceTarget.GOOGLE]?.quality)
+            assertEquals("8.8.4.4", model.state.value.serviceExits[ServiceTarget.GITHUB]?.quality?.ip)
+            runtime.stamp = CoreRouteStamp(2, 1); runtime.ipRouteRevision.value++; runCurrent()
+            assertTrue(model.state.value.serviceExits.isEmpty()); assertNull(model.state.value.qualityTarget)
+        } finally { pending.complete(qualitySample); model.viewModelScope.cancel(); runCurrent() }
+    }
+
+    @Test fun heldNodeNameCannotReuseOldServiceIpAcrossSoftRouteChange() = runTest {
+        val dispatcher = StandardTestDispatcher(testScheduler); Dispatchers.setMain(dispatcher)
+        val runtime = FakeServiceRuntime(); val exits = FakeServiceExits()
+        var ip = "1.1.1.1"
+        runtime.read = { result(it, runtime.stamp).copy(ip = ip, hits = listOf(CoreRouteHit("example.com:443", "", "fixture-exit"))) }
+        runtime.reuse = { rows, stamp -> rows.map { it.copy(stamp = stamp) } }
+        val model = ServiceStatusViewModel(runtime, FakeServiceStore(), dispatcher, exits)
+        try {
+            model.setForeground(true); model.setVisible(true); model.setDetailVisible(true)
+            runCurrent(); advanceTimeBy(1_500); runCurrent()
+            assertEquals("1.1.1.1", model.state.value.serviceExits[ServiceTarget.GOOGLE]?.info?.ip)
+            ip = "8.8.4.4"; runtime.stamp = CoreRouteStamp(1, 2); runtime.ipRouteRevision.value++; runCurrent()
+            assertTrue(model.state.value.serviceExits.isEmpty())
+            advanceTimeBy(1_500); runCurrent()
+            assertEquals(0, runtime.reuseCalls); assertEquals(4, runtime.calls.size)
+            assertEquals("8.8.4.4", model.state.value.serviceExits[ServiceTarget.GOOGLE]?.info?.ip)
+            assertEquals(0, exits.lookups)
+        } finally { model.viewModelScope.cancel(); runCurrent() }
+    }
+
+    @Test fun invalidServiceAddressUsesNodeFallbackAndNeverQueriesItsQuality() = runTest {
+        val dispatcher = StandardTestDispatcher(testScheduler); Dispatchers.setMain(dispatcher)
+        val runtime = FakeServiceRuntime(); val exits = FakeServiceExits()
+        runtime.read = { result(it, runtime.stamp).copy(ip = "localhost.invalid") }
+        val model = ServiceStatusViewModel(runtime, FakeServiceStore(), dispatcher, exits)
+        try {
+            model.setForeground(true); model.setVisible(true); model.setDetailVisible(true)
+            runCurrent(); advanceTimeBy(1_500); runCurrent()
+            assertTrue(model.state.value.serviceExits.isEmpty()); assertEquals(1, exits.lookups)
+            model.openServiceQuality(ServiceTarget.GOOGLE); runCurrent(); assertNull(exits.qualityIp)
+            model.openQuality("DIRECT"); runCurrent(); assertEquals("8.8.8.8", exits.qualityIp)
+        } finally { model.viewModelScope.cancel(); runCurrent() }
+    }
+
     @After fun resetMain() = Dispatchers.resetMain()
 
     @Test fun settingsRepairOrderAndKeepAtLeastOneEnabledTarget() {
@@ -348,7 +456,9 @@ class ServiceStatusViewModelTest {
         val model = ServiceStatusViewModel(runtime, FakeServiceStore(), dispatcher)
         try {
             model.setForeground(true); model.setVisible(true); runCurrent(); advanceTimeBy(1_500); runCurrent()
-            advanceTimeBy(5_000); runCurrent()
+            advanceTimeBy(59_999); runCurrent()
+            assertEquals(1, runtime.calls.count { it == ServiceTarget.GOOGLE })
+            advanceTimeBy(1); runCurrent()
             assertEquals(2, runtime.calls.count { it == ServiceTarget.GOOGLE })
             assertEquals(1, runtime.calls.count { it == ServiceTarget.GITHUB })
         } finally { model.viewModelScope.cancel(); runCurrent() }

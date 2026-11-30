@@ -2,6 +2,7 @@ package core
 
 import (
 	"context"
+	"net/netip"
 	"strings"
 	"sync"
 	"time"
@@ -52,6 +53,7 @@ type ServiceCheckItem struct {
 	Name         string     `json:"name"`
 	Status       string     `json:"status"`
 	Region       string     `json:"region,omitempty"`
+	Ip           string     `json:"ip,omitempty"`
 	Delay        int64      `json:"delay,omitempty"`
 	Chains       []string   `json:"chains,omitempty"`
 	CheckedAt    int64      `json:"checked-at"`
@@ -293,6 +295,15 @@ func bodyContains(result *ProbeResult, needles ...string) bool {
 		}
 	}
 	return false
+}
+
+// 作者 long：服务 trace 的地址才代表该站点实际看到的出口，不能用另一站点的通用出口代替。
+func traceIp(body string) string {
+	addr, err := netip.ParseAddr(traceValue(body, "ip"))
+	if err != nil || addr.Zone() != "" {
+		return ""
+	}
+	return addr.Unmap().String()
 }
 
 func traceValue(body string, key string) string {

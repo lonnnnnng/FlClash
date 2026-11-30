@@ -340,6 +340,7 @@ func QuickSetup(initParamsString, setupParamsString string, answer func(string))
 func SetEventListener(listener func([]byte)) {
 	defer recoverExport("setEventListener")
 	eventListenerLock.Lock()
+	requestObservationEpoch.Add(1)
 	eventListener = listener
 	listening.Store(listener != nil)
 	eventListenerLock.Unlock()

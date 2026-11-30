@@ -209,13 +209,19 @@ internal fun ProfileExtensionEditor(state: ProfileExtensionUiState, scripts: Lis
                                     }
                                 }
                                 if (shown.page == 1) {
-                                    shown.state.globalRules.filter { it.value.contains(shown.query, true) }.forEach { rule ->
-                                        Row(Modifier.fillMaxWidth().heightIn(min = 76.dp).clickable(pageCanChange) { onDisabled(shown.state.settings.disabledGlobalRuleIds.let { if (rule.id in it) it - rule.id else it + rule.id }) }, verticalAlignment = Alignment.CenterVertically) {
-                                            ExtensionRuleLabel(rule, Modifier.weight(1f).padding(end = 12.dp))
-                                            Switch(checked = rule.id !in shown.state.settings.disabledGlobalRuleIds, onCheckedChange = { checked ->
-                                                onDisabled(if (checked) shown.state.settings.disabledGlobalRuleIds - rule.id else shown.state.settings.disabledGlobalRuleIds + rule.id)
-                                            }, enabled = pageCanChange, modifier = Modifier.testTag("extension_global_toggle_${rule.id}"))
-                                        }
+                                    val visibleGlobals = shown.state.globalRules.filter { it.value.contains(shown.query, true) }
+                                    if (visibleGlobals.isNotEmpty()) ExtensionRuleSurface(Modifier.testTag("extension_global_surface")) {
+                                        visibleGlobals.forEachIndexed { index, rule -> key(rule.id) {
+                                            Row(Modifier.fillMaxWidth().heightIn(min = 56.dp).clickable(pageCanChange) {
+                                                onDisabled(shown.state.settings.disabledGlobalRuleIds.let { if (rule.id in it) it - rule.id else it + rule.id })
+                                            }.padding(horizontal = 16.dp), verticalAlignment = Alignment.CenterVertically) {
+                                                ExtensionRuleLabel(rule, Modifier.weight(1f).padding(end = 12.dp, top = 7.dp, bottom = 7.dp))
+                                                Switch(checked = rule.id !in shown.state.settings.disabledGlobalRuleIds, onCheckedChange = { checked ->
+                                                    onDisabled(if (checked) shown.state.settings.disabledGlobalRuleIds - rule.id else shown.state.settings.disabledGlobalRuleIds + rule.id)
+                                                }, enabled = pageCanChange, modifier = Modifier.testTag("extension_global_toggle_${rule.id}"))
+                                            }
+                                            if (index != visibleGlobals.lastIndex) ExtensionRuleDivider()
+                                        } }
                                     }
                                     if (shown.state.globalRules.isEmpty()) Text(tr("暂无全局附加规则"), color = MaterialTheme.colorScheme.onSurfaceVariant)
                                     TextButton(onClick = { if (pageActive) navigate(2) }, enabled = pageActive && !busy, modifier = Modifier.testTag("extension_global_edit")) { Text(tr("前往配置全局附加规则")) }
@@ -234,8 +240,9 @@ internal fun ProfileExtensionEditor(state: ProfileExtensionUiState, scripts: Lis
                                     }
                                     if (shown.sorting) Text(tr("长按拖动调整顺序，或使用上下移动按钮"), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                                     if (shown.rules.isEmpty()) Text(tr("暂无附加规则"), Modifier.padding(vertical = 24.dp), color = MaterialTheme.colorScheme.onSurfaceVariant)
-                                    shown.visible.forEach { rule -> key(rule.id) {
-                                        ExtensionRuleRow(rule, shown.ordered.indexOf(rule), shown.ordered.size, shown.sorting, pageCanChange, rule.id in shown.selected,
+                                    if (shown.visible.isNotEmpty()) ExtensionRuleSurface(Modifier.testTag("extension_rules_surface")) {
+                                    shown.visible.forEachIndexed { visibleIndex, rule -> key(rule.id) {
+                                        ExtensionRuleRow(rule, shown.ordered.indexOf(rule), shown.ordered.size, shown.sorting, pageCanChange, rule.id in shown.selected, shown.selected.isNotEmpty(),
                                             onSelected = { selected = if (rule.id in shown.selected) shown.selected - rule.id else shown.selected + rule.id },
                                             onEdit = { formOriginalValue = rule.value; formId = rule.id },
                                             onMove = { to ->
@@ -243,7 +250,9 @@ internal fun ProfileExtensionEditor(state: ProfileExtensionUiState, scripts: Lis
                                                 if (pageActive && from >= 0 && to in ordered.indices) ordered = ordered.toMutableList().apply { add(to, removeAt(from)) }
                                             // 作者 long：上移按钮同一回调先改顺序再提交；绘制快照尚未重组，提交必须读取当前草稿。
                                             }, onDrop = { if (pageActive) persist(ordered) }, onCancel = { if (pageActive) ordered = rules })
+                                        if (visibleIndex != shown.visible.lastIndex) ExtensionRuleDivider()
                                     } }
+                                    }
                                     if (shown.page != 2) {
                                         ProfileSectionRow(tr("默认目标"), modifier = Modifier.testTag("extension_match_target"),
                                             detail = profile.matchTarget ?: tr("跟随配置"), icon = Icons.Outlined.Route, enabled = pageCanChange) { showTarget = true }
@@ -330,14 +339,16 @@ internal fun ProfileExtensionEditor(state: ProfileExtensionUiState, scripts: Lis
 }
 
 @Composable
-private fun ExtensionRuleRow(rule: ExtensionRule, index: Int, count: Int, sorting: Boolean, enabled: Boolean, selected: Boolean,
+private fun ExtensionRuleRow(rule: ExtensionRule, index: Int, count: Int, sorting: Boolean, enabled: Boolean, selected: Boolean, selecting: Boolean,
     onSelected: () -> Unit, onEdit: () -> Unit, onMove: (Int) -> Unit, onDrop: () -> Unit, onCancel: () -> Unit) {
     val move by rememberUpdatedState(onMove)
     val drop by rememberUpdatedState(onDrop)
     val cancel by rememberUpdatedState(onCancel)
     val position by rememberUpdatedState(index)
-    val extent = with(LocalDensity.current) { 76.dp.toPx() }
-    Row(Modifier.fillMaxWidth().heightIn(min = 76.dp).then(if (sorting && enabled) Modifier.pointerInput(rule.id, count) {
+    var measuredHeight by remember { mutableIntStateOf(0) }
+    val extent by rememberUpdatedState(measuredHeight.toFloat())
+    Row(Modifier.fillMaxWidth().heightIn(min = 56.dp).onSizeChanged { measuredHeight = it.height }
+        .then(if (sorting && enabled) Modifier.pointerInput(rule.id, count) {
         var distance = 0f
         var dragging = false
         // 作者 long：删除/筛选会取消旧列表项的手势，取消时绝不能提交旧顺序，否则会把刚删除的规则重新写回。
@@ -347,16 +358,18 @@ private fun ExtensionRuleRow(rule: ExtensionRule, index: Int, count: Int, sortin
             if (dragging) { dragging = false; cancel() }
         }, onDrag = { change, delta ->
             change.consume(); distance += delta.y
-            if (abs(distance) >= extent) { val to = (position + if (distance > 0) 1 else -1).coerceIn(0, count - 1); if (to != position) move(to); distance = 0f }
+            if (extent > 0 && abs(distance) >= extent) { val to = (position + if (distance > 0) 1 else -1).coerceIn(0, count - 1); if (to != position) move(to); distance = 0f }
         })
-    } else Modifier), verticalAlignment = Alignment.CenterVertically) {
-        Checkbox(selected, { onSelected() }, enabled = enabled, modifier = Modifier.testTag("extension_rule_select_${rule.id}"))
-        ExtensionRuleLabel(rule, Modifier.weight(1f).clickable(enabled) { onEdit() }
-            .padding(vertical = 12.dp).testTag("extension_rule_${rule.id}"))
+    } else Modifier).clickable(enabled) {
+        // 作者 long：已有批选时正文继续选取，不能突然打开编辑器丢失批选语境；全部取消后恢复编辑入口。
+        if (selecting) onSelected() else onEdit()
+    }.padding(start = 16.dp, end = 1.dp).testTag("extension_rule_${rule.id}"), verticalAlignment = Alignment.CenterVertically) {
+        ExtensionRuleLabel(rule, Modifier.weight(1f).padding(vertical = 7.dp))
         if (sorting) {
             IconButton(onClick = { move(index - 1); drop() }, enabled = enabled && index > 0, modifier = Modifier.testTag("extension_up_${rule.id}")) { Icon(Icons.Outlined.KeyboardArrowUp, null) }
             IconButton(onClick = { move(index + 1); drop() }, enabled = enabled && index < count - 1, modifier = Modifier.testTag("extension_down_${rule.id}")) { Icon(Icons.Outlined.KeyboardArrowDown, null) }
         }
+        ExtensionRuleSelection(selected, enabled, { onSelected() }, Modifier.testTag("extension_rule_select_${rule.id}"))
     }
 }
 
@@ -364,12 +377,23 @@ private fun ExtensionRuleRow(rule: ExtensionRule, index: Int, count: Int, sortin
 private fun ExtensionTargetPicker(selected: String?, targets: List<String>, follow: Boolean, onDismiss: () -> Unit, onSelect: (String?) -> Unit) {
     var query by rememberSaveable { mutableStateOf("") }
     ProfileEditorPage(onDismiss, { Text(tr("选择目标")) }, {
-        Column(Modifier.fillMaxWidth().verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            if (follow && query.isBlank()) TextButton(onClick = { onSelect(null) }, modifier = Modifier.testTag("extension_follow_profile")) { Text(tr("跟随配置")) }
-            targets.filter { it.contains(query, true) }.forEach { target ->
-                Row(Modifier.fillMaxWidth().clickable { onSelect(target) }.padding(vertical = 12.dp).testTag("extension_target_$target"), verticalAlignment = Alignment.CenterVertically) {
-                    Text(target, Modifier.weight(1f), maxLines = 2, overflow = TextOverflow.Ellipsis)
-                    Box(Modifier.size(24.dp)) { if (target == selected) Icon(Icons.Outlined.Check, null) }
+        Column(Modifier.fillMaxWidth().verticalScroll(rememberScrollState())) {
+            val visibleTargets = buildList<String?> {
+                if (follow && query.isBlank()) add(null)
+                addAll(targets.filter { it.contains(query, true) })
+            }
+            if (visibleTargets.isNotEmpty()) ExtensionRuleSurface(Modifier.testTag("extension_target_surface")) {
+                visibleTargets.forEachIndexed { index, target ->
+                    val tag = if (target == null) "extension_follow_profile" else "extension_target_$target"
+                    Row(Modifier.fillMaxWidth().selectable(target == selected, role = Role.RadioButton) { onSelect(target) }
+                        .heightIn(min = 56.dp).padding(horizontal = 16.dp, vertical = 10.dp).testTag(tag), verticalAlignment = Alignment.CenterVertically) {
+                        Text(target ?: tr("跟随配置"), Modifier.weight(1f), maxLines = 2, overflow = TextOverflow.Ellipsis)
+                        if (target == selected) {
+                            Spacer(Modifier.width(16.dp))
+                            AppGlyphIcon(AppGlyphs.check, Modifier.size(24.dp).testTag("${tag}_selected"), tint = MaterialTheme.colorScheme.primary)
+                        }
+                    }
+                    if (index != visibleTargets.lastIndex) ExtensionRuleDivider()
                 }
             }
         }
@@ -560,7 +584,7 @@ internal fun ExtensionPresets(onDismiss: () -> Unit, onAdd: (List<String>) -> Un
                 })
                 Column(Modifier.weight(1f).verticalScroll(scroll).padding(horizontal = 16.dp)
                     .padding(top = 8.dp, bottom = 20.dp)) {
-                    Surface(shape = AppSuperellipseShape(24.dp), color = dashboardCardColor()) {
+                    Surface(shape = AppSuperellipseShape(26.dp), color = dashboardCardColor()) {
                     Column {
                     extensionPresets.forEachIndexed { index, (label, rules) ->
                         Row(Modifier.fillMaxWidth().selectable(index in selected, role = Role.Checkbox) {
@@ -575,12 +599,12 @@ internal fun ExtensionPresets(onDismiss: () -> Unit, onAdd: (List<String>) -> Un
                                         color = MaterialTheme.colorScheme.tertiary, maxLines = 1, overflow = TextOverflow.Ellipsis)
                                 }
                             }
-                            // 作者 long：原版仅选中行显示勾选标记，保留固定尾槽防止长规则随勾选跳宽。
-                            Box(Modifier.padding(start = 12.dp).size(24.dp)) {
-                                if (index in selected) AppGlyphIcon(AppGlyphs.check, Modifier.testTag("extension_preset_check_$index"), tint = MaterialTheme.colorScheme.primary)
+                            if (index in selected) {
+                                Spacer(Modifier.width(16.dp))
+                                AppGlyphIcon(AppGlyphs.check, Modifier.size(24.dp).testTag("extension_preset_check_$index"), tint = MaterialTheme.colorScheme.primary)
                             }
                         }
-                        if (index != extensionPresets.lastIndex) HorizontalDivider(Modifier.padding(start = 56.dp, end = 16.dp), color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = .35f))
+                        if (index != extensionPresets.lastIndex) HorizontalDivider(Modifier.padding(start = 56.dp, end = 16.dp), thickness = .75.dp, color = MaterialTheme.colorScheme.onSurface.copy(alpha = .14f))
                     }
                     }
                     }

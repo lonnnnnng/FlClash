@@ -209,6 +209,8 @@ internal fun ConnectionRow(
         header = {
             // 作者 long：Bridge 尚未提供单条连接的实时速率；头部只显示真实时间和网络，累计流量在正文明确标注。
             RecordHeader(startedAt) {
+                if (connection.failed) Text(tr("连接失败"), style = RecordStyle.caption, color = colors.error)
+                else if (connection.closed) Text(tr("已关闭"), style = RecordStyle.caption, color = colors.onSurfaceVariant)
                 if (metadata.network.isNotBlank()) {
                     Text(metadata.network.uppercase(Locale.ROOT), style = RecordStyle.caption.copy(fontWeight = FontWeight.SemiBold), color = colors.onSurfaceVariant)
                 }

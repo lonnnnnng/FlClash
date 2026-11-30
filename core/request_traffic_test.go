@@ -137,3 +137,71 @@ func TestRequestTrafficGivesUpOnAClosedRequestItCannotReport(t *testing.T) {
 		t.Fatal("a closed request outlived its retries")
 	}
 }
+
+// 作者 long：没有新增字节也必须收到终态，队列失败不能丢关闭，成功后不重复发送。
+func TestRequestTrafficReportsZeroByteCloseAndRetriesTerminal(t *testing.T) {
+	tracker := newPipeTracker(t)
+	watch := requestTrafficWatch{requests: map[string]*watchedRequest{}}
+	watch.add(tracker)
+	collectDelivered(&watch, func(string) bool { return true })
+	attempts := 0
+	if !watch.collect(func(string) bool { return false }, func(rows []RequestTraffic) bool {
+		attempts++
+		if len(rows) != 1 || !rows[0].Closed || rows[0].Upload != 0 || rows[0].Download != 0 {
+			t.Fatalf("missing zero-byte close: %+v", rows)
+		}
+		return false
+	}) {
+		t.Fatal("dropped close was not retried")
+	}
+	rows, watching := collectDelivered(&watch, func(string) bool { return false })
+	if watching || len(rows) != 1 || !rows[0].Closed || attempts != 1 {
+		t.Fatalf("terminal retry: %+v, watching %v", rows, watching)
+	}
+	rows, _ = collectDelivered(&watch, func(string) bool { return false })
+	if len(rows) != 0 {
+		t.Fatalf("duplicate close: %+v", rows)
+	}
+}
+
+func TestRequestTrafficChunksClosingBurstAndOnlyRetriesDroppedChunk(t *testing.T) {
+	watch := requestTrafficWatch{requests: map[string]*watchedRequest{}}
+	for range 300 {
+		watch.add(newPipeTracker(t))
+	}
+	collectDelivered(&watch, func(string) bool { return true })
+	accepted := map[string]bool{}
+	chunks := 0
+	watching := watch.collect(func(string) bool { return false }, func(rows []RequestTraffic) bool {
+		chunks++
+		if len(rows) > 256 {
+			t.Fatalf("bridge would truncate %d records", len(rows))
+		}
+		if chunks == 1 {
+			return false
+		}
+		for _, row := range rows {
+			if !row.Closed {
+				t.Fatal("missing terminal")
+			}
+			accepted[row.Id] = true
+		}
+		return true
+	})
+	if !watching || chunks != 2 || len(accepted) != 44 {
+		t.Fatalf("first burst: %d chunks, %d accepted", chunks, len(accepted))
+	}
+	rows, watching := collectDelivered(&watch, func(string) bool { return false })
+	if watching || len(rows) != 256 {
+		t.Fatalf("retry count=%d watching=%v", len(rows), watching)
+	}
+	for _, row := range rows {
+		if accepted[row.Id] || !row.Closed {
+			t.Fatal("resent accepted terminal or omitted close")
+		}
+		accepted[row.Id] = true
+	}
+	if len(accepted) != 300 {
+		t.Fatalf("lost closure: %d", len(accepted))
+	}
+}

@@ -289,7 +289,8 @@ class CoreBridge {
             }.orEmpty()
             CoreServiceCheck(target, status, number("delay", false).takeIf { it > 0L },
                 text("region").takeIf(String::isNotBlank), chains, number("checked-at"),
-                CoreRouteStamp(number("core-epoch"), number("route-version")), parseRouteHits(item.get("hits")))
+                CoreRouteStamp(number("core-epoch"), number("route-version")), parseRouteHits(item.get("hits")),
+                text("ip").takeIf(String::isNotBlank))
         }
         // 作者 long：遗漏或重复项不能当作整批成功，否则页面会把上一次结果保留下来冒充本次检测。
         require(results.map { it.target }.toSet() == requested.toSet() && results.size == requested.size) { "服务检测结果不完整" }
@@ -550,6 +551,36 @@ class CoreBridge {
 
     suspend fun getConnections(): List<CoreConnection> =
         parseConnectionsResponse(invoke("getConnections", JSONObject()).optJSONObject("result"))
+
+    suspend fun getRuntimeRules(position: CoreRulePosition): CoreRuntimeRulePage {
+        val offset = position.index / 64 * 64
+        val result = invoke("getRuntimeRules", JSONObject().put("scope", position.scope)
+            .put("generation", position.generation).put("offset", offset)).optJSONObject("result")
+        return parseRuntimeRulePage(result?.let { JsonParser.parseString(it.toString()).asJsonObject }, position, offset)
+    }
+
+    internal fun parseRuntimeRulePage(raw: JsonObject?, position: CoreRulePosition, offset: Int): CoreRuntimeRulePage {
+        requireNotNull(raw) { "核心未返回运行规则表" }
+        fun number(key: String): Long {
+            val value = raw.get(key)
+            require(value != null && value.isJsonPrimitive && value.asJsonPrimitive.isNumber)
+            return value.asBigDecimal.longValueExact().also { require(it >= 0L) }
+        }
+        val generation = number("generation")
+        val stale = raw.get("stale")?.let { it.isJsonPrimitive && it.asJsonPrimitive.isBoolean && it.asBoolean } == true
+        val scope = raw.get("scope")?.takeIf { it.isJsonPrimitive && it.asJsonPrimitive.isString }?.asString.orEmpty()
+        val total = number("total").also { require(it <= Int.MAX_VALUE) }.toInt()
+        val rows = raw.getAsJsonArray("rows")?.map { element ->
+            require(element.isJsonObject)
+            val item = element.asJsonObject
+            val index = item.get("index")?.asBigDecimal?.longValueExact()?.also { require(it in 0..Int.MAX_VALUE.toLong()) }?.toInt()
+                ?: error("核心规则序号无效")
+            CoreRuntimeRule(index, item.string("type"), item.string("payload"), item.string("target"))
+        }.orEmpty()
+        require(scope == position.scope && rows.size <= 64 && rows.all { it.index in offset until offset + 64 && it.index < total })
+        require(stale || generation == position.generation && rows.any { it.index == position.index })
+        return CoreRuntimeRulePage(generation, scope, total, rows, stale)
+    }
 
     suspend fun clearDnsCache(): Boolean =
         invoke("clearDnsCache", JSONObject()).optBoolean("result", false)
@@ -845,6 +876,11 @@ class CoreBridge {
         chains = payload.chains,
         rule = payload.rule,
         rulePayload = payload.rulePayload,
+        closed = payload.closed,
+        failed = payload.failed,
+        failureCategory = payload.failureCategory,
+        attemptedTarget = payload.attemptedTarget,
+        observation = payload.observation,
     )
 
     private fun parseConnectionJson(raw: JsonObject): CoreConnection {
@@ -877,8 +913,36 @@ class CoreBridge {
                 chains = raw.array("chains").stringList(),
                 rule = raw.string("rule"),
                 rulePayload = raw.string("rulePayload"),
+                closed = raw.get("closed")?.let { it.isJsonPrimitive && it.asJsonPrimitive.isBoolean && it.asBoolean } == true,
+                failed = raw.get("failed")?.let { it.isJsonPrimitive && it.asJsonPrimitive.isBoolean && it.asBoolean } == true,
+                failureCategory = raw.string("failure"),
+                attemptedTarget = raw.string("attemptedTarget"),
+                observation = parseRequestObservation(raw.objectValue("observation")),
             ),
         )
+    }
+
+    private fun parseRequestObservation(raw: JsonObject?): CoreRequestObservation? = raw?.let {
+        val rule = parseRulePosition(it.objectValue("rule"))
+        val dns = it.getAsJsonArray("dns")?.mapNotNull { element ->
+            if (!element.isJsonObject) return@mapNotNull null
+            val item = element.asJsonObject
+            CoreRequestDnsLookup(item.string("domain"), item.string("type"), item.string("initiator"),
+                item.string("status"), item.bool("cached"), item.array("addresses").stringList())
+        }.orEmpty()
+        val omitted = it.get("dnsOmitted")?.takeIf { node -> node.isJsonPrimitive && node.asJsonPrimitive.isNumber }
+            ?.asInt?.coerceAtLeast(0) ?: 0
+        CoreRequestObservation(rule, dns, omitted)
+    }
+
+    private fun parseRulePosition(raw: JsonObject?): CoreRulePosition? {
+        raw ?: return null
+        val generation = runCatching { raw.get("generation")!!.asBigDecimal.longValueExact() }.getOrNull()
+            ?.takeIf { it >= 0L } ?: return null
+        val index = runCatching { raw.get("index")!!.asBigDecimal.intValueExact() }.getOrNull()
+            ?.takeIf { it >= 0 } ?: return null
+        val scope = raw.get("scope")?.takeIf { it.isJsonPrimitive && it.asJsonPrimitive.isString }?.asString ?: return null
+        return CoreRulePosition(generation, scope, index)
     }
 
     /**
@@ -938,6 +1002,7 @@ class CoreBridge {
                                         id = item.string("id"),
                                         upload = item.long("upload").coerceAtLeast(0L),
                                         download = item.long("download").coerceAtLeast(0L),
+                                        closed = item.get("closed")?.let { it.isJsonPrimitive && it.asJsonPrimitive.isBoolean && it.asBoolean } == true,
                                     ),
                                 )
                             }
@@ -1091,6 +1156,7 @@ data class CoreTrafficUpdate(
     val id: String,
     val upload: Long,
     val download: Long,
+    val closed: Boolean = false,
 )
 
 private val DNS_DIAGNOSTIC_CATEGORIES = setOf("node-dns", "no-host", "dns-all-failed", "ip-not-found", "no-ip",
@@ -1205,6 +1271,11 @@ data class CoreConnection(
     val chains: List<String>,
     val rule: String,
     val rulePayload: String,
+    val closed: Boolean = false,
+    val failed: Boolean = false,
+    val failureCategory: String = "",
+    val attemptedTarget: String = "",
+    val observation: CoreRequestObservation? = null,
 )
 
 data class CoreConnectionPayload(
@@ -1216,6 +1287,22 @@ data class CoreConnectionPayload(
     val chains: List<String>,
     val rule: String,
     val rulePayload: String,
+    val closed: Boolean = false,
+    val failed: Boolean = false,
+    val failureCategory: String = "",
+    val attemptedTarget: String = "",
+    val observation: CoreRequestObservation? = null,
+)
+
+data class CoreRulePosition(val generation: Long, val scope: String, val index: Int)
+data class CoreRequestDnsLookup(
+    val domain: String, val type: String, val initiator: String, val status: String,
+    val cached: Boolean, val addresses: List<String>,
+)
+data class CoreRequestObservation(val rule: CoreRulePosition?, val dns: List<CoreRequestDnsLookup>, val dnsOmitted: Int)
+data class CoreRuntimeRule(val index: Int, val type: String, val payload: String, val target: String)
+data class CoreRuntimeRulePage(
+    val generation: Long, val scope: String, val total: Int, val rows: List<CoreRuntimeRule>, val stale: Boolean,
 )
 
 data class CoreConnectionMetadata(

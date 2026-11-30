@@ -405,6 +405,9 @@ interface CoreRuntimeBridge {
 
     suspend fun getConnections(): List<CoreConnection>
 
+    suspend fun getRuntimeRules(position: com.lonnnnnng.flclash.core.CoreRulePosition): com.lonnnnnng.flclash.core.CoreRuntimeRulePage =
+        error("核心未提供运行规则表")
+
     suspend fun clearDnsCache(): Boolean
 
     fun startEventListener()
@@ -498,6 +501,7 @@ class NativeCoreRuntimeBridge(
     override suspend fun getConnectionCount(): Int = coreBridge.getConnectionCount()
 
     override suspend fun getConnections(): List<CoreConnection> = coreBridge.getConnections()
+    override suspend fun getRuntimeRules(position: com.lonnnnnng.flclash.core.CoreRulePosition) = coreBridge.getRuntimeRules(position)
 
     override suspend fun clearDnsCache(): Boolean = coreBridge.clearDnsCache()
 

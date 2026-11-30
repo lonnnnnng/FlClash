@@ -24,6 +24,7 @@ data class CoreServiceCheck(
     val checkedAt: Long,
     val stamp: CoreRouteStamp,
     val hits: List<CoreRouteHit> = emptyList(),
+    val ip: String? = null,
 )
 
 /** 作者 long：完整命中信息才可核验；缺失出口的失败记录不能成为可复用证据。 */

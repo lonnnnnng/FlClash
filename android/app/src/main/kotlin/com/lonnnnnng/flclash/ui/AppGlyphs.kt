@@ -418,10 +418,17 @@ internal object AppGlyphs {
     ), role = GlyphRole.line),
   )) }
 
-    val qrCode by lazy { AppGlyph(listOf(
-    GlyphBox(3f, 3f, 10.2f, 10.2f, 2.2f),
-    GlyphBox(13.8f, 3f, 21f, 10.2f, 2.2f),
-    GlyphBox(3f, 13.8f, 10.2f, 21f, 2.2f),
+    val qrCode by lazy {
+    // 作者 long：三个定位框尺寸相同，首次菜单只计算一次连续圆角；复制后平移，避免共享可变Path互相移动。
+    val finder = GlyphBox(0f, 0f, 7.2f, 7.2f, 2.2f)
+    fun finderAt(x: Float, y: Float) = finder.copy(path = androidx.compose.ui.graphics.Path().apply {
+        addPath(finder.path)
+        translate(androidx.compose.ui.geometry.Offset(x, y))
+    })
+    AppGlyph(listOf(
+    finderAt(3f, 3f),
+    finderAt(13.8f, 3f),
+    finderAt(3f, 13.8f),
     GlyphPath(
       "M6.1 5.5H7.1A0.6 0.6 0 0 1 7.7 6.1V7.1A0.6 0.6 0 0 1 7.1 7.7H6.1A0.6 0.6 0 0 1 5.5 7.1V6.1A0.6 0.6 0 0 1 6.1 5.5Z",
       role = GlyphRole.detail,

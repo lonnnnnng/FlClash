@@ -14,6 +14,45 @@ import kotlinx.coroutines.yield
 import com.google.gson.JsonParser
 
 class CoreBridgeParsingTest {
+    @Test fun failedRequestsCarryRulePositionAndCallerDnsWithoutRawErrorText() {
+        val raw = """{"method":"message","arguments":[{"type":"request","data":{
+            "id":"fixture","upload":0,"download":0,"start":"2026-11-30T00:00:00Z",
+            "metadata":{"network":"tcp","host":"fixture.test","destinationPort":"443"},
+            "rule":"DOMAIN-SUFFIX","rulePayload":"fixture.test","attemptedTarget":"Proxy-A",
+            "failure":"timeout","closed":true,"failed":true,
+            "observation":{"rule":{"generation":9,"scope":"","index":2},"dns":[
+                {"domain":"fixture.test","type":"A","initiator":"direct","status":"NOERROR","cached":false,"addresses":["192.0.2.2"]}],
+                "dnsOmitted":1}
+        }}]}"""
+        val event = CoreBridge().parseEvents(raw.toByteArray()).single() as CoreEvent.Request
+        val request = event.connection
+        assertTrue(request.failed); assertTrue(request.closed)
+        assertEquals("timeout", request.failureCategory); assertEquals("Proxy-A", request.attemptedTarget)
+        assertEquals(CoreRulePosition(9, "", 2), request.observation?.rule)
+        assertEquals(listOf("192.0.2.2"), request.observation?.dns?.single()?.addresses)
+        assertEquals(1, request.observation?.dnsOmitted)
+        assertFalse(request.toString().contains("raw error"))
+    }
+
+    @Test fun runtimeRulePagesRejectInvalidOrChangedGenerationAndKeepZeroBasedIndex() {
+        val bridge = CoreBridge()
+        val position = CoreRulePosition(9, "", 65)
+        val page = bridge.parseRuntimeRulePage(JsonParser.parseString(
+            """{"generation":9,"scope":"","total":70,"stale":false,"rows":[{"index":65,"type":"DOMAIN","payload":"fixture","target":"Proxy"}]}""",
+        ).asJsonObject, position, 64)
+        assertEquals(9L, page.generation); assertEquals(65, page.rows.single().index)
+        assertEquals("Proxy", page.rows.single().target); assertFalse(page.stale)
+        val stale = bridge.parseRuntimeRulePage(JsonParser.parseString(
+            """{"generation":10,"scope":"","total":0,"stale":true,"rows":[]}""",
+        ).asJsonObject, position, 64)
+        assertTrue(stale.stale)
+        assertTrue(runCatching {
+            bridge.parseRuntimeRulePage(JsonParser.parseString(
+                """{"generation":9,"scope":"","total":70,"stale":false,"rows":[{"index":64,"type":"DOMAIN","payload":"","target":"Proxy"}]}""",
+            ).asJsonObject, position, 64)
+        }.isFailure)
+    }
+
     @Test fun dnsDiagnosticCategoriesKeepOnlyAllowlistedValuesAndCountAddressesSeparately() {
         val raw = """{"method":"message","arguments":[{"type":"dns","data":{"domain":"fixture.test","type":"A","answers":["alias.test"],"errorCategories":["deadline","private-secret","dns-all-failed","deadline"],"addressAnswers":-1}}]}"""
         val event = CoreBridge().parseEvents(raw.toByteArray()).single() as CoreEvent.Dns
@@ -146,11 +185,12 @@ class CoreBridgeParsingTest {
 
     @Test fun serviceChecksPreserveStatusRouteAndRequestedOrder() {
         val rows = ServiceStatus.entries.map { status ->
-            """{"name":"google","status":"${status.wire}","region":"US","delay":12,"chains":["DIRECT"],"checked-at":100,"core-epoch":2,"route-version":3}"""
+            """{"name":"google","status":"${status.wire}","region":"US","ip":"2001:4860:4860::8888","delay":12,"chains":["DIRECT"],"checked-at":100,"core-epoch":2,"route-version":3}"""
         }
         rows.zip(ServiceStatus.entries).forEach { (row, status) ->
             val parsed = CoreBridge().parseServiceChecks(JsonParser.parseString("[$row]").asJsonArray, listOf(ServiceTarget.GOOGLE)).single()
             assertEquals(status, parsed.status)
+            assertEquals("2001:4860:4860::8888", parsed.ip)
             assertEquals(CoreRouteStamp(2, 3), parsed.stamp)
             assertEquals(12L, parsed.delayMillis)
             assertEquals(listOf("DIRECT"), parsed.chains)
@@ -497,6 +537,13 @@ class CoreBridgeParsingTest {
         assertEquals("redir-host", request.metadata.dnsMode)
         val traffic = (events[1] as CoreEvent.RequestTraffic).updates.single()
         assertEquals(CoreTrafficUpdate("request-1", 40, 80), traffic)
+    }
+
+    @Test fun trafficCloseFlagRequiresBooleanAndMissingFlagStaysUnknown() {
+        for ((wire, expected) in listOf("true" to true, "false" to false, "null" to false, "\"true\"" to false, "1" to false)) {
+            val events = bridge.parseEvents("""{"method":"message","arguments":[{"type":"requestTraffic","data":[{"id":"x","upload":0,"download":0,"closed":$wire}]}]}""".toByteArray())
+            assertEquals(expected, (events.single() as CoreEvent.RequestTraffic).updates.single().closed)
+        }
     }
 
     @Test

@@ -36,3 +36,19 @@ Flutter `UpdateParams` 将 `test-url`、`delay-test-timeout`、`skip-cert-verify
 Redmi Note 8 Pro 上用工作区 `1.yaml` 的原字节建立临时本地 Profile，关闭 VPN，仅向设备 loopback HTTP 探测器发 HEAD：核心收到新 `test-url` 后使用新地址；500ms期限下探测超时，运行时改到2000ms后同一探测成功；两次更新都保持相同核心运行会话。最终设置与实核合并 instrumentation 5/5，Service/App JVM 230/630；Go全量/race、Debug/AndroidTest构建和Lint通过。结束时恢复常规/VPN设置与原Profile，临时Profile及设备输入删除，正式Profile行/正文不变，KClash包未留在手机；Flutter 0.9.3包未修改。
 
 该回环测试证明运行态目标和期限生效，不代表公网节点延迟差异已归因。历史2733ms/3969ms仍缺同设备、同节点、同 URL 的A/B/A；冷进程恢复与活动核心故障注入仍需单独验收。完整证据见 [`general-settings-core-overrides-redmi-20261125.json`](acceptance/general-settings-core-overrides-redmi-20261125.json)。
+
+## POCO 单独 A/B/A（2026-11-29）
+
+本组用授权原 `1.yaml`、固定第3个 VMess 叶节点，真实完整隔离 Flutter → Kotlin → Flutter 串行新测，各5次；两套核心不并行。URL 为 `https://www.gstatic.com/generate_204`，8000ms，源 `unified-delay=true`，无 Proxy Provider。Flutter UI 无核心覆写；Kotlin另读回实际暂存配置。两端均未启动 VPN/监听，Flutter为SAFE_MODE。原版 `com.follow.clash` 未操作。
+
+| 段 | 原始结果 ms | 成功样本中位数 | 失败 |
+| --- | --- | --- | --- |
+| Flutter A1 | 353、366、409、411、1229 | 409 | 0/5 |
+| Kotlin B | 309、-2、1690、306、367 | 338 | 1/5 |
+| Flutter A2 | 307、409、365、500、307 | 365 | 0/5 |
+
+没有复现 Kotlin 稳定偏高；两侧成功样本均有波动。B 的 `-2` 是核心明确的失败，未被剔除或重试覆盖；成功中位数不是包含失败的总成绩。这次样本不解释旧2733/3969ms，也不证明全部协议、Provider、VPN运行态相等。Flutter是固定旧完整参考0.9.3/code2026110401，不能冒充最新上游；统一延迟只有源和UI证据，未直接回读Flutter运行flag。
+
+A端每次确认加载空值再读取终态；预备测量不计。B端真实Runtime/Bridge，排除一次暖身，末尾核空库、原偏好与STOPPED。POCO默认Network161在已留快照中一致；UI读取开销不当核心延迟。首轮采样脚本误要求加载控件可点击而失败，已修驱动并保留失败目录；测试辅助函数漏import、错误cwd两构建失败均留档，修正后构建/Lint及具名实核1/1通过。
+
+隔离参考临时配置已通过UI删除；两个YAML设备副本和临时XML核对后删除，原文件SHA/mtime保持。Motion双包已在后续服务／诊断组收尾核验卸载，未发版。详见[原始摘要](acceptance/latency-aba-poco-20261129.json)。

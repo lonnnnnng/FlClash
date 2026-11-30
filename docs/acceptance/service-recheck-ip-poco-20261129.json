@@ -1,0 +1,172 @@
+{
+  "date": "2026-11-29",
+  "device": {
+    "model": "POCO F2 Pro",
+    "serial": "31936bb6",
+    "api": 36
+  },
+  "head": "0b36726349b1747311028dc393c092572e0ea2a2",
+  "coreGitlink": "a21457eee86c81e891f2cd25419971833efa66d2",
+  "flutterReference": "deba70d80d2af509171f9c6465de9d14719f0399",
+  "jvm": {
+    "app": {
+      "tests": 641,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "core": {
+      "tests": 40,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "service": {
+      "tests": 234,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  },
+  "build": {
+    "motionAndTest": true,
+    "releaseR8": true,
+    "log": "/Users/long/Documents/CodexProjects/clash-kotlin/acceptance-artifacts/request-close-poco-20261129/build4.log",
+    "lint": {
+      "release": {
+        "Hint": 1,
+        "Warning": 11
+      },
+      "motionBenchmark": {
+        "Hint": 1,
+        "Warning": 12
+      }
+    },
+    "lintFinalLog": "/Users/long/Documents/CodexProjects/clash-kotlin/acceptance-artifacts/request-close-poco-20261129/lint-final.log",
+    "releaseDex": {
+      "apk": "android/app/build/outputs/apk/release/app-release-unsigned.apk",
+      "registrars": [
+        {
+          "class": "com.google.mlkit.common.internal.CommonComponentRegistrar",
+          "publicNoArgConstructor": true,
+          "concrete": true
+        },
+        {
+          "class": "com.google.mlkit.vision.barcode.internal.BarcodeRegistrar",
+          "publicNoArgConstructor": true,
+          "concrete": true
+        },
+        {
+          "class": "com.google.mlkit.vision.common.internal.VisionCommonRegistrar",
+          "publicNoArgConstructor": true,
+          "concrete": true
+        }
+      ],
+      "errors": [],
+      "passed": true
+    },
+    "releaseSha256": "3565425f1c2bff7f99a352ece5edf3202157a8076c087fb63d4120379bdc1471"
+  },
+  "installedApks": [
+    {
+      "package": "com.lonnnnnng.flclash.motion",
+      "sha256": "9dee390fd6c1ce795f497a5a98ba1fd22ab86b66a79c8093ba7ecbda5da4384f"
+    },
+    {
+      "package": "com.lonnnnnng.flclash.motion.test",
+      "sha256": "4f3df486b82e967bdd4ad59deb71ac174baed8ef32b3ddb18f0cbee046c47e7f"
+    }
+  ],
+  "go": {
+    "fullRacePassed": true,
+    "command": "go test -race ./... -skip '^TestFilterPresetsMatchTheirNamesOnly$' -count=1",
+    "excludedReason": "existing test depends on Flutter lib/models/config.dart absent from Kotlin branch",
+    "log": "/Users/long/Documents/CodexProjects/clash-kotlin/acceptance-artifacts/request-close-poco-20261129/go-all-race.log",
+    "targetedRacePassed": true
+  },
+  "cleanup": {
+    "items": [
+      {
+        "package": "com.lonnnnnng.flclash.motion.test",
+        "sha256": "4f3df486b82e967bdd4ad59deb71ac174baed8ef32b3ddb18f0cbee046c47e7f",
+        "removed": true
+      },
+      {
+        "package": "com.lonnnnnng.flclash.motion",
+        "sha256": "9dee390fd6c1ce795f497a5a98ba1fd22ab86b66a79c8093ba7ecbda5da4384f",
+        "removed": true
+      }
+    ],
+    "settingsUnchanged": true,
+    "originalYamlUnchanged": true,
+    "referenceInstallsUnchanged": true,
+    "noOwnTestPackageRemains": true
+  },
+  "committed": false,
+  "pushed": false,
+  "released": false,
+  "publicVersion": "0.1.25",
+  "sourceFingerprint": "/Users/long/Documents/CodexProjects/clash-kotlin/acceptance-artifacts/request-close-poco-20261129/source-final.json",
+  "id": "service-recheck-ip-poco-20261129",
+  "status": "DONE-VERIFIED-SCOPED",
+  "uiTests": [
+    {
+      "class": "com.lonnnnnng.flclash.ui.DashboardInstrumentedTest",
+      "test": "serviceOwnIpKeepsTerminalWhileRecheckingAndQualityUsesThatAddress",
+      "code": 0
+    },
+    {
+      "class": "com.lonnnnnng.flclash.ui.DashboardInstrumentedTest",
+      "test": "serviceExitHandlesLoadingFailureQualityRetryHideAndReturn",
+      "code": 0
+    }
+  ],
+  "images": {
+    "service_own_ip_dark": {
+      "count": 5,
+      "bytes": 159538,
+      "sha256": "22dd0fccc50b08c38d898bf63aaf60197ebd2e7e5ee6a080e362ef1bec0f11e5",
+      "width": 1080,
+      "height": 2400
+    },
+    "service_own_ip_light": {
+      "count": 5,
+      "bytes": 162151,
+      "sha256": "d9c8e0aa16ddc6f401fd5477dbcb8a13968f205d44ff96ca570f8bb5aa6f0ea8",
+      "width": 1080,
+      "height": 2400
+    }
+  },
+  "live": {
+    "testPassed": true,
+    "results": [
+      {
+        "target": "claude",
+        "status": "unsupported-region",
+        "hasServiceIp": true,
+        "ipSha256": "9a5e7842aa02c36cce3be784fdc3ca32a3d68bb783e65ea58a66b8246562337a",
+        "region": "CN",
+        "checkedAt": 1795959689455
+      },
+      {
+        "target": "chatgpt",
+        "status": "timeout",
+        "hasServiceIp": false,
+        "checkedAt": 1795959722812
+      }
+    ],
+    "mode": "STOPPED DIRECT, empty profile store",
+    "apkManifest": "/Users/long/Documents/CodexProjects/clash-kotlin/acceptance-artifacts/service-recheck-poco-20261129/installed.json",
+    "chatgptServiceIpVerified": false
+  },
+  "limits": [
+    "short confirmation before first non-timeout failure not ported",
+    "bootstrap stale resume candidate not reproduced",
+    "direct live Claude only; ChatGPT timeout retained; no all-services/proxy-mode success claim"
+  ],
+  "failures": [
+    "first JVM expected total missed second visible service retry",
+    "first device theme loop retained hidden-IP state; test cleanup corrected",
+    "shared final lint crashed on transient generated Hilt file; build and serial lint rerun passed"
+  ]
+}

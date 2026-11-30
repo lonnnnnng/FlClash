@@ -1,0 +1,170 @@
+{
+  "id": "request-boundaries-redmi-20261130",
+  "date": "2026-11-30",
+  "status": "DONE-VERIFIED-SCOPED",
+  "source": {
+    "head": "0b36726349b1747311028dc393c092572e0ea2a2",
+    "coreHead": "a21457eee86c81e891f2cd25419971833efa66d2",
+    "dirtyWorkingTree": true,
+    "changesThisSlice": "Acceptance tests and documentation only; existing product changes retained",
+    "testSourceSha256": {
+      "android/tests/instrumented/VpnDnsRuntimeLiveTest.kt": "dcd442bb1f6297ce0fbb3a1175c0bdf2a9807a68caec4e5f5369277784c1e5c9",
+      "core/Clash.Meta/dns/patch_test.go": "ce531d5bf137a6fd0f061903d51539c1e631f2ee6f961bc0739ba048429dc4c2",
+      "core/Clash.Meta/tunnel/request_observation_test.go": "fd0d82fd04077247dbb9e01b1693f6cc5cf43be92f33dd9ca60ec26f6360b839",
+      "core/Clash.Meta/tunnel/request_observation_reload_live_test.go": "42edb04d3d3683f2d6c68f714d1e5d7db1b420ddef5dd7fd5f493887c47da66c"
+    }
+  },
+  "device": {
+    "model": "Redmi Note 8 Pro",
+    "serial": "wsvwypiz7xwslvl7",
+    "api": 36,
+    "selection": "User explicitly switched this round from occupied POCO to Redmi"
+  },
+  "vpnDns": {
+    "passed": 1,
+    "failedInFinalRun": 0,
+    "method": "VpnDnsRuntimeLiveTest#authorizedLocalFileProfileAnswersDnsOnBoundVpnNetwork",
+    "package": "com.lonnnnnng.flclash.motion",
+    "config": "SHA-verified byte copy of authorized workspace 1.yaml; original unchanged",
+    "runtimeOverrides": "Global DNS temporarily uses redir-host and test-owned loopback resolver; settings and raw preference snapshot restored; rule target groups temporarily DIRECT",
+    "path": "VPN-bound UDP socket -> 198.18.0.2:53 -> real TUN/core DNS -> test-owned UDP responder on 127.0.0.1 -> UDP A response",
+    "assertions": [
+      "Real VPN Network appeared and disappeared after stop",
+      "UDP response QR/opcode/truncation/rcode, transaction ID, target question, A/IN and actual 127.0.0.1 answer checked",
+      "Vpn Network.getAllByName returned 127.0.0.1; this query may reuse the preceding DNS cache",
+      "Responder saw one target query and returned one A response",
+      "Global DNS preferences and VPN enabled preference restored; empty profile database and no staged config"
+    ],
+    "responderQueries": 1,
+    "responderAResponses": 1,
+    "otherQueriesAnsweredNxDomain": 19,
+    "upstreamScope": "Only test-owned loopback DNS; no public DNS server was tested",
+    "wholeDevicePublicTrafficAudit": false,
+    "vpnConsent": "Granted via foreground Activity.startActivityForResult and Android VPN confirmation; initially false; true during final run; newly installed isolated packages removed after testing",
+    "log": {
+      "path": "../../../acceptance-artifacts/request-failure-rule-dns-poco-20261130/redmi-vpn-dns-strict.log",
+      "sha256": "ee31b8768bd8772546c016e9cafe6a3c4da220e0fe2e6398d7c09f1e785fbab2"
+    },
+    "postflight": {
+      "path": "../../../acceptance-artifacts/request-failure-rule-dns-poco-20261130/redmi-vpn-dns-postflight.log",
+      "sha256": "9502263f3ce1dca7a10fef64f226a2957735b1346478d7396d99637b5fe4cd03"
+    }
+  },
+  "coreRace": {
+    "passed": true,
+    "uniqueMethods": 5,
+    "repetitionsPerMethod": 3,
+    "passedExecutions": 15,
+    "packages": [
+      "github.com/metacubex/mihomo/dns",
+      "github.com/metacubex/mihomo/tunnel"
+    ],
+    "methods": [
+      "TestConcurrentRequestObserversEachReceiveSharedDNSResult",
+      "TestRequestObserverDistinguishesResolverCacheHit",
+      "TestNestedRematchChainCapturesTheFinalScopedRulePosition",
+      "TestRematchCycleCapturesTheRuleThatClosesTheCycle",
+      "TestRealNestedRematchConnectionSurvivesRuleReload"
+    ],
+    "command": "GOTOOLCHAIN=local GOPROXY=off GOSUMDB=off go test -race -v -count=3 ./dns ./tunnel -run '^Test(ConcurrentRequestObserversEachReceiveSharedDNSResult|RequestObserverDistinguishesResolverCacheHit|NestedRematchChainCapturesTheFinalScopedRulePosition|RematchCycleCapturesTheRuleThatClosesTheCycle|RealNestedRematchConnectionSurvivesRuleReload)$'",
+    "log": {
+      "path": "../../../acceptance-artifacts/request-failure-rule-dns-poco-20261130/request-boundaries-repeat3.log",
+      "sha256": "a91ea138bbf1d4c1f12a70e54b5aab152ff78f1373873f2b1bb15cb342d002c8"
+    }
+  },
+  "singleflight": {
+    "verified": "One uncached upstream QueryRecord uses the first caller initiator; two concurrent callers each receive their own initiator/result. Waiter registration synchronized after DoChan without a fixed sleep.",
+    "uniqueRequestIdAttribution": "NOT REPRESENTED by current protocol; no request/exchange ID. First initiator is a category, not a unique request owner.",
+    "productionBehaviorChanged": false
+  },
+  "rematchAndReload": {
+    "verified": [
+      "Production two-layer Selector unwrap, two real Rematch adapters, and REMATCH-NAME rules reach scope-b index 1",
+      "Rule-page generation matches the actual final scoped rule",
+      "Old loopback TCP connection exchanges bytes before/after real UpdateRules and remains the same live tracker with original observation/chain",
+      "Removing the old scope yields stale with no rows for the old position",
+      "New TCP connection uses newer generation, top-level rule and after-route outbound",
+      "Cycle stopping location covered separately with metadata adapter fixture and production matcher"
+    ],
+    "host": "macOS native Go race integration, not Android UI/full profile apply",
+    "connectionTransport": "Real loopback TCP inbound and outbound sockets; production Direct adapter",
+    "history": "Only final rule position is retained; not a complete intermediate Rematch path"
+  },
+  "build": {
+    "motionApp": "Unchanged APK reused",
+    "androidTest": "Final sources compiled successfully",
+    "log": {
+      "path": "../../../acceptance-artifacts/request-failure-rule-dns-poco-20261130/redmi-vpn-dns-build-strict.log",
+      "sha256": "534d8a003e3f029e32507da7d4fc8665e9c76fdf2a4abdc1889bb653d8239796"
+    },
+    "apkGate": {
+      "path": "../../../acceptance-artifacts/request-failure-rule-dns-poco-20261130/redmi-final-apk-gate.json",
+      "sha256": "0e0fde60acb179c96256661d7bbde0979d05b98d9f184885535a27b84e7df48e"
+    },
+    "apks": {
+      "com.lonnnnnng.flclash.motion": {
+        "sha256": "5467250834b0b399ca1ead78ddc9a31063c9deefb04e97484efcd26c3af3eeba",
+        "installedMatchesBuild": true
+      },
+      "com.lonnnnnng.flclash.motion.test": {
+        "sha256": "33144cb98061bd05c7c77af74f784c9f41a8be9c40d27e34c1e5f15dd673d36f",
+        "installedMatchesBuild": true
+      }
+    },
+    "releaseR8": false,
+    "fullLint": false
+  },
+  "cleanup": {
+    "device": "Redmi Note 8 Pro",
+    "serial": "wsvwypiz7xwslvl7",
+    "isolatedAppAndTestUninstalled": true,
+    "originalFlutterPackageMetadataUnchangedDuringCleanup": true,
+    "vpnProvider": [
+      "4: VpnNetworkProvider:0"
+    ],
+    "tun0Present": false,
+    "isolatedServicesRunning": false,
+    "temporaryInputPresent": false,
+    "sourceSha256": "7536dd03c962ad47a076feea860c3a573f338024e60c2853685d91b18aeee8d7",
+    "sourceSize": 34220,
+    "ownDeviceScreenshotsRemoved": true,
+    "pocoPackagesRetained": true
+  },
+  "cleanupEvidence": {
+    "path": "../../../acceptance-artifacts/request-failure-rule-dns-poco-20261130/redmi-vpn-dns-cleanup.json",
+    "sha256": "848f34dfafcbe7ac24ce82686a27aeb574f9b857f1d3d740fca5f53ab50cbd20"
+  },
+  "failuresAndCorrections": [
+    "Test-only import cycle tunnel -> outbound -> dns -> tunnel: real adapter integration moved to external tunnel_test package.",
+    "Initial artificial TCP test had not set tunnel RUNNING; corrected, then replaced with the stronger real adapter/socket integration.",
+    "Android test compiler missing Flow.first import/suspend cleanup and wrong Activity package corrected.",
+    "Global DNS does not support enable override: rejected before core launch; removed test override and protected responder cleanup.",
+    "POCO and initial Redmi attempts waited 90 seconds without VPN authorization: plain context.startActivity lacked Activity result relationship. Foreground startActivityForResult succeeded. Do not attribute this failure solely to occupied POCO.",
+    "An invalid Selector test constructed no member provider and panicked; using real CompatibleProvider with disabled health checks matches the production construction path.",
+    "Final strict UDP validation replaces header-only acceptance; final result kept separate from earlier pass."
+  ],
+  "failedAttemptEvidence": [
+    {
+      "path": "../../../acceptance-artifacts/request-failure-rule-dns-poco-20261130/vpn-dns-route-live.log",
+      "sha256": "8482a5d93fe7174366baa6a8cd541d26b17e46683f69c091f62911ae6e468b38"
+    },
+    {
+      "path": "../../../acceptance-artifacts/request-failure-rule-dns-poco-20261130/redmi-vpn-dns-live.log",
+      "sha256": "35c968e0bdb9f5105892e489130308415e2594c96bc132bed83b0d022eecf4f9"
+    },
+    {
+      "path": "../../../acceptance-artifacts/request-failure-rule-dns-poco-20261130/real-rematch-reload-race.log",
+      "sha256": "ebfc253ee0045340317c87f1967138eb876d426fe4ceea5e0c04f5a7704b4a5d"
+    }
+  ],
+  "limits": [
+    "No public DNS upstream, DNS leakage audit, independent ordinary-UID default VPN DNS, TCP/53, IPv6 or cross-network/OEM coverage in this slice.",
+    "The bound system resolver query may use the preceding cache; responder count is not presented as two independent upstream exchanges.",
+    "Full Android profile apply/TUN rebuild with live old connection and UI details was not exercised; hot rule replacement verified via production Go UpdateRules.",
+    "Shared upstream has multiple consumers; no unique request-ID attribution or full intermediate Rematch history is implemented.",
+    "Original config contains proxy IP endpoints/health checks; loopback resolver scope does not prove all device/background traffic stayed local."
+  ],
+  "committed": false,
+  "pushed": false,
+  "released": false
+}

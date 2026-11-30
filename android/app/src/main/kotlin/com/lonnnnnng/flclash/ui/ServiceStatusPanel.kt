@@ -48,6 +48,7 @@ internal fun DashboardServiceStatusCard(
     onCloseQuality: () -> Unit = {},
     onRefreshQuality: () -> Unit = {},
     onReorder: (List<ServiceTarget>) -> Unit = {},
+    onOpenServiceQuality: (ServiceTarget) -> Unit = {},
 ) {
     var detail by rememberSaveable { mutableStateOf(false) }
     var manage by rememberSaveable { mutableStateOf(false) }
@@ -55,7 +56,7 @@ internal fun DashboardServiceStatusCard(
     val detailScroll = rememberScrollState()
     val qualityScroll = rememberScrollState()
     var managementAtTop by remember { mutableStateOf(true) }
-    val quality = state.qualityNode?.let { state.exits[it] }
+    val quality = state.qualityTarget?.let { state.serviceExits[it] } ?: state.qualityNode?.let { state.exits[it] }
     var lastQuality by remember { mutableStateOf<OutboundIpUiState?>(null) }
     val qualitySnapshot = quality ?: lastQuality
     // 作者 long：关闭质量详情会立即清空选择，离场绘制仍需要最后正文；不能把正在淡出的质量页换成服务列表。
@@ -117,7 +118,7 @@ internal fun DashboardServiceStatusCard(
                     onContentAtTopChanged = { managementAtTop = it })
             } else {
                 Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                    TextButton(onClick = { onCheck(state.settings.enabled) }, enabled = state.entries.values.none { it.loading }, modifier = Modifier.testTag("service_check_all")) { Text(tr("检测全部")) }
+                    TextButton(onClick = { onCheck(state.settings.enabled) }, enabled = state.entries.values.none { it.loading || it.refreshing }, modifier = Modifier.testTag("service_check_all")) { Text(tr("检测全部")) }
                     TextButton(onClick = { manage = true }, modifier = Modifier.testTag("service_manage")) { Text(tr("管理服务")) }
                 }
                 state.settings.enabled.forEach { target ->
@@ -129,7 +130,8 @@ internal fun DashboardServiceStatusCard(
                             ServiceResultText(entry, "service_result_${target.id}")
                             entry.result?.let { result ->
                                 val node = result.chains.firstOrNull()
-                                val exit = node?.let { state.exits[it] }
+                                val serviceExit = state.serviceExits[target]
+                                val exit = serviceExit ?: node?.let { state.exits[it] }
                                 val country = exit?.info?.countryCode ?: result.region
                                 val value = when {
                                     exit?.info != null -> if (hiddenIp) "*****" else exit.info.ip
@@ -138,12 +140,12 @@ internal fun DashboardServiceStatusCard(
                                 }
                                 Text(listOfNotNull(country, value).joinToString(" · "),
                                     modifier = Modifier.testTag("service_exit_${target.id}").then(if (exit?.info != null)
-                                        Modifier.clickable { onOpenQuality(checkNotNull(node)) } else Modifier),
+                                        Modifier.clickable { if (serviceExit != null) onOpenServiceQuality(target) else onOpenQuality(checkNotNull(node)) } else Modifier),
                                     style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                                 if (exit?.error != null) TextButton(onClick = { onRefreshExit(checkNotNull(node)) }, modifier = Modifier.testTag("service_exit_retry_${target.id}")) { Text(tr("出口 IP 查询失败，重试")) }
                             }
                         }
-                        TextButton(onClick = { onCheck(listOf(target)) }, enabled = !entry.loading, modifier = Modifier.testTag("service_check_${target.id}")) { Text(if (entry.loading) tr("检测中…") else tr("检测")) }
+                        TextButton(onClick = { onCheck(listOf(target)) }, enabled = !entry.loading && !entry.refreshing, modifier = Modifier.testTag("service_check_${target.id}")) { Text(if (entry.loading || entry.refreshing) tr("检测中…") else tr("检测")) }
                     }
                 }
             }

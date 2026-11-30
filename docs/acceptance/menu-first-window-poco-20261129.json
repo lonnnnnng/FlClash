@@ -1,0 +1,1729 @@
+{
+  "id": "KUI-VIS-110",
+  "date": "2026-11-29",
+  "device": {
+    "serial": "31936bb6",
+    "model": "POCO F2 Pro",
+    "api": 36
+  },
+  "artifactRoot": "/Users/long/Documents/CodexProjects/clash-kotlin/acceptance-artifacts/menu-first-window-poco-20261129",
+  "build": {
+    "jvm": {
+      "tests": 634,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "lint": {
+      "motionBenchmark": {
+        "Error": 0,
+        "Warning": 12,
+        "Hint": 1
+      },
+      "release": {
+        "Error": 0,
+        "Warning": 11,
+        "Hint": 1
+      }
+    },
+    "releaseDex": {
+      "apk": "android/app/build/outputs/apk/release/app-release-unsigned.apk",
+      "registrars": [
+        {
+          "class": "com.google.mlkit.common.internal.CommonComponentRegistrar",
+          "publicNoArgConstructor": true,
+          "concrete": true
+        },
+        {
+          "class": "com.google.mlkit.vision.barcode.internal.BarcodeRegistrar",
+          "publicNoArgConstructor": true,
+          "concrete": true
+        },
+        {
+          "class": "com.google.mlkit.vision.common.internal.VisionCommonRegistrar",
+          "publicNoArgConstructor": true,
+          "concrete": true
+        }
+      ],
+      "errors": [],
+      "passed": true
+    }
+  },
+  "tests": [
+    {
+      "class": "com.lonnnnnng.flclash.ui.QrGlyphParityInstrumentedTest",
+      "test": "copiedFinderPathsMatchOldGlyphAtEveryFillAndSize",
+      "code": 0
+    },
+    {
+      "class": "com.lonnnnnng.flclash.ui.LiquidMenuInstrumentedTest",
+      "test": "longPressCarriesOriginalPointerIntoNodeMenuAndReleasesOnce",
+      "code": 0
+    },
+    {
+      "class": "com.lonnnnnng.flclash.ui.LiquidMenuInstrumentedTest",
+      "test": "carriedDragSelectsOnlyReleaseRowAndBackgroundRevokesPendingAction",
+      "code": 0
+    },
+    {
+      "class": "com.lonnnnnng.flclash.ui.LiquidMenuInstrumentedTest",
+      "test": "nestedSelectionReturnsOnlyTopCardBeforeRunningAction",
+      "code": 0
+    },
+    {
+      "class": "com.lonnnnnng.flclash.ui.LiquidMenuInstrumentedTest",
+      "test": "sourceReturnsBeforeActionAndInterruptedOpeningRestoresInBothMaterialsAndThemes",
+      "code": 0
+    },
+    {
+      "class": "com.lonnnnnng.flclash.ui.LiquidMenuInstrumentedTest",
+      "test": "longMenuFingerScrollDoesNotExecuteHoveredRows",
+      "code": 0
+    }
+  ],
+  "testCount": 6,
+  "pixelCombinations": 20,
+  "allPixelCombinationsIdentical": true,
+  "pngCount": 9,
+  "performance": {
+    "diagnostic-r1": {
+      "construction": {
+        "cycle": "1",
+        "open_id": "2689",
+        "compose_id": "1496",
+        "frame_id": "928",
+        "ts": "896852803385070",
+        "dur": "73824219",
+        "wall_ms": "73.824000",
+        "running_ms": "54.066000",
+        "marker_after_frame_ms": "0.390000",
+        "popup_measure_ms": "6.410000",
+        "popup_compose_ms": "7.502000"
+      },
+      "firstSource": [
+        {
+          "id": "1623",
+          "name": "kclash/menu/source/qr-compose",
+          "ts": "896852840721372",
+          "wall_ms": "1.793000",
+          "running_ms": "1.793000",
+          "frame": "Choreographer#doFrame 67678103"
+        },
+        {
+          "id": "1645",
+          "name": "kclash/menu/source/qr-glyph-resolve",
+          "ts": "896852841270747",
+          "wall_ms": "0.828000",
+          "running_ms": "0.828000",
+          "frame": "Choreographer#doFrame 67678103"
+        },
+        {
+          "id": "1653",
+          "name": "kclash/menu/source/qr-icon-compose",
+          "ts": "896852842116737",
+          "wall_ms": "0.133000",
+          "running_ms": "0.133000",
+          "frame": "Choreographer#doFrame 67678103"
+        },
+        {
+          "id": "1654",
+          "name": "kclash/menu/source/qr-text-compose",
+          "ts": "896852842311581",
+          "wall_ms": "0.121000",
+          "running_ms": "0.121000",
+          "frame": "Choreographer#doFrame 67678103"
+        },
+        {
+          "id": "1656",
+          "name": "kclash/menu/source/file-compose",
+          "ts": "896852842532518",
+          "wall_ms": "0.614000",
+          "running_ms": "0.614000",
+          "frame": "Choreographer#doFrame 67678103"
+        },
+        {
+          "id": "1660",
+          "name": "kclash/menu/source/file-glyph-resolve",
+          "ts": "896852842811737",
+          "wall_ms": "0.005000",
+          "running_ms": "0.005000",
+          "frame": "Choreographer#doFrame 67678103"
+        },
+        {
+          "id": "1663",
+          "name": "kclash/menu/source/file-icon-compose",
+          "ts": "896852842829341",
+          "wall_ms": "0.105000",
+          "running_ms": "0.105000",
+          "frame": "Choreographer#doFrame 67678103"
+        },
+        {
+          "id": "1664",
+          "name": "kclash/menu/source/file-text-compose",
+          "ts": "896852842996737",
+          "wall_ms": "0.116000",
+          "running_ms": "0.116000",
+          "frame": "Choreographer#doFrame 67678103"
+        },
+        {
+          "id": "1667",
+          "name": "kclash/menu/source/remote-compose",
+          "ts": "896852843158091",
+          "wall_ms": "0.692000",
+          "running_ms": "0.692000",
+          "frame": "Choreographer#doFrame 67678103"
+        },
+        {
+          "id": "1668",
+          "name": "kclash/menu/source/remote-glyph-resolve",
+          "ts": "896852843386737",
+          "wall_ms": "0.115000",
+          "running_ms": "0.115000",
+          "frame": "Choreographer#doFrame 67678103"
+        },
+        {
+          "id": "1670",
+          "name": "kclash/menu/source/remote-icon-compose",
+          "ts": "896852843519914",
+          "wall_ms": "0.121000",
+          "running_ms": "0.121000",
+          "frame": "Choreographer#doFrame 67678103"
+        },
+        {
+          "id": "1674",
+          "name": "kclash/menu/source/remote-text-compose",
+          "ts": "896852843727727",
+          "wall_ms": "0.092000",
+          "running_ms": "0.092000",
+          "frame": "Choreographer#doFrame 67678103"
+        },
+        {
+          "id": "1675",
+          "name": "kclash/menu/source/divider-compose",
+          "ts": "896852843861164",
+          "wall_ms": "0.232000",
+          "running_ms": "0.232000",
+          "frame": "Choreographer#doFrame 67678103"
+        },
+        {
+          "id": "1680",
+          "name": "kclash/menu/source/custom-compose",
+          "ts": "896852844105695",
+          "wall_ms": "0.551000",
+          "running_ms": "0.551000",
+          "frame": "Choreographer#doFrame 67678103"
+        },
+        {
+          "id": "1682",
+          "name": "kclash/menu/source/custom-glyph-resolve",
+          "ts": "896852844324654",
+          "wall_ms": "0.062000",
+          "running_ms": "0.062000",
+          "frame": "Choreographer#doFrame 67678103"
+        },
+        {
+          "id": "1683",
+          "name": "kclash/menu/source/custom-icon-compose",
+          "ts": "896852844400018",
+          "wall_ms": "0.083000",
+          "running_ms": "0.083000",
+          "frame": "Choreographer#doFrame 67678103"
+        },
+        {
+          "id": "1684",
+          "name": "kclash/menu/source/custom-text-compose",
+          "ts": "896852844533560",
+          "wall_ms": "0.087000",
+          "running_ms": "0.087000",
+          "frame": "Choreographer#doFrame 67678103"
+        },
+        {
+          "id": "2532",
+          "name": "kclash/menu/source/qr-draw",
+          "ts": "896852873235904",
+          "wall_ms": "0.588000",
+          "running_ms": "0.588000",
+          "frame": "Choreographer#doFrame 67678103"
+        },
+        {
+          "id": "2580",
+          "name": "kclash/menu/source/file-draw",
+          "ts": "896852873836372",
+          "wall_ms": "0.246000",
+          "running_ms": "0.246000",
+          "frame": "Choreographer#doFrame 67678103"
+        },
+        {
+          "id": "2587",
+          "name": "kclash/menu/source/remote-draw",
+          "ts": "896852874094810",
+          "wall_ms": "0.257000",
+          "running_ms": "0.257000",
+          "frame": "Choreographer#doFrame 67678103"
+        },
+        {
+          "id": "2589",
+          "name": "kclash/menu/source/divider-draw",
+          "ts": "896852874364185",
+          "wall_ms": "0.034000",
+          "running_ms": "0.034000",
+          "frame": "Choreographer#doFrame 67678103"
+        },
+        {
+          "id": "2590",
+          "name": "kclash/menu/source/custom-draw",
+          "ts": "896852874408664",
+          "wall_ms": "0.255000",
+          "running_ms": "0.255000",
+          "frame": "Choreographer#doFrame 67678103"
+        }
+      ],
+      "firstWindow": [
+        {
+          "remembered_id": "991",
+          "stage": "onRemembered",
+          "id": "991",
+          "process_name": "com.lonnnnnng.flclash.performance",
+          "thread_name": "ash.performance",
+          "name": "Compose:onRemembered",
+          "ts": "896852816263664",
+          "wall_ms": "10.091000",
+          "running_ms": "3.517000",
+          "waiting_ms": "5.493000"
+        },
+        {
+          "remembered_id": "991",
+          "stage": "app-binder",
+          "id": "1034",
+          "process_name": "com.lonnnnnng.flclash.performance",
+          "thread_name": "ash.performance",
+          "name": "binder transaction",
+          "ts": "896852817995591",
+          "wall_ms": "6.514000",
+          "running_ms": "0.097000",
+          "waiting_ms": "5.493000"
+        },
+        {
+          "remembered_id": "991",
+          "stage": "system-reply",
+          "id": "1036",
+          "process_name": "system_server",
+          "thread_name": "binder:1754_13",
+          "name": "binder reply",
+          "ts": "896852818081060",
+          "wall_ms": "5.908000",
+          "running_ms": "4.547000",
+          "waiting_ms": "1.106000"
+        },
+        {
+          "remembered_id": "991",
+          "stage": "system-child",
+          "id": "1040",
+          "process_name": "system_server",
+          "thread_name": "binder:1754_13",
+          "name": "binder transaction",
+          "ts": "896852818634497",
+          "wall_ms": "0.836000",
+          "running_ms": "0.034000",
+          "waiting_ms": "0.691000"
+        },
+        {
+          "remembered_id": "991",
+          "stage": "system-child",
+          "id": "1067",
+          "process_name": "system_server",
+          "thread_name": "binder:1754_13",
+          "name": "createInputChannel",
+          "ts": "896852819854185",
+          "wall_ms": "0.317000",
+          "running_ms": "0.317000",
+          "waiting_ms": "[NULL]"
+        },
+        {
+          "remembered_id": "991",
+          "stage": "system-child",
+          "id": "1068",
+          "process_name": "system_server",
+          "thread_name": "binder:1754_13",
+          "name": "wmUpdateFocus",
+          "ts": "896852820408925",
+          "wall_ms": "2.585000",
+          "running_ms": "2.025000",
+          "waiting_ms": "0.416000"
+        },
+        {
+          "remembered_id": "991",
+          "stage": "system-child",
+          "id": "1204",
+          "process_name": "system_server",
+          "thread_name": "binder:1754_13",
+          "name": "wm.addWindow_弹出式窗口 id=-1",
+          "ts": "896852823709393",
+          "wall_ms": "0.000000",
+          "running_ms": "0.000000",
+          "waiting_ms": "[NULL]"
+        },
+        {
+          "remembered_id": "991",
+          "stage": "setView",
+          "id": "1208",
+          "process_name": "com.lonnnnnng.flclash.performance",
+          "thread_name": "ash.performance",
+          "name": "VRI[弹出式窗口] setView id=0",
+          "ts": "896852824756633",
+          "wall_ms": "0.000000",
+          "running_ms": "0.000000",
+          "waiting_ms": "[NULL]"
+        }
+      ],
+      "discarded": [
+        {
+          "name": "traced_chunks_discarded",
+          "idx": "[NULL]",
+          "severity": "info",
+          "source": "trace",
+          "value": "99"
+        }
+      ],
+      "trace": {
+        "sha256": "fa88a25a5ab7b056ccbab3fcb5e9676afbe2fc66c5a5fd82c968edfe6636dc74",
+        "package": "com.lonnnnnng.flclash.performance",
+        "serial": "31936bb6",
+        "repeats": 8,
+        "source": [
+          580,
+          1359
+        ],
+        "input": "empty profile; no core/VPN",
+        "instrumentation": false,
+        "scope": "独立R8真实MainActivity；未启动录屏；用户现有屏幕共享/悬浮层保持，比较环境限制保留"
+      }
+    },
+    "diagnostic-r2": {
+      "construction": {
+        "cycle": "1",
+        "open_id": "2511",
+        "compose_id": "917",
+        "frame_id": "475",
+        "ts": "896886103912037",
+        "dur": "71789062",
+        "wall_ms": "71.789000",
+        "running_ms": "58.233000",
+        "marker_after_frame_ms": "0.476000",
+        "popup_measure_ms": "7.767000",
+        "popup_compose_ms": "11.318000"
+      },
+      "firstSource": [
+        {
+          "id": "1121",
+          "name": "kclash/menu/source/qr-compose",
+          "ts": "896886133161776",
+          "wall_ms": "2.773000",
+          "running_ms": "2.773000",
+          "frame": "Choreographer#doFrame 67690457"
+        },
+        {
+          "id": "1138",
+          "name": "kclash/menu/source/qr-glyph-resolve",
+          "ts": "896886133953495",
+          "wall_ms": "1.271000",
+          "running_ms": "1.271000",
+          "frame": "Choreographer#doFrame 67690457"
+        },
+        {
+          "id": "1148",
+          "name": "kclash/menu/source/qr-icon-compose",
+          "ts": "896886135251203",
+          "wall_ms": "0.188000",
+          "running_ms": "0.188000",
+          "frame": "Choreographer#doFrame 67690457"
+        },
+        {
+          "id": "1149",
+          "name": "kclash/menu/source/qr-text-compose",
+          "ts": "896886135536828",
+          "wall_ms": "0.255000",
+          "running_ms": "0.255000",
+          "frame": "Choreographer#doFrame 67690457"
+        },
+        {
+          "id": "1153",
+          "name": "kclash/menu/source/file-compose",
+          "ts": "896886135960578",
+          "wall_ms": "0.959000",
+          "running_ms": "0.959000",
+          "frame": "Choreographer#doFrame 67690457"
+        },
+        {
+          "id": "1160",
+          "name": "kclash/menu/source/file-glyph-resolve",
+          "ts": "896886136425006",
+          "wall_ms": "0.006000",
+          "running_ms": "0.006000",
+          "frame": "Choreographer#doFrame 67690457"
+        },
+        {
+          "id": "1161",
+          "name": "kclash/menu/source/file-icon-compose",
+          "ts": "896886136450474",
+          "wall_ms": "0.167000",
+          "running_ms": "0.167000",
+          "frame": "Choreographer#doFrame 67690457"
+        },
+        {
+          "id": "1162",
+          "name": "kclash/menu/source/file-text-compose",
+          "ts": "896886136709797",
+          "wall_ms": "0.159000",
+          "running_ms": "0.159000",
+          "frame": "Choreographer#doFrame 67690457"
+        },
+        {
+          "id": "1163",
+          "name": "kclash/menu/source/remote-compose",
+          "ts": "896886136940266",
+          "wall_ms": "0.945000",
+          "running_ms": "0.945000",
+          "frame": "Choreographer#doFrame 67690457"
+        },
+        {
+          "id": "1165",
+          "name": "kclash/menu/source/remote-glyph-resolve",
+          "ts": "896886137261360",
+          "wall_ms": "0.171000",
+          "running_ms": "0.171000",
+          "frame": "Choreographer#doFrame 67690457"
+        },
+        {
+          "id": "1166",
+          "name": "kclash/menu/source/remote-icon-compose",
+          "ts": "896886137454693",
+          "wall_ms": "0.139000",
+          "running_ms": "0.139000",
+          "frame": "Choreographer#doFrame 67690457"
+        },
+        {
+          "id": "1167",
+          "name": "kclash/menu/source/remote-text-compose",
+          "ts": "896886137694381",
+          "wall_ms": "0.142000",
+          "running_ms": "0.142000",
+          "frame": "Choreographer#doFrame 67690457"
+        },
+        {
+          "id": "1168",
+          "name": "kclash/menu/source/divider-compose",
+          "ts": "896886137902870",
+          "wall_ms": "0.338000",
+          "running_ms": "0.338000",
+          "frame": "Choreographer#doFrame 67690457"
+        },
+        {
+          "id": "1173",
+          "name": "kclash/menu/source/custom-compose",
+          "ts": "896886138269797",
+          "wall_ms": "0.876000",
+          "running_ms": "0.876000",
+          "frame": "Choreographer#doFrame 67690457"
+        },
+        {
+          "id": "1174",
+          "name": "kclash/menu/source/custom-glyph-resolve",
+          "ts": "896886138617922",
+          "wall_ms": "0.091000",
+          "running_ms": "0.091000",
+          "frame": "Choreographer#doFrame 67690457"
+        },
+        {
+          "id": "1175",
+          "name": "kclash/menu/source/custom-icon-compose",
+          "ts": "896886138729328",
+          "wall_ms": "0.133000",
+          "running_ms": "0.133000",
+          "frame": "Choreographer#doFrame 67690457"
+        },
+        {
+          "id": "1176",
+          "name": "kclash/menu/source/custom-text-compose",
+          "ts": "896886138943808",
+          "wall_ms": "0.144000",
+          "running_ms": "0.144000",
+          "frame": "Choreographer#doFrame 67690457"
+        },
+        {
+          "id": "2298",
+          "name": "kclash/menu/source/qr-draw",
+          "ts": "896886171342245",
+          "wall_ms": "0.511000",
+          "running_ms": "0.511000",
+          "frame": "Choreographer#doFrame 67690457"
+        },
+        {
+          "id": "2303",
+          "name": "kclash/menu/source/file-draw",
+          "ts": "896886171867089",
+          "wall_ms": "0.310000",
+          "running_ms": "0.310000",
+          "frame": "Choreographer#doFrame 67690457"
+        },
+        {
+          "id": "2304",
+          "name": "kclash/menu/source/remote-draw",
+          "ts": "896886172191047",
+          "wall_ms": "0.289000",
+          "running_ms": "0.289000",
+          "frame": "Choreographer#doFrame 67690457"
+        },
+        {
+          "id": "2305",
+          "name": "kclash/menu/source/divider-draw",
+          "ts": "896886172493183",
+          "wall_ms": "0.042000",
+          "running_ms": "0.042000",
+          "frame": "Choreographer#doFrame 67690457"
+        },
+        {
+          "id": "2306",
+          "name": "kclash/menu/source/custom-draw",
+          "ts": "896886172547193",
+          "wall_ms": "0.291000",
+          "running_ms": "0.291000",
+          "frame": "Choreographer#doFrame 67690457"
+        }
+      ],
+      "firstWindow": [
+        {
+          "remembered_id": "553",
+          "stage": "onRemembered",
+          "id": "553",
+          "process_name": "com.lonnnnnng.flclash.performance",
+          "thread_name": "ash.performance",
+          "name": "Compose:onRemembered",
+          "ts": "896886111894745",
+          "wall_ms": "8.011000",
+          "running_ms": "2.183000",
+          "waiting_ms": "5.780000"
+        },
+        {
+          "remembered_id": "553",
+          "stage": "app-binder",
+          "id": "559",
+          "process_name": "com.lonnnnnng.flclash.performance",
+          "thread_name": "ash.performance",
+          "name": "binder transaction",
+          "ts": "896886113785318",
+          "wall_ms": "5.566000",
+          "running_ms": "0.087000",
+          "waiting_ms": "5.459000"
+        },
+        {
+          "remembered_id": "553",
+          "stage": "system-reply",
+          "id": "560",
+          "process_name": "system_server",
+          "thread_name": "binder:1754_19",
+          "name": "binder reply",
+          "ts": "896886113872089",
+          "wall_ms": "5.089000",
+          "running_ms": "4.073000",
+          "waiting_ms": "0.837000"
+        },
+        {
+          "remembered_id": "553",
+          "stage": "system-child",
+          "id": "563",
+          "process_name": "system_server",
+          "thread_name": "binder:1754_19",
+          "name": "binder transaction",
+          "ts": "896886114476360",
+          "wall_ms": "0.596000",
+          "running_ms": "0.041000",
+          "waiting_ms": "0.474000"
+        },
+        {
+          "remembered_id": "553",
+          "stage": "system-child",
+          "id": "583",
+          "process_name": "system_server",
+          "thread_name": "binder:1754_19",
+          "name": "createInputChannel",
+          "ts": "896886115343547",
+          "wall_ms": "0.332000",
+          "running_ms": "0.332000",
+          "waiting_ms": "[NULL]"
+        },
+        {
+          "remembered_id": "553",
+          "stage": "system-child",
+          "id": "584",
+          "process_name": "system_server",
+          "thread_name": "binder:1754_19",
+          "name": "wmUpdateFocus",
+          "ts": "896886115854537",
+          "wall_ms": "2.412000",
+          "running_ms": "1.951000",
+          "waiting_ms": "0.363000"
+        },
+        {
+          "remembered_id": "553",
+          "stage": "system-child",
+          "id": "598",
+          "process_name": "system_server",
+          "thread_name": "binder:1754_19",
+          "name": "wm.addWindow_弹出式窗口 id=-1",
+          "ts": "896886118751099",
+          "wall_ms": "0.000000",
+          "running_ms": "0.000000",
+          "waiting_ms": "[NULL]"
+        },
+        {
+          "remembered_id": "553",
+          "stage": "setView",
+          "id": "640",
+          "process_name": "com.lonnnnnng.flclash.performance",
+          "thread_name": "ash.performance",
+          "name": "VRI[弹出式窗口] setView id=0",
+          "ts": "896886119472506",
+          "wall_ms": "0.000000",
+          "running_ms": "0.000000",
+          "waiting_ms": "[NULL]"
+        }
+      ],
+      "discarded": [
+        {
+          "name": "traced_chunks_discarded",
+          "idx": "[NULL]",
+          "severity": "info",
+          "source": "trace",
+          "value": "101"
+        }
+      ],
+      "trace": {
+        "sha256": "99968a9bc683eacd718b99dc2cdb247432d254699cf121343cc6517092593798",
+        "package": "com.lonnnnnng.flclash.performance",
+        "serial": "31936bb6",
+        "repeats": 8,
+        "source": [
+          580,
+          1359
+        ],
+        "input": "empty profile; no core/VPN",
+        "instrumentation": false,
+        "scope": "独立R8真实MainActivity；未启动录屏；用户现有屏幕共享/悬浮层保持，比较环境限制保留"
+      }
+    },
+    "optimized-r1": {
+      "construction": {
+        "cycle": "1",
+        "open_id": "2703",
+        "compose_id": "1269",
+        "frame_id": "626",
+        "ts": "897593706899996",
+        "dur": "63612031",
+        "wall_ms": "63.612000",
+        "running_ms": "48.281000",
+        "marker_after_frame_ms": "0.418000",
+        "popup_measure_ms": "6.132000",
+        "popup_compose_ms": "7.130000"
+      },
+      "firstSource": [
+        {
+          "id": "1443",
+          "name": "kclash/menu/source/qr-compose",
+          "ts": "897593734834371",
+          "wall_ms": "1.715000",
+          "running_ms": "1.715000",
+          "frame": "Choreographer#doFrame 67704924"
+        },
+        {
+          "id": "1462",
+          "name": "kclash/menu/source/qr-glyph-resolve",
+          "ts": "897593735378642",
+          "wall_ms": "0.737000",
+          "running_ms": "0.737000",
+          "frame": "Choreographer#doFrame 67704924"
+        },
+        {
+          "id": "1472",
+          "name": "kclash/menu/source/qr-icon-compose",
+          "ts": "897593736133590",
+          "wall_ms": "0.144000",
+          "running_ms": "0.144000",
+          "frame": "Choreographer#doFrame 67704924"
+        },
+        {
+          "id": "1473",
+          "name": "kclash/menu/source/qr-text-compose",
+          "ts": "897593736346246",
+          "wall_ms": "0.130000",
+          "running_ms": "0.130000",
+          "frame": "Choreographer#doFrame 67704924"
+        },
+        {
+          "id": "1475",
+          "name": "kclash/menu/source/file-compose",
+          "ts": "897593736565413",
+          "wall_ms": "0.564000",
+          "running_ms": "0.564000",
+          "frame": "Choreographer#doFrame 67704924"
+        },
+        {
+          "id": "1476",
+          "name": "kclash/menu/source/file-glyph-resolve",
+          "ts": "897593736819527",
+          "wall_ms": "0.004000",
+          "running_ms": "0.004000",
+          "frame": "Choreographer#doFrame 67704924"
+        },
+        {
+          "id": "1477",
+          "name": "kclash/menu/source/file-icon-compose",
+          "ts": "897593736835413",
+          "wall_ms": "0.105000",
+          "running_ms": "0.105000",
+          "frame": "Choreographer#doFrame 67704924"
+        },
+        {
+          "id": "1478",
+          "name": "kclash/menu/source/file-text-compose",
+          "ts": "897593737001142",
+          "wall_ms": "0.097000",
+          "running_ms": "0.097000",
+          "frame": "Choreographer#doFrame 67704924"
+        },
+        {
+          "id": "1479",
+          "name": "kclash/menu/source/remote-compose",
+          "ts": "897593737141663",
+          "wall_ms": "0.666000",
+          "running_ms": "0.666000",
+          "frame": "Choreographer#doFrame 67704924"
+        },
+        {
+          "id": "1480",
+          "name": "kclash/menu/source/remote-glyph-resolve",
+          "ts": "897593737373277",
+          "wall_ms": "0.118000",
+          "running_ms": "0.118000",
+          "frame": "Choreographer#doFrame 67704924"
+        },
+        {
+          "id": "1481",
+          "name": "kclash/menu/source/remote-icon-compose",
+          "ts": "897593737506402",
+          "wall_ms": "0.088000",
+          "running_ms": "0.088000",
+          "frame": "Choreographer#doFrame 67704924"
+        },
+        {
+          "id": "1482",
+          "name": "kclash/menu/source/remote-text-compose",
+          "ts": "897593737681663",
+          "wall_ms": "0.095000",
+          "running_ms": "0.095000",
+          "frame": "Choreographer#doFrame 67704924"
+        },
+        {
+          "id": "1483",
+          "name": "kclash/menu/source/divider-compose",
+          "ts": "897593737820986",
+          "wall_ms": "0.232000",
+          "running_ms": "0.232000",
+          "frame": "Choreographer#doFrame 67704924"
+        },
+        {
+          "id": "1488",
+          "name": "kclash/menu/source/custom-compose",
+          "ts": "897593738068486",
+          "wall_ms": "0.569000",
+          "running_ms": "0.569000",
+          "frame": "Choreographer#doFrame 67704924"
+        },
+        {
+          "id": "1489",
+          "name": "kclash/menu/source/custom-glyph-resolve",
+          "ts": "897593738292704",
+          "wall_ms": "0.055000",
+          "running_ms": "0.055000",
+          "frame": "Choreographer#doFrame 67704924"
+        },
+        {
+          "id": "1490",
+          "name": "kclash/menu/source/custom-icon-compose",
+          "ts": "897593738363277",
+          "wall_ms": "0.089000",
+          "running_ms": "0.089000",
+          "frame": "Choreographer#doFrame 67704924"
+        },
+        {
+          "id": "1491",
+          "name": "kclash/menu/source/custom-text-compose",
+          "ts": "897593738513590",
+          "wall_ms": "0.092000",
+          "running_ms": "0.092000",
+          "frame": "Choreographer#doFrame 67704924"
+        },
+        {
+          "id": "2515",
+          "name": "kclash/menu/source/qr-draw",
+          "ts": "897593766316194",
+          "wall_ms": "0.499000",
+          "running_ms": "0.499000",
+          "frame": "Choreographer#doFrame 67704924"
+        },
+        {
+          "id": "2548",
+          "name": "kclash/menu/source/file-draw",
+          "ts": "897593766829736",
+          "wall_ms": "0.252000",
+          "running_ms": "0.252000",
+          "frame": "Choreographer#doFrame 67704924"
+        },
+        {
+          "id": "2551",
+          "name": "kclash/menu/source/remote-draw",
+          "ts": "897593767095309",
+          "wall_ms": "0.274000",
+          "running_ms": "0.274000",
+          "frame": "Choreographer#doFrame 67704924"
+        },
+        {
+          "id": "2564",
+          "name": "kclash/menu/source/divider-draw",
+          "ts": "897593767384788",
+          "wall_ms": "0.034000",
+          "running_ms": "0.034000",
+          "frame": "Choreographer#doFrame 67704924"
+        },
+        {
+          "id": "2565",
+          "name": "kclash/menu/source/custom-draw",
+          "ts": "897593767433850",
+          "wall_ms": "0.330000",
+          "running_ms": "0.330000",
+          "frame": "Choreographer#doFrame 67704924"
+        }
+      ],
+      "firstWindow": [
+        {
+          "remembered_id": "745",
+          "stage": "onRemembered",
+          "id": "745",
+          "process_name": "com.lonnnnnng.flclash.performance",
+          "thread_name": "ash.performance",
+          "name": "Compose:onRemembered",
+          "ts": "897593715886402",
+          "wall_ms": "8.810000",
+          "running_ms": "2.735000",
+          "waiting_ms": "5.947000"
+        },
+        {
+          "remembered_id": "745",
+          "stage": "app-binder",
+          "id": "763",
+          "process_name": "com.lonnnnnng.flclash.performance",
+          "thread_name": "ash.performance",
+          "name": "binder transaction",
+          "ts": "897593717104319",
+          "wall_ms": "6.050000",
+          "running_ms": "0.079000",
+          "waiting_ms": "5.947000"
+        },
+        {
+          "remembered_id": "745",
+          "stage": "system-reply",
+          "id": "764",
+          "process_name": "system_server",
+          "thread_name": "binder:1754_15",
+          "name": "binder reply",
+          "ts": "897593717181194",
+          "wall_ms": "5.485000",
+          "running_ms": "4.168000",
+          "waiting_ms": "0.736000"
+        },
+        {
+          "remembered_id": "745",
+          "stage": "system-child",
+          "id": "860",
+          "process_name": "system_server",
+          "thread_name": "binder:1754_15",
+          "name": "binder transaction",
+          "ts": "897593718031454",
+          "wall_ms": "0.458000",
+          "running_ms": "0.038000",
+          "waiting_ms": "0.343000"
+        },
+        {
+          "remembered_id": "745",
+          "stage": "system-child",
+          "id": "879",
+          "process_name": "system_server",
+          "thread_name": "binder:1754_15",
+          "name": "createInputChannel",
+          "ts": "897593718705204",
+          "wall_ms": "0.271000",
+          "running_ms": "0.271000",
+          "waiting_ms": "[NULL]"
+        },
+        {
+          "remembered_id": "745",
+          "stage": "system-child",
+          "id": "897",
+          "process_name": "system_server",
+          "thread_name": "binder:1754_15",
+          "name": "wmUpdateFocus",
+          "ts": "897593719162444",
+          "wall_ms": "2.490000",
+          "running_ms": "1.965000",
+          "waiting_ms": "0.393000"
+        },
+        {
+          "remembered_id": "745",
+          "stage": "system-child",
+          "id": "921",
+          "process_name": "system_server",
+          "thread_name": "binder:1754_15",
+          "name": "wm.addWindow_弹出式窗口 id=-1",
+          "ts": "897593722375309",
+          "wall_ms": "0.000000",
+          "running_ms": "0.000000",
+          "waiting_ms": "[NULL]"
+        },
+        {
+          "remembered_id": "745",
+          "stage": "setView",
+          "id": "962",
+          "process_name": "com.lonnnnnng.flclash.performance",
+          "thread_name": "ash.performance",
+          "name": "VRI[弹出式窗口] setView id=0",
+          "ts": "897593723432913",
+          "wall_ms": "0.000000",
+          "running_ms": "0.000000",
+          "waiting_ms": "[NULL]"
+        }
+      ],
+      "discarded": [
+        {
+          "name": "traced_chunks_discarded",
+          "idx": "[NULL]",
+          "severity": "info",
+          "source": "trace",
+          "value": "103"
+        }
+      ],
+      "trace": {
+        "sha256": "ac2fdf381ef4a5db8ace23975e664e81f50cc0e9f109cc96996055cd53013551",
+        "package": "com.lonnnnnng.flclash.performance",
+        "serial": "31936bb6",
+        "repeats": 8,
+        "source": [
+          580,
+          1359
+        ],
+        "input": "empty profile; no core/VPN",
+        "instrumentation": false,
+        "scope": "独立R8真实MainActivity；未启动录屏；用户现有屏幕共享/悬浮层保持，比较环境限制保留"
+      }
+    },
+    "baseline-r3": {
+      "construction": {
+        "cycle": "1",
+        "open_id": "2834",
+        "compose_id": "1464",
+        "frame_id": "732",
+        "ts": "897630715708628",
+        "dur": "70095052",
+        "wall_ms": "70.095000",
+        "running_ms": "53.385000",
+        "marker_after_frame_ms": "0.414000",
+        "popup_measure_ms": "6.917000",
+        "popup_compose_ms": "7.477000"
+      },
+      "firstSource": [
+        {
+          "id": "1560",
+          "name": "kclash/menu/source/qr-compose",
+          "ts": "897630749605034",
+          "wall_ms": "1.780000",
+          "running_ms": "1.780000",
+          "frame": "Choreographer#doFrame 67717449"
+        },
+        {
+          "id": "1568",
+          "name": "kclash/menu/source/qr-glyph-resolve",
+          "ts": "897630750130555",
+          "wall_ms": "0.838000",
+          "running_ms": "0.838000",
+          "frame": "Choreographer#doFrame 67717449"
+        },
+        {
+          "id": "1573",
+          "name": "kclash/menu/source/qr-icon-compose",
+          "ts": "897630750985347",
+          "wall_ms": "0.139000",
+          "running_ms": "0.139000",
+          "frame": "Choreographer#doFrame 67717449"
+        },
+        {
+          "id": "1574",
+          "name": "kclash/menu/source/qr-text-compose",
+          "ts": "897630751189357",
+          "wall_ms": "0.121000",
+          "running_ms": "0.121000",
+          "frame": "Choreographer#doFrame 67717449"
+        },
+        {
+          "id": "1578",
+          "name": "kclash/menu/source/file-compose",
+          "ts": "897630751400607",
+          "wall_ms": "0.692000",
+          "running_ms": "0.692000",
+          "frame": "Choreographer#doFrame 67717449"
+        },
+        {
+          "id": "1588",
+          "name": "kclash/menu/source/file-glyph-resolve",
+          "ts": "897630751748888",
+          "wall_ms": "0.006000",
+          "running_ms": "0.006000",
+          "frame": "Choreographer#doFrame 67717449"
+        },
+        {
+          "id": "1589",
+          "name": "kclash/menu/source/file-icon-compose",
+          "ts": "897630751768680",
+          "wall_ms": "0.114000",
+          "running_ms": "0.114000",
+          "frame": "Choreographer#doFrame 67717449"
+        },
+        {
+          "id": "1591",
+          "name": "kclash/menu/source/file-text-compose",
+          "ts": "897630751963888",
+          "wall_ms": "0.098000",
+          "running_ms": "0.098000",
+          "frame": "Choreographer#doFrame 67717449"
+        },
+        {
+          "id": "1594",
+          "name": "kclash/menu/source/remote-compose",
+          "ts": "897630752103680",
+          "wall_ms": "0.672000",
+          "running_ms": "0.672000",
+          "frame": "Choreographer#doFrame 67717449"
+        },
+        {
+          "id": "1595",
+          "name": "kclash/menu/source/remote-glyph-resolve",
+          "ts": "897630752336649",
+          "wall_ms": "0.129000",
+          "running_ms": "0.129000",
+          "frame": "Choreographer#doFrame 67717449"
+        },
+        {
+          "id": "1600",
+          "name": "kclash/menu/source/remote-icon-compose",
+          "ts": "897630752480555",
+          "wall_ms": "0.082000",
+          "running_ms": "0.082000",
+          "frame": "Choreographer#doFrame 67717449"
+        },
+        {
+          "id": "1601",
+          "name": "kclash/menu/source/remote-text-compose",
+          "ts": "897630752646388",
+          "wall_ms": "0.094000",
+          "running_ms": "0.094000",
+          "frame": "Choreographer#doFrame 67717449"
+        },
+        {
+          "id": "1602",
+          "name": "kclash/menu/source/divider-compose",
+          "ts": "897630752787951",
+          "wall_ms": "0.233000",
+          "running_ms": "0.233000",
+          "frame": "Choreographer#doFrame 67717449"
+        },
+        {
+          "id": "1608",
+          "name": "kclash/menu/source/custom-compose",
+          "ts": "897630753034982",
+          "wall_ms": "0.542000",
+          "running_ms": "0.542000",
+          "frame": "Choreographer#doFrame 67717449"
+        },
+        {
+          "id": "1609",
+          "name": "kclash/menu/source/custom-glyph-resolve",
+          "ts": "897630753253159",
+          "wall_ms": "0.062000",
+          "running_ms": "0.062000",
+          "frame": "Choreographer#doFrame 67717449"
+        },
+        {
+          "id": "1610",
+          "name": "kclash/menu/source/custom-icon-compose",
+          "ts": "897630753327326",
+          "wall_ms": "0.081000",
+          "running_ms": "0.081000",
+          "frame": "Choreographer#doFrame 67717449"
+        },
+        {
+          "id": "1611",
+          "name": "kclash/menu/source/custom-text-compose",
+          "ts": "897630753460659",
+          "wall_ms": "0.085000",
+          "running_ms": "0.085000",
+          "frame": "Choreographer#doFrame 67717449"
+        },
+        {
+          "id": "2715",
+          "name": "kclash/menu/source/qr-draw",
+          "ts": "897630781857690",
+          "wall_ms": "0.460000",
+          "running_ms": "0.460000",
+          "frame": "Choreographer#doFrame 67717449"
+        },
+        {
+          "id": "2720",
+          "name": "kclash/menu/source/file-draw",
+          "ts": "897630782330607",
+          "wall_ms": "0.235000",
+          "running_ms": "0.235000",
+          "frame": "Choreographer#doFrame 67717449"
+        },
+        {
+          "id": "2721",
+          "name": "kclash/menu/source/remote-draw",
+          "ts": "897630782577742",
+          "wall_ms": "0.264000",
+          "running_ms": "0.264000",
+          "frame": "Choreographer#doFrame 67717449"
+        },
+        {
+          "id": "2722",
+          "name": "kclash/menu/source/divider-draw",
+          "ts": "897630782854982",
+          "wall_ms": "0.033000",
+          "running_ms": "0.033000",
+          "frame": "Choreographer#doFrame 67717449"
+        },
+        {
+          "id": "2723",
+          "name": "kclash/menu/source/custom-draw",
+          "ts": "897630782897899",
+          "wall_ms": "0.266000",
+          "running_ms": "0.266000",
+          "frame": "Choreographer#doFrame 67717449"
+        }
+      ],
+      "firstWindow": [
+        {
+          "remembered_id": "823",
+          "stage": "onRemembered",
+          "id": "823",
+          "process_name": "com.lonnnnnng.flclash.performance",
+          "thread_name": "ash.performance",
+          "name": "Compose:onRemembered",
+          "ts": "897630728152378",
+          "wall_ms": "9.251000",
+          "running_ms": "3.257000",
+          "waiting_ms": "5.948000"
+        },
+        {
+          "remembered_id": "823",
+          "stage": "app-binder",
+          "id": "845",
+          "process_name": "com.lonnnnnng.flclash.performance",
+          "thread_name": "ash.performance",
+          "name": "binder transaction",
+          "ts": "897630729671492",
+          "wall_ms": "6.021000",
+          "running_ms": "0.092000",
+          "waiting_ms": "5.912000"
+        },
+        {
+          "remembered_id": "823",
+          "stage": "system-reply",
+          "id": "848",
+          "process_name": "system_server",
+          "thread_name": "binder:1754_4",
+          "name": "binder reply",
+          "ts": "897630729804149",
+          "wall_ms": "5.444000",
+          "running_ms": "3.941000",
+          "waiting_ms": "0.818000"
+        },
+        {
+          "remembered_id": "823",
+          "stage": "system-child",
+          "id": "867",
+          "process_name": "system_server",
+          "thread_name": "binder:1754_4",
+          "name": "binder transaction",
+          "ts": "897630730897013",
+          "wall_ms": "0.632000",
+          "running_ms": "0.033000",
+          "waiting_ms": "0.509000"
+        },
+        {
+          "remembered_id": "823",
+          "stage": "system-child",
+          "id": "905",
+          "process_name": "system_server",
+          "thread_name": "binder:1754_4",
+          "name": "createInputChannel",
+          "ts": "897630731849826",
+          "wall_ms": "0.298000",
+          "running_ms": "0.298000",
+          "waiting_ms": "[NULL]"
+        },
+        {
+          "remembered_id": "823",
+          "stage": "system-child",
+          "id": "923",
+          "process_name": "system_server",
+          "thread_name": "binder:1754_4",
+          "name": "wmUpdateFocus",
+          "ts": "897630732363211",
+          "wall_ms": "2.196000",
+          "running_ms": "1.786000",
+          "waiting_ms": "0.308000"
+        },
+        {
+          "remembered_id": "823",
+          "stage": "system-child",
+          "id": "1056",
+          "process_name": "system_server",
+          "thread_name": "binder:1754_4",
+          "name": "wm.addWindow_弹出式窗口 id=-1",
+          "ts": "897630735024201",
+          "wall_ms": "0.000000",
+          "running_ms": "0.000000",
+          "waiting_ms": "[NULL]"
+        },
+        {
+          "remembered_id": "823",
+          "stage": "setView",
+          "id": "1062",
+          "process_name": "com.lonnnnnng.flclash.performance",
+          "thread_name": "ash.performance",
+          "name": "VRI[弹出式窗口] setView id=0",
+          "ts": "897630735928836",
+          "wall_ms": "0.000000",
+          "running_ms": "0.000000",
+          "waiting_ms": "[NULL]"
+        }
+      ],
+      "discarded": [
+        {
+          "name": "traced_chunks_discarded",
+          "idx": "[NULL]",
+          "severity": "info",
+          "source": "trace",
+          "value": "105"
+        }
+      ],
+      "trace": {
+        "sha256": "d9a7726146232b6dfc1521c4c5e8f6e23ea8abbc71ce09faf004b40ee09e15c6",
+        "package": "com.lonnnnnng.flclash.performance",
+        "serial": "31936bb6",
+        "repeats": 8,
+        "source": [
+          580,
+          1359
+        ],
+        "input": "empty profile; no core/VPN",
+        "instrumentation": false,
+        "scope": "独立R8真实MainActivity；未启动录屏；用户现有屏幕共享/悬浮层保持，比较环境限制保留"
+      }
+    },
+    "optimized-r2": {
+      "construction": {
+        "cycle": "1",
+        "open_id": "2826",
+        "compose_id": "1374",
+        "frame_id": "626",
+        "ts": "897667164917885",
+        "dur": "72205104",
+        "wall_ms": "72.205000",
+        "running_ms": "52.645000",
+        "marker_after_frame_ms": "0.417000",
+        "popup_measure_ms": "6.841000",
+        "popup_compose_ms": "7.080000"
+      },
+      "firstSource": [
+        {
+          "id": "1458",
+          "name": "kclash/menu/source/qr-compose",
+          "ts": "897667198594968",
+          "wall_ms": "1.775000",
+          "running_ms": "1.775000",
+          "frame": "Choreographer#doFrame 67729920"
+        },
+        {
+          "id": "1467",
+          "name": "kclash/menu/source/qr-glyph-resolve",
+          "ts": "897667199135801",
+          "wall_ms": "0.785000",
+          "running_ms": "0.785000",
+          "frame": "Choreographer#doFrame 67729920"
+        },
+        {
+          "id": "1480",
+          "name": "kclash/menu/source/qr-icon-compose",
+          "ts": "897667199940437",
+          "wall_ms": "0.161000",
+          "running_ms": "0.161000",
+          "frame": "Choreographer#doFrame 67729920"
+        },
+        {
+          "id": "1485",
+          "name": "kclash/menu/source/qr-text-compose",
+          "ts": "897667200173770",
+          "wall_ms": "0.126000",
+          "running_ms": "0.126000",
+          "frame": "Choreographer#doFrame 67729920"
+        },
+        {
+          "id": "1487",
+          "name": "kclash/menu/source/file-compose",
+          "ts": "897667200386687",
+          "wall_ms": "0.579000",
+          "running_ms": "0.579000",
+          "frame": "Choreographer#doFrame 67729920"
+        },
+        {
+          "id": "1488",
+          "name": "kclash/menu/source/file-glyph-resolve",
+          "ts": "897667200662885",
+          "wall_ms": "0.005000",
+          "running_ms": "0.005000",
+          "frame": "Choreographer#doFrame 67729920"
+        },
+        {
+          "id": "1489",
+          "name": "kclash/menu/source/file-icon-compose",
+          "ts": "897667200681114",
+          "wall_ms": "0.107000",
+          "running_ms": "0.107000",
+          "frame": "Choreographer#doFrame 67729920"
+        },
+        {
+          "id": "1491",
+          "name": "kclash/menu/source/file-text-compose",
+          "ts": "897667200843301",
+          "wall_ms": "0.092000",
+          "running_ms": "0.092000",
+          "frame": "Choreographer#doFrame 67729920"
+        },
+        {
+          "id": "1492",
+          "name": "kclash/menu/source/remote-compose",
+          "ts": "897667200977156",
+          "wall_ms": "0.640000",
+          "running_ms": "0.640000",
+          "frame": "Choreographer#doFrame 67729920"
+        },
+        {
+          "id": "1493",
+          "name": "kclash/menu/source/remote-glyph-resolve",
+          "ts": "897667201200489",
+          "wall_ms": "0.120000",
+          "running_ms": "0.120000",
+          "frame": "Choreographer#doFrame 67729920"
+        },
+        {
+          "id": "1494",
+          "name": "kclash/menu/source/remote-icon-compose",
+          "ts": "897667201335020",
+          "wall_ms": "0.084000",
+          "running_ms": "0.084000",
+          "frame": "Choreographer#doFrame 67729920"
+        },
+        {
+          "id": "1495",
+          "name": "kclash/menu/source/remote-text-compose",
+          "ts": "897667201497103",
+          "wall_ms": "0.090000",
+          "running_ms": "0.090000",
+          "frame": "Choreographer#doFrame 67729920"
+        },
+        {
+          "id": "1496",
+          "name": "kclash/menu/source/divider-compose",
+          "ts": "897667201630072",
+          "wall_ms": "0.227000",
+          "running_ms": "0.227000",
+          "frame": "Choreographer#doFrame 67729920"
+        },
+        {
+          "id": "1509",
+          "name": "kclash/menu/source/custom-compose",
+          "ts": "897667201869603",
+          "wall_ms": "0.547000",
+          "running_ms": "0.547000",
+          "frame": "Choreographer#doFrame 67729920"
+        },
+        {
+          "id": "1516",
+          "name": "kclash/menu/source/custom-glyph-resolve",
+          "ts": "897667202085124",
+          "wall_ms": "0.058000",
+          "running_ms": "0.058000",
+          "frame": "Choreographer#doFrame 67729920"
+        },
+        {
+          "id": "1522",
+          "name": "kclash/menu/source/custom-icon-compose",
+          "ts": "897667202158718",
+          "wall_ms": "0.084000",
+          "running_ms": "0.084000",
+          "frame": "Choreographer#doFrame 67729920"
+        },
+        {
+          "id": "1523",
+          "name": "kclash/menu/source/custom-text-compose",
+          "ts": "897667202297989",
+          "wall_ms": "0.089000",
+          "running_ms": "0.089000",
+          "frame": "Choreographer#doFrame 67729920"
+        },
+        {
+          "id": "2615",
+          "name": "kclash/menu/source/qr-draw",
+          "ts": "897667232988614",
+          "wall_ms": "0.509000",
+          "running_ms": "0.509000",
+          "frame": "Choreographer#doFrame 67729920"
+        },
+        {
+          "id": "2616",
+          "name": "kclash/menu/source/file-draw",
+          "ts": "897667233512208",
+          "wall_ms": "0.290000",
+          "running_ms": "0.290000",
+          "frame": "Choreographer#doFrame 67729920"
+        },
+        {
+          "id": "2617",
+          "name": "kclash/menu/source/remote-draw",
+          "ts": "897667233816218",
+          "wall_ms": "0.292000",
+          "running_ms": "0.292000",
+          "frame": "Choreographer#doFrame 67729920"
+        },
+        {
+          "id": "2618",
+          "name": "kclash/menu/source/divider-draw",
+          "ts": "897667234121843",
+          "wall_ms": "0.036000",
+          "running_ms": "0.036000",
+          "frame": "Choreographer#doFrame 67729920"
+        },
+        {
+          "id": "2619",
+          "name": "kclash/menu/source/custom-draw",
+          "ts": "897667234170906",
+          "wall_ms": "0.292000",
+          "running_ms": "0.292000",
+          "frame": "Choreographer#doFrame 67729920"
+        }
+      ],
+      "firstWindow": [
+        {
+          "remembered_id": "736",
+          "stage": "onRemembered",
+          "id": "736",
+          "process_name": "com.lonnnnnng.flclash.performance",
+          "thread_name": "ash.performance",
+          "name": "Compose:onRemembered",
+          "ts": "897667177537468",
+          "wall_ms": "9.721000",
+          "running_ms": "2.854000",
+          "waiting_ms": "6.771000"
+        },
+        {
+          "remembered_id": "736",
+          "stage": "app-binder",
+          "id": "742",
+          "process_name": "com.lonnnnnng.flclash.performance",
+          "thread_name": "ash.performance",
+          "name": "binder transaction",
+          "ts": "897667178833353",
+          "wall_ms": "6.872000",
+          "running_ms": "0.077000",
+          "waiting_ms": "6.723000"
+        },
+        {
+          "remembered_id": "736",
+          "stage": "system-reply",
+          "id": "744",
+          "process_name": "system_server",
+          "thread_name": "binder:1754_2",
+          "name": "binder reply",
+          "ts": "897667178931583",
+          "wall_ms": "6.280000",
+          "running_ms": "4.387000",
+          "waiting_ms": "1.212000"
+        },
+        {
+          "remembered_id": "736",
+          "stage": "system-child",
+          "id": "761",
+          "process_name": "system_server",
+          "thread_name": "binder:1754_2",
+          "name": "binder transaction",
+          "ts": "897667179855801",
+          "wall_ms": "1.002000",
+          "running_ms": "0.053000",
+          "waiting_ms": "0.815000"
+        },
+        {
+          "remembered_id": "736",
+          "stage": "system-child",
+          "id": "817",
+          "process_name": "system_server",
+          "thread_name": "binder:1754_2",
+          "name": "createInputChannel",
+          "ts": "897667181135385",
+          "wall_ms": "0.286000",
+          "running_ms": "0.286000",
+          "waiting_ms": "[NULL]"
+        },
+        {
+          "remembered_id": "736",
+          "stage": "system-child",
+          "id": "849",
+          "process_name": "system_server",
+          "thread_name": "binder:1754_2",
+          "name": "wmUpdateFocus",
+          "ts": "897667181650749",
+          "wall_ms": "2.502000",
+          "running_ms": "1.981000",
+          "waiting_ms": "0.397000"
+        },
+        {
+          "remembered_id": "736",
+          "stage": "system-child",
+          "id": "961",
+          "process_name": "system_server",
+          "thread_name": "binder:1754_2",
+          "name": "wm.addWindow_弹出式窗口 id=-1",
+          "ts": "897667184755281",
+          "wall_ms": "0.000000",
+          "running_ms": "0.000000",
+          "waiting_ms": "[NULL]"
+        },
+        {
+          "remembered_id": "736",
+          "stage": "system-child",
+          "id": "965",
+          "process_name": "system_server",
+          "thread_name": "binder:1754_2",
+          "name": "rd_ptr_irq",
+          "ts": "897667184967728",
+          "wall_ms": "0.103000",
+          "running_ms": "0.103000",
+          "waiting_ms": "[NULL]"
+        },
+        {
+          "remembered_id": "736",
+          "stage": "setView",
+          "id": "985",
+          "process_name": "com.lonnnnnng.flclash.performance",
+          "thread_name": "ash.performance",
+          "name": "VRI[弹出式窗口] setView id=0",
+          "ts": "897667185960749",
+          "wall_ms": "0.000000",
+          "running_ms": "0.000000",
+          "waiting_ms": "[NULL]"
+        }
+      ],
+      "discarded": [
+        {
+          "name": "traced_chunks_discarded",
+          "idx": "[NULL]",
+          "severity": "info",
+          "source": "trace",
+          "value": "107"
+        }
+      ],
+      "trace": {
+        "sha256": "35493a0f617561c744660626e90b9b98716e769d49c1a1223bdd7a8d707b0401",
+        "package": "com.lonnnnnng.flclash.performance",
+        "serial": "31936bb6",
+        "repeats": 8,
+        "source": [
+          580,
+          1359
+        ],
+        "input": "empty profile; no core/VPN",
+        "instrumentation": false,
+        "scope": "独立R8真实MainActivity；未启动录屏；用户现有屏幕共享/悬浮层保持，比较环境限制保留"
+      }
+    }
+  },
+  "cleanup": {
+    "items": [
+      {
+        "package": "com.lonnnnnng.flclash.motion.test",
+        "sha256": "6d6887518efbfb80ad790ad72957ccd2f34ec1b448ce7e4bcc791cb4f1e078c4",
+        "removed": true
+      },
+      {
+        "package": "com.lonnnnnng.flclash.motion",
+        "sha256": "423ed7ca31608b5e02f63f11a65e0054b74e6db2098d93152040cd6d02be7e26",
+        "removed": true
+      },
+      {
+        "package": "com.lonnnnnng.flclash.performance",
+        "sha256": "986d94100cc6670d41ca472f9519e62052e252c6956de46c6ad6c32d20d278ea",
+        "removed": true
+      },
+      {
+        "path": "/data/misc/perfetto-traces/menu-110-diagnostic-r1.perfetto-trace",
+        "sha256": "fa88a25a5ab7b056ccbab3fcb5e9676afbe2fc66c5a5fd82c968edfe6636dc74",
+        "removed": true
+      },
+      {
+        "path": "/data/misc/perfetto-traces/menu-110-diagnostic-r2.perfetto-trace",
+        "sha256": "99968a9bc683eacd718b99dc2cdb247432d254699cf121343cc6517092593798",
+        "removed": true
+      },
+      {
+        "path": "/data/misc/perfetto-traces/menu-110-optimized-r1.perfetto-trace",
+        "sha256": "ac2fdf381ef4a5db8ace23975e664e81f50cc0e9f109cc96996055cd53013551",
+        "removed": true
+      },
+      {
+        "path": "/data/misc/perfetto-traces/menu-110-baseline-r3.perfetto-trace",
+        "sha256": "d9a7726146232b6dfc1521c4c5e8f6e23ea8abbc71ce09faf004b40ee09e15c6",
+        "removed": true
+      },
+      {
+        "path": "/data/misc/perfetto-traces/menu-110-optimized-r2.perfetto-trace",
+        "sha256": "35493a0f617561c744660626e90b9b98716e769d49c1a1223bdd7a8d707b0401",
+        "removed": true
+      }
+    ],
+    "settingsUnchanged": true,
+    "originalYamlUnchanged": true,
+    "referenceInstallsUnchanged": true
+  },
+  "committed": false,
+  "pushed": false,
+  "released": false,
+  "publicVersion": "0.1.25",
+  "stableOverallGainVerified": false,
+  "gpuFenceAttributed": false,
+  "windowDoubleCreationObserved": false,
+  "sourceSha256": {
+    "android/app/src/main/kotlin/com/lonnnnnng/flclash/ui/AppGlyphs.kt": "f2a388801a1cc2353347a0c27e3ea2588c0bffb0fad7ccfea96583f5d52a19b7",
+    "android/app/src/main/kotlin/com/lonnnnnng/flclash/ui/ProfilePageComponents.kt": "9d983c6db8125306725fbb29549e0bc6c862280f279de958770eae23267d34be",
+    "android/tests/instrumented/QrGlyphParityInstrumentedTest.kt": "0c5040589c27ec9e2cde42f6e676dd2d41d86b717ed0ac54f08c22bbd806435b",
+    "tool/perfetto_menu_add_window_chain.sql": "323a40cd7d9e224601b07cd22b33b0eef92d16625fd21f62f355ef430dba37db"
+  },
+  "releaseMarkerRemoved": true,
+  "releaseSha256": "ab5681954f02cc68241c17cc29aad82100c108f6e358e8342df20dd9f7a48746"
+}

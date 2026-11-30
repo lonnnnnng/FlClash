@@ -1291,6 +1291,14 @@ class CoreRuntimeManager(
         }
     }
 
+    suspend fun getRuntimeRules(position: com.lonnnnnng.flclash.core.CoreRulePosition): Result<com.lonnnnnng.flclash.core.CoreRuntimeRulePage> =
+        transitionLock.withLock {
+            runCatching {
+                check(mutableState.value == CoreRuntimeStatus.RUNNING) { "请先启动核心" }
+                bridge.getRuntimeRules(position)
+            }
+        }
+
     suspend fun clearDnsCache(): Result<Unit> = transitionLock.withLock {
         try {
             check(bridge.clearDnsCache()) { "清除 DNS 缓存失败" }

@@ -11,7 +11,6 @@
     <string name="text_d05b4a502dbf" formatted="false">"未启用的核心字段沿用配置正文；测速地址用作代理组未单独设置时的探测地址。"</string>
     <string name="text_5b3f857f5fbd" formatted="false">"编辑测速地址"</string>
     <string name="text_22dbcd7c38fc" formatted="false">"DNS详情"</string>
-    <!-- 作者 long：中英界面文案共用稳定资源键；花括号参数由 AppText 一次替换，避免参数内容被再次解释。 -->
     <string name="text_000d1ddc0117" formatted="false">"WebDAV 密码不能为空"</string>
     <string name="text_00356056ade9" formatted="false">"第 {0} 行 Provider map 格式无效"</string>
     <string name="text_005b1ce816dd" formatted="false">"编辑草稿恢复失败"</string>
@@ -2183,4 +2182,24 @@
     <string name="text_ba21906ef937" formatted="false">"Nameserver 的结果被 Fallback 过滤判定为污染时，改用这些服务器的结果。"</string>
     <string name="text_b0d173a9b37a" formatted="false">"仅用于解析代理服务器的域名。"</string>
     <string name="text_756235cccb5c" formatted="false">"用于解析直连连接的域名。"</string>
+    <string name="text_e8ab8908905e" formatted="false">"失败类别"</string>
+    <string name="text_504b8dd36dcd" formatted="false">"拨号目标"</string>
+    <string name="text_b8c4ccccc7dc" formatted="false">"实际命中规则"</string>
+    <string name="text_1a28bfbd9de7" formatted="false">"规则位置"</string>
+    <string name="text_38fa704058b3" formatted="false">"{0} · 序号 {1}"</string>
+    <string name="text_003f3ed70f09" formatted="false">"默认规则"</string>
+    <string name="text_8d134038a472" formatted="false">"定位运行规则"</string>
+    <string name="text_382df57a7694" formatted="false">"正在读取运行规则…"</string>
+    <string name="text_994300206a53" formatted="false">"规则表已变化或无法读取"</string>
+    <string name="text_08aad4b541ee" formatted="false">"规则表已变化，无法核实"</string>
+    <string name="text_12d15473a761" formatted="false">"运行规则"</string>
+    <string name="text_7a688306423b" formatted="false">"内容"</string>
+    <string name="text_79c4d0003976" formatted="false">"本请求上下文收到的 DNS 查询"</string>
+    <string name="text_c4cf592620a5" formatted="false">"响应状态"</string>
+    <string name="text_7ac048082b42" formatted="false">"缓存结果"</string>
+    <string name="text_e7648382229c" formatted="false">"省略的查询"</string>
+    <string name="text_3e13b80beb4b" formatted="false">"连接被拒绝"</string>
+    <string name="text_314fabd4fdc3" formatted="false">"网络不可达"</string>
+    <string name="text_3a577c9dabb1" formatted="false">"DNS 解析失败"</string>
+    <string name="text_c32fd6fba826" formatted="false">"握手失败"</string>
 </resources>

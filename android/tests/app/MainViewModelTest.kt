@@ -40,6 +40,37 @@ class MainViewModelTest {
         assertEquals(80, updated.requests.single().download)
     }
 
+    @Test fun closedRequestIsStickyInHistoryDiagnosticAndExport() {
+        val original = connection("terminal")
+        val closed = CoreEvent.RequestTraffic(listOf(CoreTrafficUpdate("terminal", 40, 80, closed = true)))
+        val late = CoreEvent.RequestTraffic(listOf(CoreTrafficUpdate("terminal", 1, 2)))
+        val history = RequestsUiState().apply(CoreEvent.Request(original)).apply(closed).apply(closed).apply(late).apply(CoreEvent.Request(original))
+        assertEquals(1, history.requests.size)
+        assertTrue(history.requests.single().closed)
+        assertEquals(40L, history.requests.single().upload)
+        assertEquals(80L, history.requests.single().download)
+        val diagnostic = DiagnosticSessionUiState(status = DiagnosticSessionStatus.RUNNING)
+            .withEvent(CoreEvent.Request(original)).withEvent(closed).withEvent(late).withEvent(CoreEvent.Request(original))
+        assertEquals(history.requests, diagnostic.requests)
+        assertTrue(formatDiagnosticForExport(diagnostic).contains("\tclosed"))
+        assertTrue(RequestsUiState().apply(closed).requests.isEmpty())
+        assertTrue(DiagnosticSessionUiState(status = DiagnosticSessionStatus.RUNNING).withEvent(closed).requests.isEmpty())
+    }
+
+    @Test fun completedDiagnosticOnlyEnrichesExistingIdsWithLateTerminal() {
+        for (status in listOf(DiagnosticSessionStatus.PASS, DiagnosticSessionStatus.FAIL)) {
+            val initial = DiagnosticSessionUiState(status = status, finishedAtMillis = 20, requests = listOf(connection("old")))
+            val ignored = initial.withEvent(CoreEvent.Request(connection("new")))
+                .withEvent(CoreEvent.RequestTraffic(listOf(CoreTrafficUpdate("old", 99, 99))))
+            assertEquals(initial, ignored)
+            val closed = ignored.withEvent(CoreEvent.RequestTraffic(listOf(CoreTrafficUpdate("old", 100, 200, true), CoreTrafficUpdate("new", 1, 1, true))))
+            assertEquals(status, closed.status); assertEquals(20L, closed.finishedAtMillis)
+            assertEquals(1, closed.requests.size); assertTrue(closed.requests.single().closed)
+            assertEquals(200L, closed.requests.single().download)
+        }
+        assertEquals(DiagnosticSessionUiState(), DiagnosticSessionUiState().withEvent(CoreEvent.RequestTraffic(listOf(CoreTrafficUpdate("new", 1, 1, true)))))
+    }
+
     @Test
     fun `request history keeps only the newest entries`() {
         val state = (1..2_005).fold(RequestsUiState()) { current, index ->

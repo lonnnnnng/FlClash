@@ -163,7 +163,9 @@ class DashboardTestActivity : ComponentActivity() {
                                 onReorder = { order -> serviceOrderSaveCount++; serviceState = serviceState.copy(settings = serviceState.settings.copy(order = order)) },
                                 onRefreshExit = { node -> serviceState = serviceState.copy(exits = serviceState.exits + (node to OutboundIpUiState(isLoading = true))) },
                                 onOpenQuality = { node -> serviceState = serviceState.copy(qualityNode = node, exits = serviceState.exits + (node to serviceState.exits.getValue(node).copy(qualityLoading = true))) },
-                                onCloseQuality = { serviceState = serviceState.copy(qualityNode = null) },
+                                onOpenServiceQuality = { target -> serviceState = serviceState.copy(qualityTarget = target, qualityNode = null,
+                                    serviceExits = serviceState.serviceExits + (target to serviceState.serviceExits.getValue(target).copy(qualityLoading = true))) },
+                                onCloseQuality = { serviceState = serviceState.copy(qualityNode = null, qualityTarget = null) },
                                 onRefreshQuality = { serviceState.qualityNode?.let { node -> serviceState = serviceState.copy(exits = serviceState.exits + (node to serviceState.exits.getValue(node).copy(qualityLoading = true))) } },
                             )
                             if (scenario == DashboardScenario.VPN) DashboardVpnCard(vpnState, vpnBusy,
@@ -310,11 +312,26 @@ class DashboardTestActivity : ComponentActivity() {
         serviceState = serviceState.copy(exits = mapOf("DIRECT" to exit))
     }
     fun finishServiceQuality(success: Boolean) {
+        serviceState.qualityTarget?.let { target ->
+            val entry = serviceState.serviceExits.getValue(target)
+            serviceState = serviceState.copy(serviceExits = serviceState.serviceExits + (target to entry.copy(qualityLoading = false,
+                quality = if (success) IpQuality(checkNotNull(entry.info).ip, IpQualitySource.IP_QUERY, IpType.HOSTING) else null)))
+            return
+        }
         val node = serviceState.qualityNode ?: return
         val entry = serviceState.exits.getValue(node)
         serviceState = serviceState.copy(exits = serviceState.exits + (node to entry.copy(qualityLoading = false,
             quality = if (success) IpQuality(checkNotNull(entry.info).ip, IpQualitySource.IP_QUERY, IpType.HOSTING, "示例组织", 64512) else null,
             qualityFailures = if (success) emptyMap() else mapOf(IpQualitySource.IP_QUERY to IpSourceFailure.RATE_LIMITED))))
+    }
+
+    fun showServiceSpecificExits(dark: Boolean = true, refreshing: Boolean = false) {
+        showServiceExit(ip = "8.8.8.8", dark = dark)
+        val target = com.lonnnnnng.flclash.core.ServiceTarget.GOOGLE
+        val original = serviceState.entries.getValue(target)
+        serviceState = serviceState.copy(entries = serviceState.entries + (target to original.copy(refreshing = refreshing,
+            result = original.result!!.copy(status = com.lonnnnnng.flclash.core.ServiceStatus.TIMEOUT, ip = "1.1.1.1", region = "AU"))),
+            serviceExits = mapOf(target to OutboundIpUiState(info = OutboundIpInfo("1.1.1.1", "AU"))))
     }
 
     fun showIntranetScenario(address: String? = "192.168.1.10", loading: Boolean = false, error: Boolean = false) {

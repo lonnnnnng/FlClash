@@ -17,6 +17,22 @@ internal val ConnectionDetailSaver = Saver<CoreConnection?, Bundle>(
                 putStringArrayList("chains", ArrayList(it.chains))
                 putString("rule", it.rule)
                 putString("rulePayload", it.rulePayload)
+                putBoolean("closed", it.closed)
+                putBoolean("failed", it.failed)
+                putString("failureCategory", it.failureCategory)
+                putString("attemptedTarget", it.attemptedTarget)
+                it.observation?.let { observation ->
+                    putString("observation", org.json.JSONObject().apply {
+                        observation.rule?.let { rule -> put("rule", org.json.JSONObject().put("generation", rule.generation)
+                            .put("scope", rule.scope).put("index", rule.index)) }
+                        put("dnsOmitted", observation.dnsOmitted)
+                        put("dns", org.json.JSONArray().apply {
+                            observation.dns.forEach { lookup -> put(org.json.JSONObject().put("domain", lookup.domain)
+                                .put("type", lookup.type).put("initiator", lookup.initiator).put("status", lookup.status)
+                                .put("cached", lookup.cached).put("addresses", org.json.JSONArray(lookup.addresses))) }
+                        })
+                    }.toString())
+                }
                 with(it.metadata) {
                     putString("network", network)
                     putString("sourceIp", sourceIp)
@@ -48,6 +64,23 @@ internal val ConnectionDetailSaver = Saver<CoreConnection?, Bundle>(
             chains = saved.getStringArrayList("chains").orEmpty(),
             rule = saved.getString("rule").orEmpty(),
             rulePayload = saved.getString("rulePayload").orEmpty(),
+            closed = saved.getBoolean("closed"),
+            failed = saved.getBoolean("failed"),
+            failureCategory = saved.getString("failureCategory").orEmpty(),
+            attemptedTarget = saved.getString("attemptedTarget").orEmpty(),
+            observation = saved.getString("observation")?.let { encoded -> runCatching {
+                val value = org.json.JSONObject(encoded)
+                val rule = value.optJSONObject("rule")?.let { position ->
+                    com.lonnnnnng.flclash.core.CoreRulePosition(position.getLong("generation"), position.getString("scope"), position.getInt("index"))
+                }
+                val dns = value.optJSONArray("dns")?.let { rows -> (0 until rows.length()).mapNotNull { index ->
+                    rows.optJSONObject(index)?.let { row -> com.lonnnnnng.flclash.core.CoreRequestDnsLookup(
+                        row.optString("domain"), row.optString("type"), row.optString("initiator"), row.optString("status"),
+                        row.optBoolean("cached"), row.optJSONArray("addresses")?.let { addresses -> (0 until addresses.length()).map { addresses.optString(it) } }.orEmpty(),
+                    ) }
+                } }.orEmpty()
+                com.lonnnnnng.flclash.core.CoreRequestObservation(rule, dns, value.optInt("dnsOmitted").coerceAtLeast(0))
+            }.getOrNull() },
             metadata = CoreConnectionMetadata(
                 network = saved.getString("network").orEmpty(),
                 sourceIp = saved.getString("sourceIp").orEmpty(),

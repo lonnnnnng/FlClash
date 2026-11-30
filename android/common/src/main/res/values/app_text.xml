@@ -11,7 +11,6 @@
     <string name="text_d05b4a502dbf" formatted="false">"Unset core overrides inherit values from the profile; the test URL is used when a proxy group has no URL of its own."</string>
     <string name="text_5b3f857f5fbd" formatted="false">"Edit test URL"</string>
     <string name="text_22dbcd7c38fc" formatted="false">"DNS details"</string>
-    <!-- 作者 long：中英界面文案共用稳定资源键；花括号参数由 AppText 一次替换，避免参数内容被再次解释。 -->
     <string name="text_000d1ddc0117" formatted="false">"WebDAV password cannot be empty"</string>
     <string name="text_00356056ade9" formatted="false">"Line {0}: Invalid provider map format"</string>
     <string name="text_005b1ce816dd" formatted="false">"Failed to restore editing draft"</string>
@@ -2183,4 +2182,24 @@
     <string name="text_ba21906ef937" formatted="false">"Uses these servers when the fallback filter rejects the Nameserver results."</string>
     <string name="text_b0d173a9b37a" formatted="false">"Only resolves proxy server hostnames."</string>
     <string name="text_756235cccb5c" formatted="false">"Resolves hostnames for direct connections."</string>
+    <string name="text_e8ab8908905e" formatted="false">"Failure type"</string>
+    <string name="text_504b8dd36dcd" formatted="false">"Dial target"</string>
+    <string name="text_b8c4ccccc7dc" formatted="false">"Matched rule"</string>
+    <string name="text_1a28bfbd9de7" formatted="false">"Rule position"</string>
+    <string name="text_38fa704058b3" formatted="false">"{0} · index {1}"</string>
+    <string name="text_003f3ed70f09" formatted="false">"Default rules"</string>
+    <string name="text_8d134038a472" formatted="false">"Locate runtime rule"</string>
+    <string name="text_382df57a7694" formatted="false">"Reading runtime rules…"</string>
+    <string name="text_994300206a53" formatted="false">"Rule table changed or unavailable"</string>
+    <string name="text_08aad4b541ee" formatted="false">"Rule table changed; unable to verify"</string>
+    <string name="text_12d15473a761" formatted="false">"Runtime rule"</string>
+    <string name="text_7a688306423b" formatted="false">"Content"</string>
+    <string name="text_79c4d0003976" formatted="false">"DNS results received in this request context"</string>
+    <string name="text_c4cf592620a5" formatted="false">"Response status"</string>
+    <string name="text_7ac048082b42" formatted="false">"Cached result"</string>
+    <string name="text_e7648382229c" formatted="false">"Omitted lookups"</string>
+    <string name="text_3e13b80beb4b" formatted="false">"Connection refused"</string>
+    <string name="text_314fabd4fdc3" formatted="false">"Network unreachable"</string>
+    <string name="text_3a577c9dabb1" formatted="false">"DNS resolution failed"</string>
+    <string name="text_c32fd6fba826" formatted="false">"Handshake failed"</string>
 </resources>

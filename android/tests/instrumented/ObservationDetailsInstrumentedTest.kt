@@ -26,6 +26,58 @@ class ObservationDetailsInstrumentedTest {
     private fun dns() = CoreDnsQuery("api.example.test", "A", "client", "1.1.1.1", true,
         listOf("192.0.2.10"), "NOERROR", "", 24L, "2026-10-28T00:00:00Z")
 
+    @Test fun failedDialShowsExactRulePositionAndRequestContextDns() {
+        val restoration = androidx.compose.ui.test.junit4.StateRestorationTester(composeRule)
+        var ruleLookupCalls = 0
+        val failed = connection(1).copy(
+            closed = true, failed = true, failureCategory = "timeout", attemptedTarget = "Proxy-A",
+            observation = CoreRequestObservation(
+                CoreRulePosition(9, "fixture", 2),
+                listOf(CoreRequestDnsLookup("host1.example.test", "A", "direct", "NOERROR", false, listOf("192.0.2.8"))),
+                1,
+            ),
+        )
+        restoration.setContent {
+            KClashTheme {
+                ObservationPage(
+                    RequestsUiState(listOf(failed)), DnsUiState(), LogsUiState(), CoreRuntimeStatus.RUNNING,
+                    ObservationTab.REQUESTS.ordinal, {}, {}, {}, {},
+                    onLookupRuntimeRule = { position ->
+                        ruleLookupCalls++
+                        assertEquals(CoreRulePosition(9, "fixture", 2), position)
+                        CoreRuntimeRulePage(9, "fixture", 5, listOf(
+                            CoreRuntimeRule(0, "DOMAIN", "other.example", "DIRECT"),
+                            CoreRuntimeRule(1, "DOMAIN-SUFFIX", "example.test", "Proxy-A"),
+                            CoreRuntimeRule(2, "MATCH", "", "REJECT"),
+                        ), false)
+                    },
+                )
+            }
+        }
+        composeRule.onNodeWithTag("request_row_0").performTouchInput {
+            click(androidx.compose.ui.geometry.Offset(width / 2f, height * .2f))
+        }
+        composeRule.onNodeWithTag("connections_detail_title").assertIsDisplayed()
+        composeRule.onNodeWithTag("connections_detail_dialog", useUnmergedTree = true).printToLog("failed-request-detail")
+        composeRule.onNodeWithTag("connection_detail_状态").assertTextContains("连接失败")
+        composeRule.onNodeWithTag("connection_detail_失败类别").assertTextContains("超时")
+        composeRule.onNodeWithTag("connection_detail_拨号目标").assertTextContains("Proxy-A")
+        composeRule.onNodeWithTag("connection_detail_规则位置").assertTextEquals("规则位置", "fixture · 序号 3")
+        composeRule.onNodeWithTag("request_runtime_rule_lookup").performScrollTo().performClick()
+        composeRule.waitForIdle()
+        composeRule.runOnIdle { assertEquals(1, ruleLookupCalls) }
+        composeRule.onNodeWithTag("connection_detail_类型").assertTextContains("MATCH")
+        composeRule.onAllNodesWithTag("connection_detail_目标")[1].assertTextContains("REJECT")
+        composeRule.onNodeWithTag("connection_detail_1. host1.example.test (A) · 响应状态").assertTextContains("NOERROR")
+        composeRule.onNodeWithTag("connection_detail_省略的查询").performScrollTo().assertTextContains("1")
+        restoration.emulateSavedInstanceStateRestore()
+        composeRule.onNodeWithTag("connection_detail_状态").assertTextContains("连接失败")
+        composeRule.onNodeWithTag("connection_detail_规则位置").assertTextEquals("规则位置", "fixture · 序号 3")
+        composeRule.onNodeWithTag("connection_detail_1. host1.example.test (A) · 响应状态").assertTextContains("NOERROR")
+        composeRule.onNodeWithTag("connection_detail_拨号目标").assertTextContains("Proxy-A")
+        composeRule.onNodeWithTag("connections_detail_close").performClick()
+    }
+
     @Test fun fourTabsSearchCompleteListsAndKeepIndependentQueries() {
         composeRule.setContent {
             var tab by remember { mutableIntStateOf(0) }
@@ -136,6 +188,21 @@ class ObservationDetailsInstrumentedTest {
         composeRule.onNodeWithTag("logs_empty_state").assertIsDisplayed()
         tab("requests")
         composeRule.onNodeWithTag("request_row_0").assertIsDisplayed()
+    }
+
+    @Test fun requestDetailReceivesCloseAndRestorationKeepsTerminalAfterHistoryClear() {
+        val restoration = androidx.compose.ui.test.junit4.StateRestorationTester(composeRule)
+        var state by mutableStateOf(RequestsUiState(listOf(connection(7))))
+        restoration.setContent { KClashTheme { RequestsDialog(state, onDismiss = {}) } }
+        composeRule.onNodeWithTag("request_row_0").performTouchInput { click(androidx.compose.ui.geometry.Offset(width / 2f, height * .2f)) }
+        composeRule.onNodeWithTag("connection_detail_状态").assertDoesNotExist()
+        composeRule.runOnIdle { state = state.apply(CoreEvent.RequestTraffic(listOf(CoreTrafficUpdate("connection-7", 10, 20, true)))) }
+        composeRule.onNodeWithTag("connection_detail_状态").assertTextContains("已关闭")
+        composeRule.runOnIdle { state = RequestsUiState() }
+        restoration.emulateSavedInstanceStateRestore()
+        composeRule.onNodeWithTag("connection_detail_状态").assertTextContains("已关闭")
+        composeRule.onNodeWithTag("connections_detail_close").performClick()
+        composeRule.onNodeWithTag("requests_empty_state").assertIsDisplayed()
     }
 
     @Test fun connectionDetailsKeepSnapshotAfterPollingRemovesRow() {

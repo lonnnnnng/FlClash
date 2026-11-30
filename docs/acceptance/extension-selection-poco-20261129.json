@@ -1,0 +1,334 @@
+{
+  "id": "KUI-VIS-109",
+  "date": "2026-11-29",
+  "sourceBase": "0b36726349b1747311028dc393c092572e0ea2a2",
+  "coreCommit": "a21457eee86c81e891f2cd25419971833efa66d2",
+  "device": {
+    "model": "POCO F2 Pro",
+    "serial": "31936bb6",
+    "api": 36
+  },
+  "artifactRoot": "/Users/long/Documents/CodexProjects/clash-kotlin/acceptance-artifacts/extension-selection-poco-20261129",
+  "sourceManifest": "/Users/long/Documents/CodexProjects/clash-kotlin/acceptance-artifacts/extension-selection-poco-20261129/source-final3.json",
+  "publicVersion": "0.1.25",
+  "glassDefault": false,
+  "build": {
+    "jvm": {
+      "tests": 634,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "lint": {
+      "motionBenchmark": {
+        "Error": 0,
+        "Warning": 12,
+        "Hint": 1
+      },
+      "release": {
+        "Error": 0,
+        "Warning": 12,
+        "Hint": 1
+      }
+    },
+    "releaseDex": {
+      "apk": "android/app/build/outputs/apk/release/app-release-unsigned.apk",
+      "registrars": [
+        {
+          "class": "com.google.mlkit.common.internal.CommonComponentRegistrar",
+          "publicNoArgConstructor": true,
+          "concrete": true
+        },
+        {
+          "class": "com.google.mlkit.vision.barcode.internal.BarcodeRegistrar",
+          "publicNoArgConstructor": true,
+          "concrete": true
+        },
+        {
+          "class": "com.google.mlkit.vision.common.internal.VisionCommonRegistrar",
+          "publicNoArgConstructor": true,
+          "concrete": true
+        }
+      ],
+      "errors": [],
+      "passed": true
+    },
+    "logs": [
+      "/Users/long/Documents/CodexProjects/clash-kotlin/acceptance-artifacts/extension-selection-poco-20261129/build-motion.log",
+      "/Users/long/Documents/CodexProjects/clash-kotlin/acceptance-artifacts/extension-selection-poco-20261129/build-release.log",
+      "/Users/long/Documents/CodexProjects/clash-kotlin/acceptance-artifacts/extension-selection-poco-20261129/build-test3.log"
+    ],
+    "testSourceBoundary": "20 component methods ran original test APK; production source and these methods unchanged; final test3 only adds/fixes natural route driver"
+  },
+  "tests": [
+    {
+      "class": "com.lonnnnnng.flclash.ui.ProfileExtensionEditorInstrumentedTest",
+      "test": "targetGroupShowsOnlyCurrentCheckAndFollowRemainsSelectableAcrossThemes",
+      "code": 0
+    },
+    {
+      "class": "com.lonnnnnng.flclash.ui.ProfileExtensionEditorInstrumentedTest",
+      "test": "presetsOnlyShowSelectedChecksAndRestoreWithoutApplyingAcrossThemes",
+      "code": 0
+    },
+    {
+      "class": "com.lonnnnnng.flclash.ui.ProfileExtensionEditorInstrumentedTest",
+      "test": "bottomSearchKeepsImeSelectionAndRestorationInBothRulePages",
+      "code": 0
+    },
+    {
+      "class": "com.lonnnnnng.flclash.ui.ProfileExtensionEditorInstrumentedTest",
+      "test": "externallyRemovedVisibleSelectionClosesConfirmationButKeepsHiddenChoice",
+      "code": 0
+    },
+    {
+      "class": "com.lonnnnnng.flclash.ui.ProfileExtensionEditorInstrumentedTest",
+      "test": "rightRoundSelectionKeepsNeutralGroupAndBodyFollowsSelectionMode",
+      "code": 0
+    },
+    {
+      "class": "com.lonnnnnng.flclash.ui.ProfileExtensionEditorInstrumentedTest",
+      "test": "subpageTransitionsReverseAndOwnerChangeDropsOutgoingState",
+      "code": 0
+    },
+    {
+      "class": "com.lonnnnnng.flclash.ui.ProfileExtensionEditorInstrumentedTest",
+      "test": "presetsKeepLogicalRuleAndNoncurrentProfileHasNoApplyButton",
+      "code": 0
+    },
+    {
+      "class": "com.lonnnnnng.flclash.ui.ProfileExtensionEditorInstrumentedTest",
+      "test": "pendingBatchDeleteBlocksRepeatedConfirmAndCancelUntilAcknowledged",
+      "code": 0
+    },
+    {
+      "class": "com.lonnnnnng.flclash.ui.ProfileExtensionEditorInstrumentedTest",
+      "test": "targetSearchRestoresWithoutSelectingAndLongTargetRemainsReachable",
+      "code": 0
+    },
+    {
+      "class": "com.lonnnnnng.flclash.ui.ProfileExtensionEditorInstrumentedTest",
+      "test": "rulesFormReorderAndBatchDeletePersistTheDisplayedOrder",
+      "code": 0
+    },
+    {
+      "class": "com.lonnnnnng.flclash.ui.ProfileExtensionEditorInstrumentedTest",
+      "test": "selectionNeverLeaksAcrossProfileOrGlobalSubpage",
+      "code": 0
+    },
+    {
+      "class": "com.lonnnnnng.flclash.ui.ProfileExtensionEditorInstrumentedTest",
+      "test": "externallyRemovedRulesShrinkConfirmationAndNeverDeleteEmptySelection",
+      "code": 0
+    },
+    {
+      "class": "com.lonnnnnng.flclash.ui.ProfileExtensionEditorInstrumentedTest",
+      "test": "failedBatchDeleteKeepsSelectionAndConfirmationForRetry",
+      "code": 0
+    },
+    {
+      "class": "com.lonnnnnng.flclash.ui.ProfileExtensionEditorInstrumentedTest",
+      "test": "ruleColumnsPreserveLogicalPayloadNoResolveAndLongTargetAcrossThemes",
+      "code": 0
+    },
+    {
+      "class": "com.lonnnnnng.flclash.ui.ProfileExtensionEditorInstrumentedTest",
+      "test": "compactRuleDragUsesMeasuredRowAndRetainsSelectionControl",
+      "code": 0
+    },
+    {
+      "class": "com.lonnnnnng.flclash.ui.ProfileExtensionEditorInstrumentedTest",
+      "test": "threePagesKeepIndependentScrollThroughBackAndRestoration",
+      "code": 0
+    },
+    {
+      "class": "com.lonnnnnng.flclash.ui.ProfileExtensionEditorInstrumentedTest",
+      "test": "globalControlsSearchDisableAndEditKeepStableRuleIdentity",
+      "code": 0
+    },
+    {
+      "class": "com.lonnnnnng.flclash.ui.ProfileExtensionEditorInstrumentedTest",
+      "test": "titleAndBodyShareDisplacementAndOneWindowAcrossForwardAndBack",
+      "code": 0
+    },
+    {
+      "class": "com.lonnnnnng.flclash.ui.ProfileExtensionEditorInstrumentedTest",
+      "test": "standardScriptAndAppliedStatesRenderAcrossThemes",
+      "code": 0
+    },
+    {
+      "class": "com.lonnnnnng.flclash.ui.ProfileExtensionEditorInstrumentedTest",
+      "test": "filteredBatchDeleteOnlyRemovesVisibleSelectionAndKeepsHiddenSelection",
+      "code": 0
+    },
+    {
+      "class": "com.lonnnnnng.flclash.ui.VisualMotionNaturalInstrumentedTest",
+      "test": "parentRowsAndExtensionPagesUseNaturalFramesAcrossThemes",
+      "code": 0
+    },
+    {
+      "class": "com.lonnnnnng.flclash.ui.MainGlobalRulesNaturalInstrumentedTest",
+      "test": "rulesFormImeDiscardSaveAndDnsSelectorUseNaturalFrames",
+      "code": 0
+    }
+  ],
+  "pngCount": 73,
+  "apks": {
+    "app": {
+      "path": "/Users/long/Documents/CodexProjects/clash-kotlin/acceptance-artifacts/extension-selection-poco-20261129/installed-app.apk",
+      "bytes": 67585245,
+      "sha256": "04ee333be85eab13fab7c202b94bef40886bd326b6b4252f5a837e907f287149"
+    },
+    "componentTest": {
+      "path": "/Users/long/Documents/CodexProjects/clash-kotlin/acceptance-artifacts/extension-selection-poco-20261129/installed-test.apk",
+      "bytes": 3390659,
+      "sha256": "acd3cb2a0fff1274673c9730af00fadee72be56f0a976be22df2f1e2253689cc"
+    },
+    "finalTest": {
+      "path": "/Users/long/Documents/CodexProjects/clash-kotlin/acceptance-artifacts/extension-selection-poco-20261129/installed-test3.apk",
+      "bytes": 3390947,
+      "sha256": "42b7a714e51772a00a2aa4f00a3ce39774288a9b5badf8eb70977fab5574734e"
+    },
+    "release": {
+      "path": "/Users/long/Documents/CodexProjects/clash-kotlin/acceptance-artifacts/extension-selection-poco-20261129/release-unsigned.apk",
+      "bytes": 49607341,
+      "sha256": "5ef2025f1692904282e08c84ebcf963d358951b5d68fe55aa2d0054bbe0a1410"
+    }
+  },
+  "testCount": 22,
+  "videos": {
+    "reference": {
+      "streams": [
+        {
+          "width": 1080,
+          "height": 2400,
+          "duration": "52.964433",
+          "nb_frames": "419"
+        }
+      ],
+      "frameCount": 419,
+      "monotonicPts": true
+    },
+    "extension": {
+      "streams": [
+        {
+          "width": 1080,
+          "height": 2400,
+          "duration": "52.425256",
+          "nb_frames": "1489"
+        }
+      ],
+      "frameCount": 1489,
+      "monotonicPts": true
+    },
+    "mainRules": {
+      "streams": [
+        {
+          "width": 1080,
+          "height": 2400,
+          "duration": "48.561411",
+          "nb_frames": "1292"
+        }
+      ],
+      "frameCount": 1292,
+      "monotonicPts": true
+    }
+  },
+  "reference": {
+    "package": "com.lonnnnnng.kclash.reference.full.dev",
+    "version": "0.9.3",
+    "code": 2026110401,
+    "runtimeSource": "be84736605527034689c95bf27828ff27d912c5e",
+    "currentSource": "deba70d80d2af509171f9c6465de9d14719f0399",
+    "currentPrism": "cae9a43572bddb9b20b9350ef7fde3f434a758c7",
+    "realSafImport": true,
+    "source": "byte-identical local1.yaml temporary copy; never uploaded",
+    "scope": "temporary profile QUIC/STUN rows; select one/body select second/clear selection; target DIRECT then follow; presets cancel; temporary profile deleted through UI",
+    "globalRulesModified": false,
+    "vpnStarted": false,
+    "safeModeDoesNotProveNoCoreInitialization": true
+  },
+  "cleanup": {
+    "cleanup": [
+      {
+        "package": "com.lonnnnnng.flclash.motion.test",
+        "sha256": "42b7a714e51772a00a2aa4f00a3ce39774288a9b5badf8eb70977fab5574734e",
+        "removed": true
+      },
+      {
+        "package": "com.lonnnnnng.flclash.motion",
+        "sha256": "04ee333be85eab13fab7c202b94bef40886bd326b6b4252f5a837e907f287149",
+        "removed": true
+      },
+      {
+        "path": "/sdcard/Movies/vis109-flutter-selection.mp4",
+        "sha256": "8edf86451e03cc20c343316715213dd3685de828f3274328fb59a98d00114c53",
+        "removed": true
+      },
+      {
+        "path": "/sdcard/Movies/vis109-extension-natural.mp4",
+        "sha256": "1fef50cb0833d07f0665d38b08e2000b9afab84f7b7b29f4d086a9b984263c94",
+        "removed": true
+      },
+      {
+        "path": "/sdcard/Movies/vis109-extension-natural-final.mp4",
+        "sha256": "aa3fd8c76f286e4e30832664bcb1ca239b118e10ca16e2886c0c59125eb00e76",
+        "removed": true
+      },
+      {
+        "path": "/sdcard/Movies/vis109-main-rules-natural.mp4",
+        "sha256": "f98f58ed053144bbd6a810e3c68dbebc6b786d015540fb95695db3f0f35b1367",
+        "removed": true
+      },
+      {
+        "path": "/sdcard/Movies/vis109-main-rules-natural-final.mp4",
+        "sha256": "ca9952d2213d77a97e0af56fed7e30d3fb86c343ab635e4c094c1f61a9e88d78",
+        "removed": true
+      },
+      {
+        "path": "/sdcard/Download/vis109-original.yaml",
+        "sha256": "7536dd03c962ad47a076feea860c3a573f338024e60c2853685d91b18aeee8d7",
+        "removed": true
+      },
+      {
+        "path": "/sdcard/Download/vis109-reference-window.xml",
+        "sha256": "f23ded79f68c6f0724fcc3b3fdaf97abae0a0aa5bcb2b10f11381e50e043ef26",
+        "removed": true
+      }
+    ],
+    "settingsUnchanged": true,
+    "originalYamlUnchanged": true,
+    "referenceInstallUnchanged": true,
+    "referenceRestored": {
+      "temporaryFileProfileDeletedThroughUi": true,
+      "temporaryProfileRulesRemovedWithProfile": true,
+      "globalRulesNotModified": true,
+      "emptyProfilesObserved": true
+    },
+    "input": {
+      "sha256": "7536dd03c962ad47a076feea860c3a573f338024e60c2853685d91b18aeee8d7",
+      "bytes": 34220,
+      "mtimeNs": 1794392072317864361
+    }
+  },
+  "failures": [
+    {
+      "path": "/Users/long/Documents/CodexProjects/clash-kotlin/acceptance-artifacts/extension-selection-poco-20261129/extension-natural",
+      "cause": "natural driver incorrectly required target text node itself clickable; fixed touch at observed text bounds; production unchanged"
+    },
+    {
+      "path": "/Users/long/Documents/CodexProjects/clash-kotlin/acceptance-artifacts/extension-selection-poco-20261129/main-rules-natural",
+      "cause": "first launch notification prompt blocked Tools; independent package permission granted and same route passed"
+    }
+  ],
+  "limits": [
+    "No full pixel/frame parity claimed",
+    "Old reference group corner24 vs latest source26; fonts differ",
+    "Target remains full page vs Flutter Sheet; rule target remains page vs anchored Popup",
+    "Sorting mode/buttons remain; not latest direct reorder lift animation",
+    "No menu Perfetto, network/core or latency A/B/A run in this group"
+  ],
+  "committed": false,
+  "pushed": false,
+  "released": false
+}

@@ -840,6 +840,30 @@ class DashboardInstrumentedTest {
         }
     }
 
+    @Test fun serviceOwnIpKeepsTerminalWhileRecheckingAndQualityUsesThatAddress() {
+        assertPortraitDefaultFontConfiguration()
+        for (dark in listOf(true, false)) {
+            composeRule.activityRule.scenario.onActivity { it.showServiceSpecificExits(dark, refreshing = true) }
+            composeRule.onNodeWithTag("service_card_google", useUnmergedTree = true).assertTextEquals("超时")
+            composeRule.onNodeWithTag("dashboard_service_card").performClick()
+            composeRule.onNodeWithTag("service_result_google").assertTextEquals("超时")
+            composeRule.onNodeWithTag("service_check_google").assertIsNotEnabled()
+            composeRule.onNodeWithTag("service_exit_google").assertTextEquals("AU · 1.1.1.1")
+            composeRule.onNodeWithTag("service_exit_github").assertTextEquals("US · 8.8.8.8")
+            recordWindowPng("service_own_ip_${if (dark) "dark" else "light"}")
+            composeRule.onNodeWithTag("service_exit_google").performClick()
+            composeRule.activityRule.scenario.onActivity { it.finishServiceQuality(true) }
+            composeRule.onNodeWithTag("ip_quality_address").performScrollTo().assertTextContains("1.1.1.1")
+            composeRule.onNodeWithTag("ip_quality_hide").performScrollTo().performClick()
+            composeRule.onNodeWithTag("service_manage_back").performClick()
+            composeRule.onNodeWithTag("service_exit_google").assertTextEquals("AU · *****")
+            composeRule.onNodeWithTag("service_exit_google").performClick()
+            composeRule.onNodeWithTag("ip_quality_hide").performScrollTo().performClick()
+            composeRule.onNodeWithTag("service_manage_back").performClick()
+            composeRule.onNodeWithTag("service_detail_close").performClick()
+        }
+    }
+
     @Test fun serviceExitHandlesLoadingFailureQualityRetryHideAndReturn() {
         assertPortraitDefaultFontConfiguration()
         composeRule.activityRule.scenario.onActivity { it.showServiceExit("loading") }

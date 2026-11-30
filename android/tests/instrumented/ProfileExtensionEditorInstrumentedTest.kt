@@ -23,6 +23,86 @@ class ProfileExtensionEditorInstrumentedTest {
     private var exits = 0
     private var scriptsOpened = 0
 
+    @Test fun rightRoundSelectionKeepsNeutralGroupAndBodyFollowsSelectionMode() {
+        val restoration = StateRestorationTester(compose)
+        render(restoration = restoration)
+        val rows = listOf(ExtensionRule("a", "DOMAIN,first.invalid,DIRECT"), ExtensionRule("b", "DOMAIN,second.invalid,REJECT"))
+        compose.runOnIdle { screen = screen.copy(settings = screen.settings.copy(rules = rows)) }
+        for (theme in listOf(false, true)) {
+            compose.runOnIdle { dark = theme }
+            val first = compose.onNodeWithTag("extension_rule_a")
+            val second = compose.onNodeWithTag("extension_rule_b")
+            val firstBounds = first.fetchSemanticsNode().boundsInWindow
+            val secondBounds = second.fetchSemanticsNode().boundsInWindow
+            val toggle = compose.onNodeWithTag("extension_rule_select_a").fetchSemanticsNode().boundsInWindow
+            val label = compose.onNodeWithTag("extension_label_target_a", true).fetchSemanticsNode().boundsInWindow
+            assertTrue("圆形选择触点位于目标右侧", toggle.left >= label.right)
+            assertEquals("连续行仅由细分隔线相隔", firstBounds.bottom, secondBounds.top, 3f)
+            assertTrue("双行规则不保留旧76dp空白", firstBounds.height < toggle.height * 1.25f)
+            fun surfacePixel(): Int {
+                val image = checkNotNull(InstrumentationRegistry.getInstrumentation().uiAutomation.takeScreenshot())
+                return image.getPixel((firstBounds.left + 8).toInt(), firstBounds.center.y.toInt()).also { image.recycle() }
+            }
+            compose.waitForIdle()
+            val neutral = surfacePixel()
+            compose.onNodeWithTag("extension_rule_select_a").performClick().assertIsOn()
+            capture("vis109_rule_selected_${if (theme) "dark" else "light"}")
+            assertEquals("选中只改变圆标，不染整行", neutral, surfacePixel())
+            second.performClick()
+            compose.onNodeWithTag("extension_rule_select_b").assertIsOn()
+            compose.onNodeWithTag("extension_rule_content").assertDoesNotExist()
+            restoration.emulateSavedInstanceStateRestore()
+            compose.onNodeWithTag("extension_rule_select_a").assertIsOn()
+            compose.onNodeWithTag("extension_rule_select_b").assertIsOn()
+            compose.onNodeWithTag("extension_rule_a").performClick()
+            compose.onNodeWithTag("extension_rule_b").performClick()
+            compose.onNodeWithTag("extension_rule_select_b").assertIsOff()
+            compose.onNodeWithTag("extension_rule_b").performClick()
+            compose.onNodeWithTag("extension_rule_content").assertTextContains("second.invalid")
+            compose.onNodeWithTag("profile_editor_back").performClick()
+            compose.runOnIdle { assertEquals(rows, screen.settings.rules); assertEquals(0, applies) }
+            capture("vis109_rule_unselected_${if (theme) "dark" else "light"}")
+        }
+    }
+
+    @Test fun compactRuleDragUsesMeasuredRowAndRetainsSelectionControl() {
+        render()
+        val rows = (0..2).map { ExtensionRule("drag$it", "DOMAIN,drag$it.invalid,DIRECT") }
+        compose.runOnIdle { screen = screen.copy(settings = screen.settings.copy(rules = rows)) }
+        compose.onNodeWithTag("extension_sort").performScrollTo().performClick()
+        compose.onNodeWithTag("extension_rule_select_drag0").assertIsOff()
+        compose.onNodeWithTag("extension_rule_drag0").performTouchInput {
+            down(center); advanceEventTime(650)
+            moveTo(androidx.compose.ui.geometry.Offset(center.x, center.y + height * 1.2f), 300)
+            up()
+        }
+        compose.runOnIdle { assertEquals(listOf(rows[1], rows[0], rows[2]), screen.settings.rules) }
+        compose.onNodeWithTag("extension_rule_select_drag0").performClick().assertIsOn()
+        compose.onNodeWithTag("extension_rule_drag2").performClick()
+        compose.onNodeWithTag("extension_rule_select_drag2").assertIsOn()
+        capture("vis109_compact_sorted_selection")
+    }
+
+    @Test fun targetGroupShowsOnlyCurrentCheckAndFollowRemainsSelectableAcrossThemes() {
+        render()
+        for (theme in listOf(false, true)) {
+            compose.runOnIdle { dark = theme }
+            compose.onNodeWithTag("extension_match_target").performScrollTo().performClick()
+            compose.onNodeWithTag("extension_follow_profile").assertIsSelected()
+            compose.onNodeWithTag("extension_follow_profile_selected", true).assertIsDisplayed()
+            compose.onNodeWithTag("extension_target_Main_selected", true).assertDoesNotExist()
+            capture("vis109_target_follow_${if (theme) "dark" else "light"}")
+            compose.onNodeWithTag("extension_target_Main").performClick()
+            compose.onNodeWithTag("extension_match_target").performScrollTo().performClick()
+            compose.onNodeWithTag("extension_target_Main").assertIsSelected()
+            compose.onNodeWithTag("extension_target_Main_selected", true).assertIsDisplayed()
+            compose.onNodeWithTag("extension_follow_profile_selected", true).assertDoesNotExist()
+            capture("vis109_target_main_${if (theme) "dark" else "light"}")
+            compose.onNodeWithTag("extension_follow_profile").performClick()
+            compose.runOnIdle { assertNull(screen.profile?.matchTarget); assertEquals(0, applies) }
+        }
+    }
+
     @Test fun bottomSearchKeepsImeSelectionAndRestorationInBothRulePages() {
         val restoration = StateRestorationTester(compose)
         render(restoration = restoration)

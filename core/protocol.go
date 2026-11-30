@@ -38,6 +38,7 @@ const (
 	outboundIpMethod                     CoreMethod = "outboundIp"
 	serviceCheckMethod                   CoreMethod = "serviceCheck"
 	getConnectionsMethod                 CoreMethod = "getConnections"
+	getRuntimeRulesMethod                CoreMethod = "getRuntimeRules"
 	getConnectionCountMethod             CoreMethod = "getConnectionCount"
 	closeConnectionsMethod               CoreMethod = "closeConnections"
 	resetConnectionsMethod               CoreMethod = "resetConnections"

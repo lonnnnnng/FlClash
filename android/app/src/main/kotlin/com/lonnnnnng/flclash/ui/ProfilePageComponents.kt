@@ -286,17 +286,27 @@ internal fun ProfileSourceMenu(
         actionCloseDurationMillis = 250,
         modifier = Modifier.testTag("profile_add_source_menu")) {
         menuTraceComposable("kclash/menu/source/qr-compose") {
-            AppDropdownMenuItem(text = { Text(tr("扫描二维码导入")) }, leadingIcon = { AppGlyphIcon(AppGlyphs.qrCode) },
+            // 作者 long：首行包含首次字形解析和文字初始化，独立诊断分开圈定，不能把整行差值直接归因图标。
+            AppDropdownMenuItem(text = { menuTraceComposable("kclash/menu/source/qr-text-compose") { Text(tr("扫描二维码导入")) } }, leadingIcon = {
+                val glyph = menuTrace("kclash/menu/source/qr-glyph-resolve") { AppGlyphs.qrCode }
+                menuTraceComposable("kclash/menu/source/qr-icon-compose") { AppGlyphIcon(glyph) }
+            },
                 onClick = onQr, enabled = !busy, modifier = Modifier.testTag("profile_add_source_qr")
                     .menuTraceMeasure("kclash/menu/source/qr").menuTraceDraw("kclash/menu/source/qr-draw"))
         }
         menuTraceComposable("kclash/menu/source/file-compose") {
-            AppDropdownMenuItem(text = { Text(tr("从文件导入 YAML")) }, leadingIcon = { AppGlyphIcon(AppGlyphs.profiles) },
+            AppDropdownMenuItem(text = { menuTraceComposable("kclash/menu/source/file-text-compose") { Text(tr("从文件导入 YAML")) } }, leadingIcon = {
+                val glyph = menuTrace("kclash/menu/source/file-glyph-resolve") { AppGlyphs.profiles }
+                menuTraceComposable("kclash/menu/source/file-icon-compose") { AppGlyphIcon(glyph) }
+            },
                 onClick = onFile, enabled = !busy, modifier = Modifier.testTag("profile_add_source_file")
                     .menuTraceMeasure("kclash/menu/source/file").menuTraceDraw("kclash/menu/source/file-draw"))
         }
         menuTraceComposable("kclash/menu/source/remote-compose") {
-            AppDropdownMenuItem(text = { Text(tr("添加订阅链接")) }, leadingIcon = { AppGlyphIcon(AppGlyphs.link) },
+            AppDropdownMenuItem(text = { menuTraceComposable("kclash/menu/source/remote-text-compose") { Text(tr("添加订阅链接")) } }, leadingIcon = {
+                val glyph = menuTrace("kclash/menu/source/remote-glyph-resolve") { AppGlyphs.link }
+                menuTraceComposable("kclash/menu/source/remote-icon-compose") { AppGlyphIcon(glyph) }
+            },
                 onClick = onRemote, enabled = !busy, modifier = Modifier.testTag("profile_add_source_remote")
                     .menuTraceMeasure("kclash/menu/source/remote").menuTraceDraw("kclash/menu/source/remote-draw"))
         }
@@ -306,7 +316,10 @@ internal fun ProfileSourceMenu(
                 color = MaterialTheme.colorScheme.onSurface.copy(alpha = .14f))
         }
         menuTraceComposable("kclash/menu/source/custom-compose") {
-            AppDropdownMenuItem(text = { Text(tr("创建自定义配置")) }, leadingIcon = { AppGlyphIcon(AppGlyphs.edit) },
+            AppDropdownMenuItem(text = { menuTraceComposable("kclash/menu/source/custom-text-compose") { Text(tr("创建自定义配置")) } }, leadingIcon = {
+                val glyph = menuTrace("kclash/menu/source/custom-glyph-resolve") { AppGlyphs.edit }
+                menuTraceComposable("kclash/menu/source/custom-icon-compose") { AppGlyphIcon(glyph) }
+            },
                 onClick = onCustom, enabled = !busy, modifier = Modifier.testTag("profile_add_source_custom")
                     .menuTraceMeasure("kclash/menu/source/custom").menuTraceDraw("kclash/menu/source/custom-draw"))
         }

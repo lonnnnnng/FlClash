@@ -291,6 +291,9 @@ class MainViewModel @Inject constructor(
         mutableDns.value = DnsUiState()
     }
 
+    suspend fun lookupRuntimeRule(position: com.lonnnnnng.flclash.core.CoreRulePosition): com.lonnnnnng.flclash.core.CoreRuntimeRulePage =
+        runtimeManager.getRuntimeRules(position).getOrThrow()
+
     suspend fun clearDnsCache(): Result<Unit> = runtimeManager.clearDnsCache()
 
     fun clearLogs() {
@@ -454,6 +457,11 @@ data class ConnectionsUiState(
     val error: String? = null,
 )
 
+// 作者 long：同ID迟到的初始事件不能撤回已关闭状态或累计流量；未知ID的流量不凭空补造缺元数据请求。
+private fun CoreConnection.mergeRequest(incoming: CoreConnection) = incoming.copy(
+    upload = maxOf(upload, incoming.upload), download = maxOf(download, incoming.download), closed = closed || incoming.closed,
+)
+
 data class RequestsUiState(
     val requests: List<CoreConnection> = emptyList(),
 ) {
@@ -465,7 +473,7 @@ data class RequestsUiState(
         is CoreEvent.Request -> {
             val replaced = requests.indexOfFirst { it.id == event.connection.id }
             val next = if (replaced >= 0) {
-                requests.toMutableList().apply { set(replaced, event.connection) }
+                requests.toMutableList().apply { set(replaced, requests[replaced].mergeRequest(event.connection)) }
             } else {
                 (requests + event.connection).takeLast(MAX_REQUEST_HISTORY)
             }
@@ -475,7 +483,8 @@ data class RequestsUiState(
         is CoreEvent.RequestTraffic -> copy(
             requests = requests.map { request ->
                 event.updates.firstOrNull { it.id == request.id }?.let { update ->
-                    request.copy(upload = update.upload, download = update.download)
+                    request.copy(upload = maxOf(request.upload, update.upload), download = maxOf(request.download, update.download),
+                        closed = request.closed || update.closed)
                 } ?: request
             },
         )
@@ -684,27 +693,27 @@ data class DiagnosticSessionUiState(
     val eventFlowStats: CoreEventFlowStats = CoreEventFlowStats(),
 ) {
     /**
-     * 作者 long：证据包只接收会话运行窗口内到达的事件，并单独设置较小上限，避免一次诊断把长期观测历史整体复制进内存。
+     * 作者 long：新事件只在采样窗口追加；结束后允许已有ID补收关闭终态，避免一秒核心轮询晚于短请求结束而永久丢失关闭。
      */
     internal fun withEvent(event: CoreEvent): DiagnosticSessionUiState = when {
+        event is CoreEvent.RequestTraffic && status != DiagnosticSessionStatus.IDLE -> copy(
+            requests = requests.map { request ->
+                event.updates.firstOrNull { it.id == request.id && (status == DiagnosticSessionStatus.RUNNING || it.closed) }?.let { update ->
+                    request.copy(upload = maxOf(request.upload, update.upload), download = maxOf(request.download, update.download),
+                        closed = request.closed || update.closed)
+                } ?: request
+            },
+        )
         status != DiagnosticSessionStatus.RUNNING -> this
         event is CoreEvent.Request -> {
             val index = requests.indexOfFirst { it.id == event.connection.id }
             val next = if (index >= 0) {
-                requests.toMutableList().apply { set(index, event.connection) }
+                requests.toMutableList().apply { set(index, requests[index].mergeRequest(event.connection)) }
             } else {
                 (requests + event.connection).takeLast(MAX_DIAGNOSTIC_ITEMS)
             }
             copy(requests = next)
         }
-
-        event is CoreEvent.RequestTraffic -> copy(
-            requests = requests.map { request ->
-                event.updates.firstOrNull { it.id == request.id }?.let { update ->
-                    request.copy(upload = update.upload, download = update.download)
-                } ?: request
-            },
-        )
 
         event is CoreEvent.Dns -> copy(dns = (dns + event.query).takeLast(MAX_DIAGNOSTIC_ITEMS))
         event is CoreEvent.Log -> copy(logs = (logs + event).takeLast(MAX_DIAGNOSTIC_ITEMS))
@@ -848,6 +857,7 @@ internal fun formatDiagnosticForExport(session: DiagnosticSessionUiState): Strin
                 request.rule,
                 request.upload.toString(),
                 request.download.toString(),
+                if (request.closed) "closed" else "unconfirmed",
             ).joinToString("\t") { redactSensitiveLogText(it) },
         )
     }

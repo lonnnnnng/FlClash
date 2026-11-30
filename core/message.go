@@ -38,7 +38,13 @@ func classOfMessage(message Message) messageClass {
 	switch message.Type {
 	case LoadedMessage, GeoUpdateMessage, RouteChangedMessage:
 		return stateMessageClass
-	case LogMessage, RequestMessage:
+	case RequestMessage:
+		// 作者 long：普通成功连接高频且可由活动连接轮询补齐；终次拨号失败不能被后续成功连接批量挤掉。
+		if _, failed := message.Data.(*failedRequest); failed {
+			return priorityMessageClass
+		}
+		return bulkMessageClass
+	case LogMessage:
 		return bulkMessageClass
 	case DnsMessage, RequestTrafficMessage:
 		return yieldingBulkMessageClass
@@ -191,6 +197,11 @@ type messageBatchCall struct {
 }
 
 func sendMessageBatch(messages []Message) {
+	// 作者 long：已入队但跨越停止或监听器替换的失败不能灌进新一轮请求历史。
+	messages = currentRequestMessages(messages, currentRequestObservationToken())
+	if len(messages) == 0 {
+		return
+	}
 	data, err := json.Marshal(messageBatchCall{
 		Method:    messageMethod,
 		Arguments: messages,

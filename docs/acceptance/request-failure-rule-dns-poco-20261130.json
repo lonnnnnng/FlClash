@@ -1,0 +1,205 @@
+{
+  "id": "request-failure-rule-dns-poco-20261130",
+  "date": "2026-11-30",
+  "status": "DONE-VERIFIED-SCOPED",
+  "scope": "terminal TCP/UDP dial failure events, generation-scoped rule positions/table lookup, per-request DNS result observations, plus one isolated real-core local-proxy failure path",
+  "source": {
+    "head": "0b36726349b1747311028dc393c092572e0ea2a2",
+    "coreGitlink": "a21457eee86c81e891f2cd25419971833efa66d2",
+    "coreWorkingTreeModified": true
+  },
+  "device": {
+    "model": "POCO F2 Pro",
+    "serial": "31936bb6",
+    "api": 36
+  },
+  "implementation": {
+    "dialFailure": "Terminal retry failures for TCP and UDP create a failed request row; raw error strings are not sent; only an allowlisted category and the proxy actually attempted are recorded; current-session token rejects stale events.",
+    "rulePosition": "The active matcher records generation, scope, and zero-based index from the actual rule loop. Runtime rules are paged by the same generation/scope and stale generations fail closed.",
+    "dnsObservation": "The request context receives each caller-visible A/AAAA result, including status, cache flag, and addresses, with an eight-item bound. Concurrent singleflight callers each receive their own callback. This is not a claim that the shared upstream exchange has a unique causal owner."
+  },
+  "verification": {
+    "goRace": {
+      "passed": true,
+      "packages": [
+        "core",
+        "core/Clash.Meta/tunnel",
+        "core/Clash.Meta/dns"
+      ],
+      "coverage": [
+        "TCP terminal failure event",
+        "UDP handleUDPConn terminal failure event and packet release",
+        "failure error redaction and stale token filtering",
+        "rule generation/scope/index from top-level and sub-rule match loops, plus paged stale behavior",
+        "concurrent rule/DNS snapshot freeze",
+        "two request observers receiving a shared singleflight DNS result"
+      ],
+      "log": "../../../acceptance-artifacts/request-failure-rule-dns-poco-20261130/go-race.log",
+      "sha256": "6c4fca615e564a64d81a82e00d6b4397ace1a6f6a1b780b8576c58be44b35346"
+    },
+    "boundaryContinuation": {
+      "passed": true,
+      "packages": [
+        "core/Clash.Meta/tunnel",
+        "core/Clash.Meta/dns"
+      ],
+      "coverage": [
+        "Production Tunnel.HandleUDPPacket and SOCKS5 outbound adapter traverse a real UDP request; a test-owned loopback TCP server truncates UDP ASSOCIATE response and terminal failure emits an observation.",
+        "The loopback UDP failure test passes three consecutive race-enabled repetitions.",
+        "A real sub-rule match position is captured before UpdateRules reload; lookup by old generation returns stale with no rows.",
+        "The production in-memory fake-IP pool restores the hostname and the request observer freezes the resulting A lookup onto that request.",
+        "The production in-memory DNS Resolver/cache observer distinguishes first miss from the next cache hit."
+      ],
+      "loopbackScope": "only 127.0.0.1 TCP SOCKS control sockets; no external endpoint, VPN/TUN, or remote UDP association",
+      "goRaceLog": "../../../acceptance-artifacts/request-failure-rule-dns-poco-20261130/go-race-continuation.log",
+      "goRaceSha256": "33820951699d420e0a3e3c55530c77b02e162efdcdb093319cc18aa6e8577994",
+      "repeatLog": "../../../acceptance-artifacts/request-failure-rule-dns-poco-20261130/loopback-udp-repeat.log",
+      "repeatSha256": "ac9d9b6919943d29ad9c542c2ff533db2cee239efd3a98df9a2eedc599254d77"
+    },
+    "jvm": {
+      "CoreBridgeParsingTest": {
+        "tests": 42,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "MainViewModelTest": {
+        "tests": 23,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "log": "../../../acceptance-artifacts/request-failure-rule-dns-poco-20261130/gradle-targeted.log",
+      "sha256": "5d24b1cfce7409ba6a6c35092205720eeff882738f46f8cb64075d34ee82345e"
+    },
+    "motionBuild": {
+      "appAndAndroidTest": true,
+      "releaseR8": "not rerun for this slice",
+      "fullLint": "not rerun for this slice",
+      "appApkSha256": "5467250834b0b399ca1ead78ddc9a31063c9deefb04e97484efcd26c3af3eeba",
+      "androidTestApkSha256": "951c799334563e5040a482cef4276910a46393f3a41f0070ffd9c937016b4742"
+    },
+    "pocoInstrumented": {
+      "passed": 4,
+      "failed": 0,
+      "methods": [
+        "failedDialShowsExactRulePositionAndRequestContextDns",
+        "fourTabsSearchCompleteListsAndKeepIndependentQueries",
+        "connectionDetailsKeepSnapshotAfterPollingRemovesRow",
+        "requestDetailReceivesCloseAndRestorationKeepsTerminalAfterHistoryClear"
+      ],
+      "log": "../../../acceptance-artifacts/request-failure-rule-dns-poco-20261130/instrumentation.log",
+      "sha256": "51b41d42c198084ebe08e37f9546d26f8c875ce4f9492dbb6b8aed9d79f44d49"
+    },
+    "pocoRuntimeLive": {
+      "passed": true,
+      "device": "POCO F2 Pro / API36 / 31936bb6",
+      "method": "RequestObservationRuntimeLiveTest#realProxyRuntimePublishesTerminalLoopbackFailureAndRulePosition",
+      "package": "com.lonnnnnng.flclash.motion",
+      "route": "isolated real CoreRuntimeManager + local SOCKS proxy + refused loopback TCP destination; no public endpoint and VPN disabled",
+      "authorizedProfileSource": "workspace 1.yaml, copied by verified SHA into the empty motion profile database; source file unchanged",
+      "asserted": [
+        "terminal failed request arrived through CoreBridge and MainViewModel",
+        "failure category and actual attempted proxy target were present",
+        "request rule generation/scope/index loaded the matching row from the live runtime rule page",
+        "application APK SHA was unchanged; only the motion androidTest APK was updated"
+      ],
+      "dnsObservationCount": 0,
+      "dnsBoundary": "localhost resolved without a caller-visible A/AAAA observation; this run does not verify a real DNS packet or request-to-upstream ownership",
+      "cleanup": {
+        "isolatedProfileCount": 0,
+        "runtimeStopped": true,
+        "vpnPreferenceRestored": true,
+        "vpnPermissionUnchanged": true,
+        "proxyOrVpnServiceRunning": false,
+        "tun0Present": false,
+        "uniqueTemporaryInputRemoved": true,
+        "flutterReferenceTouched": false
+      },
+      "instrumentationLog": "../../../acceptance-artifacts/request-failure-rule-dns-poco-20261130/runtime-live/instrumentation.log",
+      "instrumentationLogSha256": "08e2aae3a3d8060793ffad907a30df65b553fe3cc8c46a1ffc101320a3898bf8",
+      "motionApkSha256": "5467250834b0b399ca1ead78ddc9a31063c9deefb04e97484efcd26c3af3eeba",
+      "androidTestApkSha256": "9765a6f5b95bd6cc7bdc49e39e73e44617158c0b4b622ed1326a8e0364ac9124"
+    },
+    "pocoRuntimeDnsLive": {
+      "passed": true,
+      "device": "POCO F2 Pro / API36 / 31936bb6",
+      "method": "RequestDnsObservationRuntimeLiveTest#refusedLocalRequestCarriesItsDnsAnswerAndRestoresAllIsolatedState",
+      "package": "com.lonnnnnng.flclash.motion",
+      "route": "isolated real CoreRuntimeManager + test-owned UDP DNS responder on 127.0.0.1 + local SOCKS request to a refused loopback TCP destination; VPN disabled and no public endpoint",
+      "dns": {
+        "sameFailedRequestContainsAObservation": true,
+        "observationCount": 8,
+        "initiator": "direct",
+        "cached": false,
+        "responderAddress": "127.0.0.1",
+        "testDomainQueriesReceived": 11,
+        "AResponsesReturned": 1,
+        "ruleTargetsTemporarilyForcedDirect": 31
+      },
+      "asserted": [
+        "A generated .invalid hostname received a test-owned loopback A response, and that caller-visible A result was frozen onto the same terminal failed request",
+        "The actual failed request and the same-generation runtime rule page resolved to the matching rule row",
+        "The isolated real core and SOCKS path produced the DNS packet locally; no public DNS server or endpoint was used",
+        "Only the motion androidTest APK was updated; the installed application APK bytes remained unchanged"
+      ],
+      "cleanup": {
+        "isolatedProfileCount": 0,
+        "runtimeStopped": true,
+        "vpnPreferenceRestored": true,
+        "vpnPermissionUnchanged": true,
+        "vpnServiceOrProxyServiceRunning": false,
+        "vpnNetworkProviderCount": 0,
+        "tun0Present": false,
+        "temporaryInputRemoved": true,
+        "flutterReferenceTouched": false
+      },
+      "instrumentationLog": "../../../acceptance-artifacts/request-failure-rule-dns-poco-20261130/runtime-dns/instrumentation.log",
+      "instrumentationLogSha256": "fb0a3526327b60cc498204e55df9c70185e73b4c4109f1810127b71ef89abb6d",
+      "motionApkSha256": "5467250834b0b399ca1ead78ddc9a31063c9deefb04e97484efcd26c3af3eeba",
+      "androidTestApkSha256": "ba4e28ef001fa378fa165ab128239feeb0e7f7c2bbc38ae24128236333c50614"
+    }
+  },
+  "deviceState": {
+    "motionApkInstalledSha256MatchesBuild": true,
+    "motionTestApkInstalledSha256MatchesBuild": true,
+    "motionPackagesRemainInstalled": true,
+    "vpnServiceOrProxyServiceRunning": false,
+    "vpnNetworkProviderCount": 0,
+    "formalProfileReadOrChanged": false,
+    "flutterReferencePackageTouched": false,
+    "postRunIndependentCheck": {
+      "passed": true,
+      "profileCount": 0,
+      "runtimeStatus": "STOPPED",
+      "vpnPermissionGranted": false,
+      "vpnDesiredEnabledPreferenceRestored": true,
+      "coreStagedConfigExists": false,
+      "vpnNetworkProviderCount": 0,
+      "activityServices": "none",
+      "tun0Present": false,
+      "temporaryInputPresent": false,
+      "preflightLog": "../../../acceptance-artifacts/request-failure-rule-dns-poco-20261130/post-run-preflight.log",
+      "preflightLogSha256": "684151607e7dab34062ef930ad890097125f68e2b2be6b0f44e6c05e50f3b252"
+    }
+  },
+  "failuresAndCorrections": [
+    "Initial UDP test cleanup restored the global NAT table before the asynchronous failure goroutine removed its entry; race detector caught a test-only teardown race. The test now waits for NAT deletion before restoring globals; targeted race suite passes.",
+    "Initial POCO attempts exposed test-driver issues (offscreen click, multiple Compose roots, and a missing DNS row index prefix); the final exact four-method run passes. No product failure was inferred from those driver errors.",
+    "The first live-run attempt used the subscription's original SOCKS port, while runtime general settings had projected a different mixed-port and disabled that source port. The harness now queries the applied core mixed-port; it also verifies the refused loopback destination and starts event collection before the request."
+  ],
+  "limits": [
+    "POCO runtime coverage uses an isolated local-proxy failure only; no live public-network or VPN/TUN failure E2E was run.",
+    "The UDP path is exercised through the production core and SOCKS5 adapter with a test-owned loopback TCP control endpoint; it does not prove VPN/TUN or remote UDP association behavior.",
+    "Rule reload is tested after a real matcher captured its old generation, but nested/rematch chains and a live old connection across reload are not validated.",
+    "The POCO runtime pass uses a test-owned loopback DNS responder and confirms its A result on the same failed request. It does not verify public DNS, VPN/TUN DNS routing, or unique causal ownership of a shared upstream singleflight exchange."
+  ],
+  "committed": false,
+  "pushed": false,
+  "released": false,
+  "publicVersion": "0.1.25",
+  "followUpEvidence": {
+    "path": "request-boundaries-redmi-20261130.json",
+    "note": "Later Redmi bound-VPN DNS and host real Rematch/active TCP reload verification; earlier device states and limits are historical to their own runs."
+  }
+}

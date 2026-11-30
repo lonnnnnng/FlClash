@@ -154,3 +154,21 @@ func TestDisneyAndPrimePatterns(t *testing.T) {
 		t.Errorf("territory = %q", got)
 	}
 }
+
+// 作者 long：同代理的不同站点可能返回不同出口，保留服务响应IP并拒绝非地址文本，不能由节点通用出口覆盖。
+func TestServiceTraceKeepsItsOwnIP(t *testing.T) {
+	claude := claudeItem(&ProbeResult{StatusCode: 200, Body: "loc=US\nip=::ffff:1.1.1.1\n"})
+	if claude.Ip != "1.1.1.1" || claude.Region != "US" || claude.Status != serviceAvailable {
+		t.Fatalf("unexpected Claude result: %+v", claude)
+	}
+	chat := ServiceCheckItem{Status: serviceAvailable}
+	readChatGptTrace(&chat, &ProbeResult{StatusCode: 200, Body: "loc=JP\nip=2001:4860:4860::8888\n"})
+	if chat.Ip != "2001:4860:4860::8888" || chat.Region != "JP" || chat.Status != serviceAvailable {
+		t.Fatalf("unexpected ChatGPT result: %+v", chat)
+	}
+	for _, text := range []string{"", "hostname.test", "127.0.0.1:443", "fe80::1%wlan0", "999.1.1.1"} {
+		if got := traceIp("ip=" + text + "\n"); got != "" {
+			t.Errorf("accepted invalid IP %q", text)
+		}
+	}
+}
