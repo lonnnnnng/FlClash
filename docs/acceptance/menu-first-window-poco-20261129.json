@@ -1711,10 +1711,10 @@
     "originalYamlUnchanged": true,
     "referenceInstallsUnchanged": true
   },
-  "committed": false,
-  "pushed": false,
-  "released": false,
-  "publicVersion": "0.1.25",
+  "committed": true,
+  "pushed": true,
+  "released": true,
+  "publicVersion": "0.1.26",
   "stableOverallGainVerified": false,
   "gpuFenceAttributed": false,
   "windowDoubleCreationObserved": false,
@@ -1725,5 +1725,21 @@
     "tool/perfetto_menu_add_window_chain.sql": "323a40cd7d9e224601b07cd22b33b0eef92d16625fd21f62f355ef430dba37db"
   },
   "releaseMarkerRemoved": true,
-  "releaseSha256": "ab5681954f02cc68241c17cc29aad82100c108f6e358e8342df20dd9f7a48746"
+  "releaseSha256": "ab5681954f02cc68241c17cc29aad82100c108f6e358e8342df20dd9f7a48746",
+  "shipmentAtAcceptance": {
+    "committed": false,
+    "pushed": false,
+    "released": false,
+    "publicVersion": "0.1.25"
+  },
+  "publicVersionAtAcceptance": "0.1.25",
+  "shipment": {
+    "version": "0.1.26",
+    "tag": "kclash-v0.1.26",
+    "sourceCommit": "0737cb28f6a82918247f8d4c552a77b35678e015",
+    "coreCommit": "4021a4e964a91e7ac9a78ca6297a3987824932bb",
+    "releaseUrl": "https://github.com/lonnnnnng/FlClash/releases/tag/kclash-v0.1.26",
+    "releaseEvidence": "release-0.1.26-20261130.json",
+    "note": "Historical source and APK hashes above describe their original scoped acceptance, not the signed release artifact"
+  }
 }

@@ -1,0 +1,279 @@
+{
+  "version": "0.1.26",
+  "versionCode": 1026,
+  "tag": "kclash-v0.1.26",
+  "sourceCommit": "0737cb28f6a82918247f8d4c552a77b35678e015",
+  "coreCommit": "4021a4e964a91e7ac9a78ca6297a3987824932bb",
+  "remoteTagCommit": "0737cb28f6a82918247f8d4c552a77b35678e015",
+  "release": {
+    "url": "https://github.com/lonnnnnng/FlClash/releases/tag/kclash-v0.1.26",
+    "publishedAt": "2026-11-30T06:31:29Z",
+    "latest": true,
+    "draft": false,
+    "prerelease": false
+  },
+  "workflow": {
+    "attempt": 1,
+    "conclusion": "success",
+    "createdAt": "2026-11-30T06:22:16Z",
+    "databaseId": 46365836024,
+    "event": "push",
+    "headSha": "0737cb28f6a82918247f8d4c552a77b35678e015",
+    "jobs": [
+      {
+        "completedAt": "2026-11-30T06:31:34Z",
+        "conclusion": "success",
+        "databaseId": 141671210220,
+        "name": "Build and publish KClash Android arm64",
+        "startedAt": "2026-11-30T06:22:19Z",
+        "status": "completed",
+        "steps": [
+          {
+            "completedAt": "2026-11-30T06:22:23Z",
+            "conclusion": "success",
+            "name": "Set up job",
+            "number": 1,
+            "startedAt": "2026-11-30T06:22:19Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-11-30T06:22:29Z",
+            "conclusion": "success",
+            "name": "Checkout",
+            "number": 2,
+            "startedAt": "2026-11-30T06:22:23Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-11-30T06:22:30Z",
+            "conclusion": "success",
+            "name": "Set up Java",
+            "number": 3,
+            "startedAt": "2026-11-30T06:22:29Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-11-30T06:22:31Z",
+            "conclusion": "success",
+            "name": "Set up Android SDK",
+            "number": 4,
+            "startedAt": "2026-11-30T06:22:30Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-11-30T06:22:48Z",
+            "conclusion": "success",
+            "name": "Install Android build tools",
+            "number": 5,
+            "startedAt": "2026-11-30T06:22:31Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-11-30T06:23:01Z",
+            "conclusion": "success",
+            "name": "Set up Gradle",
+            "number": 6,
+            "startedAt": "2026-11-30T06:22:48Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-11-30T06:23:01Z",
+            "conclusion": "success",
+            "name": "Resolve build version",
+            "number": 7,
+            "startedAt": "2026-11-30T06:23:01Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-11-30T06:23:01Z",
+            "conclusion": "success",
+            "name": "Configure KClash release signing",
+            "number": 8,
+            "startedAt": "2026-11-30T06:23:01Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-11-30T06:31:12Z",
+            "conclusion": "success",
+            "name": "Build signed arm64 Release APK",
+            "number": 9,
+            "startedAt": "2026-11-30T06:23:01Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-11-30T06:31:20Z",
+            "conclusion": "success",
+            "name": "Verify Release artifact",
+            "number": 10,
+            "startedAt": "2026-11-30T06:31:12Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-11-30T06:31:30Z",
+            "conclusion": "success",
+            "name": "Publish GitHub Release",
+            "number": 11,
+            "startedAt": "2026-11-30T06:31:20Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-11-30T06:31:30Z",
+            "conclusion": "success",
+            "name": "Remove runner signing material",
+            "number": 12,
+            "startedAt": "2026-11-30T06:31:30Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-11-30T06:31:30Z",
+            "conclusion": "success",
+            "name": "Post Set up Gradle",
+            "number": 22,
+            "startedAt": "2026-11-30T06:31:30Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-11-30T06:31:30Z",
+            "conclusion": "success",
+            "name": "Post Set up Java",
+            "number": 23,
+            "startedAt": "2026-11-30T06:31:30Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-11-30T06:31:31Z",
+            "conclusion": "success",
+            "name": "Post Checkout",
+            "number": 24,
+            "startedAt": "2026-11-30T06:31:30Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-11-30T06:31:31Z",
+            "conclusion": "success",
+            "name": "Complete job",
+            "number": 25,
+            "startedAt": "2026-11-30T06:31:31Z",
+            "status": "completed"
+          }
+        ],
+        "url": "https://github.com/lonnnnnng/FlClash/actions/runs/46365836024/job/141671210220"
+      }
+    ],
+    "status": "completed",
+    "updatedAt": "2026-11-30T06:31:35Z",
+    "url": "https://github.com/lonnnnnng/FlClash/actions/runs/46365836024"
+  },
+  "assets": {
+    "KClash-0.1.26-android-arm64-v8a.apk": {
+      "bytes": 49652357,
+      "sha256": "f4f21e3f379298d9c2765331a07e9001498388d3b1ce89c9d8b1fd093eddf029",
+      "githubDigestMatches": true
+    },
+    "SHA256SUMS": {
+      "bytes": 102,
+      "sha256": "c29dbbc5e9362d591e50eb5c65ab78393806d7faad73d6d3d1adeed217ab3d6f",
+      "githubDigestMatches": true
+    }
+  },
+  "sha256SumsMatches": true,
+  "apkVerification": {
+    "package": "com.lonnnnnng.flclash",
+    "versionName": "0.1.26",
+    "versionCode": "1026",
+    "minSdk": "24",
+    "targetSdk": "37",
+    "debuggable": "false",
+    "abi": [
+      "arm64-v8a"
+    ],
+    "certificateSha256": "3d6cf8aab47ed321b7ca4b3c85960c63168d57ca9f35bd03e739c815444c0f49",
+    "existingSigningIdentityPreserved": true,
+    "signatureV2": true,
+    "mlKitGatePassed": true,
+    "downloadedAndVerified": true
+  },
+  "preflight": {
+    "app": {
+      "files": 85,
+      "tests": 641,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "taskResult": "EXECUTED"
+    },
+    "core": {
+      "files": 1,
+      "tests": 42,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "taskResult": "EXECUTED"
+    },
+    "service": {
+      "files": 22,
+      "tests": 234,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "taskResult": "UP-TO-DATE"
+    },
+    "common": {
+      "files": 5,
+      "tests": 34,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "taskResult": "EXECUTED"
+    },
+    "lint-debug": {
+      "Warning": 12,
+      "Hint": 1
+    },
+    "lint-release": {
+      "Warning": 11,
+      "Hint": 1
+    },
+    "totalTests": 951,
+    "executedTests": 717,
+    "go": {
+      "parent": "GOTOOLCHAIN=local GOPROXY=off GOSUMDB=off go test -race -count=1 ./...",
+      "parentPassed": true,
+      "nestedPackages": [
+        "dns",
+        "tunnel",
+        "tunnel/statistic",
+        "hub/route",
+        "component/http",
+        "component/updater"
+      ],
+      "nestedPassed": true,
+      "statisticHasNoTests": true
+    },
+    "logs": {
+      "gradle-checks.log": "a152d37fa13b6dea09e4a0e63142c47c8d976c3f92cd4a0d92f9db702d72ed76",
+      "go-parent-race.log": "22ce24ab7f42a45ef2d4cebc29cdc9758cd00f48caea3e2abe90125d340de1d0",
+      "go-nested-race.log": "780bfce140d42d8189d35fe84a192807411f9a2ab71e34210299506bb47f1a6e"
+    }
+  },
+  "featureAcceptance": [
+    "extension-selection-poco-20261129.json",
+    "menu-first-window-poco-20261129.json",
+    "latency-aba-poco-20261129.json",
+    "service-recheck-ip-poco-20261129.json",
+    "request-close-poco-20261129.json",
+    "request-failure-rule-dns-poco-20261130.json",
+    "request-boundaries-redmi-20261130.json"
+  ],
+  "limits": [
+    "Full Flutter pixel/frame parity remains partial",
+    "Stable overall menu performance and GPU/fence/discarded attribution remain incomplete",
+    "TUN DNS acceptance used a local responder, not public DNS upstream",
+    "ChatGPT live timeout retained; no all-service or all-proxy claim",
+    "No phone installation during this release"
+  ],
+  "installation": {
+    "performed": false
+  },
+  "localArtifacts": "/Users/long/Documents/CodexProjects/clash-kotlin/acceptance-artifacts/release-0.1.26-20261130"
+}

@@ -10,7 +10,7 @@
   },
   "artifactRoot": "/Users/long/Documents/CodexProjects/clash-kotlin/acceptance-artifacts/extension-selection-poco-20261129",
   "sourceManifest": "/Users/long/Documents/CodexProjects/clash-kotlin/acceptance-artifacts/extension-selection-poco-20261129/source-final3.json",
-  "publicVersion": "0.1.25",
+  "publicVersion": "0.1.26",
   "glassDefault": false,
   "build": {
     "jvm": {
@@ -328,7 +328,23 @@
     "Sorting mode/buttons remain; not latest direct reorder lift animation",
     "No menu Perfetto, network/core or latency A/B/A run in this group"
   ],
-  "committed": false,
-  "pushed": false,
-  "released": false
+  "committed": true,
+  "pushed": true,
+  "released": true,
+  "shipmentAtAcceptance": {
+    "committed": false,
+    "pushed": false,
+    "released": false,
+    "publicVersion": "0.1.25"
+  },
+  "publicVersionAtAcceptance": "0.1.25",
+  "shipment": {
+    "version": "0.1.26",
+    "tag": "kclash-v0.1.26",
+    "sourceCommit": "0737cb28f6a82918247f8d4c552a77b35678e015",
+    "coreCommit": "4021a4e964a91e7ac9a78ca6297a3987824932bb",
+    "releaseUrl": "https://github.com/lonnnnnng/FlClash/releases/tag/kclash-v0.1.26",
+    "releaseEvidence": "release-0.1.26-20261130.json",
+    "note": "Historical source and APK hashes above describe their original scoped acceptance, not the signed release artifact"
+  }
 }

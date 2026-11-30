@@ -1,14 +1,14 @@
-> **2026-11-30 当前完成快照**：109扩展表面、110菜单首窗局部诊断、测速A/B/A、服务检测及请求观测主链路已按具名范围验收。本轮Redmi Note 8 Pro/API36真实TUN建立后，绑定VPN Network的UDP DNS和系统解析严格版1/1；测试上游为本机回环responder。singleflight调用者回执、真实两层Selector/两次Rematch及活动TCP跨规则重载五项Go用例各3轮race通过。App/Core/Service/Common共951项JVM单测零失败；Debug/Release Lint零错误，仍有11/12条警告与1条提示。Mihomo提交`4021a4e9`已推送到自有`kclash-fixes`；App拟发`0.1.26/code1026`，代码提交与标签发布待完成。Redmi隔离包/输入已回收，原`1.yaml`保持且未上传。
+> **KClash 0.1.26正式发布（2026-11-30）**：标签`kclash-v0.1.26`固定`0737cb28`，自有Mihomo内核`4021a4e9`；CI `46365836024`成功。签名ARM64 APK 49,652,357字节，SHA256 `f4f21e3f379298d9c2765331a07e9001498388d3b1ce89c9d8b1fd093eddf029`，回下载与GitHub digest／SHA256SUMS一致；版本／ABI／签名／MLKit DEX核验通过，沿用既有正式证书。109扩展表面、110局部减负、服务检测退避/IP及请求关闭/失败/规则/DNS诊断随版发布，测速A/B/A与TUN DNS边界证据已入库。951项JVM均通过（717项本轮执行、234项UP-TO-DATE），父Go及嵌套race、双Lint零错误。完整视觉和菜单稳定收益仍PARTIAL；本次未安装手机。[发布页](https://github.com/lonnnnnng/FlClash/releases/tag/kclash-v0.1.26)、[发布验收](acceptance/release-0.1.26-20261130.json)。
 >
 > **诊断边界更新**：TUN DNS入口到测试上游已在Redmi验证；核心实际嵌套Rematch最终位置、旧连接重载后保持原位置/旧表stale、新连接用新代次/新出口已在真实TCP路径验证。singleflight只有首发类别和各调用者回执，没有唯一请求ID，不再把“共享查询唯一归属”当作可直接判通过的门禁。公网DNS、普通UID默认路由/泄漏矩阵、Android完整配置热应用和旧连接详情路线未新增验收。完整视觉及菜单收益继续PARTIAL，玻璃默认关闭；TLS/语义边界/系统兼容保持原决定。[诊断链路](request-close-observation.md)、[本组验收](acceptance/request-boundaries-redmi-20261130.json)。
 
-> **2026-11-29 测速A/B/A本组完成**：POCO固定原配置VMess叶节点、gstatic／8000ms／统一延迟，Flutter→Kotlin→Flutter各5次。成功中位409／338／365ms，Kotlin1次-2失败保留；未复现稳定偏高，不归因历史差值。实核1/1、构建/Lint通过；临时配置与设备输入已回收，测试双包已随服务／诊断组收尾核验卸载。下一组服务检测，随后诊断增强。[记录](latency-test-parity.md)、[证据](acceptance/latency-aba-poco-20261129.json)。
+> **2026-11-29 测速A/B/A本组完成**：POCO固定原配置VMess叶节点、gstatic／8000ms／统一延迟，Flutter→Kotlin→Flutter各5次。成功中位409／338／365ms，Kotlin1次-2失败保留；未复现稳定偏高，不归因历史差值。实核1/1、构建/Lint通过；临时配置与设备输入已回收，测试双包已随服务／诊断组收尾核验卸载。证据已随0.1.26提交发布。[记录](latency-test-parity.md)、[证据](acceptance/latency-aba-poco-20261129.json)。
 
-> **2026-11-29 KUI-VIS-110菜单首窗续验**：真实Binder flow确认remembered主要等待系统加窗，未见双建窗；二维码首次解析定位后复用三个相同定位框。20组合像素一致、POCO6/6、634项App JVM与Motion／两种R8构建通过。局部解析0.737／0.785ms，穿插基线0.838ms；整窗63.612／72.205ms仍波动，不计稳定收益。三包五trace已精确回收，保护状态保持；未提交／发布。[归因与边界](menu-first-window-glyph-investigation.md)、[验收](acceptance/menu-first-window-poco-20261129.json)。
+> **2026-11-29 KUI-VIS-110菜单首窗续验**：真实Binder flow确认remembered主要等待系统加窗，未见双建窗；二维码首次解析定位后复用三个相同定位框。20组合像素一致、POCO6/6、634项App JVM与Motion／两种R8构建通过。局部解析0.737／0.785ms，穿插基线0.838ms；整窗63.612／72.205ms仍波动，不计稳定收益。三包五trace已精确回收，保护状态保持；已随0.1.26提交、推送并发布。[归因与边界](menu-first-window-glyph-investigation.md)、[验收](acceptance/menu-first-window-poco-20261129.json)。
 
-> **2026-11-29 KUI-VIS-109完成本组**：扩展规则改为右侧圆形选择标记、连续分组卡片和紧凑行高；选中后正文切换选择，拖动按实测行高换位。目标／预设仅当前选中项显示勾标。POCO22/22、634项App JVM、Motion/Test／Release-R8、双Lint／DEX通过；73张Kotlin PNG，完整旧Flutter52.964秒、Kotlin扩展52.425秒和真实规则48.561秒录像留证。双包7文件精确回收；目标整页／Sheet、字体和排序形变仍有差异。未提交／发布。下一组集中菜单首次建窗，其后测速A/B/A、服务检测、诊断增强。[实现](extension-selection-surface-alignment.md)、[验收](acceptance/extension-selection-poco-20261129.json)。
+> **2026-11-29 KUI-VIS-109完成本组**：扩展规则改为右侧圆形选择标记、连续分组卡片和紧凑行高；选中后正文切换选择，拖动按实测行高换位。目标／预设仅当前选中项显示勾标。POCO22/22、634项App JVM、Motion/Test／Release-R8、双Lint／DEX通过；73张Kotlin PNG，完整旧Flutter52.964秒、Kotlin扩展52.425秒和真实规则48.561秒录像留证。双包7文件精确回收；目标整页／Sheet、字体和排序形变仍有差异。已随0.1.26提交、推送并发布。后续范围见当前快照。[实现](extension-selection-surface-alignment.md)、[验收](acceptance/extension-selection-poco-20261129.json)。
 
-> **KClash 0.1.25正式发布（2026-11-29）**：标签`kclash-v0.1.25`固定`a0c596a3`，CI `46243002116`成功。签名ARM64 APK 49,617,045字节，SHA256 `7cf938fa635ecce1b4dc7f82683d17926c1eb8bff89e8e0a106b295930093533`，回下载与GitHub digest／SHA256SUMS一致；版本／ABI／证书／MLKit DEX核验通过，沿用既有正式签名。包含VIS-104～108扩展整页转场、输入浮框／父列表动效、搜索停靠和规则分栏。公开版已为0.1.25/code1025，完整视觉与菜单稳定收益仍PARTIAL；本次未安装手机。[发布页](https://github.com/lonnnnnng/FlClash/releases/tag/kclash-v0.1.25)、[验收](acceptance/release-0.1.25-20261129.json)。
+> **历史发布：KClash 0.1.25（2026-11-29）**：标签`kclash-v0.1.25`固定`a0c596a3`，CI `46243002116`成功。签名ARM64 APK 49,617,045字节，SHA256 `7cf938fa635ecce1b4dc7f82683d17926c1eb8bff89e8e0a106b295930093533`，回下载与GitHub digest／SHA256SUMS一致；版本／ABI／证书／MLKit DEX核验通过，沿用既有正式签名。包含VIS-104～108扩展整页转场、输入浮框／父列表动效、搜索停靠和规则分栏。0.1.25/code1025当时为Latest；完整视觉与菜单稳定收益仍PARTIAL，本次未安装手机。[发布页](https://github.com/lonnnnnng/FlClash/releases/tag/kclash-v0.1.25)、[验收](acceptance/release-0.1.25-20261129.json)。
 
 > **2026-11-29 KUI-VIS-108完成本组**：扩展两级规则页及目标选择器改为下沿搜索；配置/全局规则共享类型、内容与目标分栏，长目标自适应、逻辑规则原文保持。POCO24/24、57张PNG及42.162秒自然路线通过；634项App JVM、Motion/Test／Release-R8／诊断R8、双Lint与DEX通过。菜单重复坐标查询已去除，四轮首窗基线74.707／68.318ms、当前64.455／71.578ms，尚无稳定收益；GPU/fence与discarded仍未归因。三包五文件精确回收，原文件／Flutter安装／设置保持。104～108均已提交推送并随0.1.25发布。[实现与边界](extension-search-rule-layout.md)、[验收](acceptance/extension-search-rules-poco-20261129.json)。
 
@@ -1006,7 +1006,7 @@ App451/Service193/Core38/Common31共713项单测零失败/错误/跳过；build4
 
 ## 3. 当前快照（2026-11-30核对）
 
-> **当前推进状态**：扩展109、菜单110局部诊断、测速A/B/A、服务检测本组和请求观测主链路已完成各自验收并纳入0.1.26候选。发版后仍优先推进其余子页／面板与连续转场、菜单稳定性能及GPU/fence归因；公网DNS和Android完整Profile apply/旧连接UI作为未覆盖边界保留。语义预检条件边界和系统兼容按用户决定保持现状，玻璃默认关闭。
+> **当前推进状态**：扩展109、菜单110局部诊断、测速A/B/A、服务检测本组和请求观测主链路已完成各自验收并随0.1.26发布。发版后仍优先推进其余子页／面板与连续转场、菜单稳定性能及GPU/fence归因；公网DNS和Android完整Profile apply/旧连接UI作为未覆盖边界保留。语义预检条件边界和系统兼容按用户决定保持现状，玻璃默认关闭。
 
 > **2026-11-24功能范围调整**：全局图标集管理已从 Kotlin 版彻底移除，不再作为现存能力或待办。Room 当前版本变更时直接 destructive rebuild，不保留旧迁移链；策略组逐组选择本地图片/HTTP(S)图片及最近图片记录仍保留。工具页不再提供独立“自定义资源”入口，本地代理、规则资源、过滤预设与脚本库统一从“高级配置”进入。此前图标集开发和验收记录仅为历史，不代表当前仍存在该功能。
 
@@ -1014,20 +1014,21 @@ App451/Service193/Core38/Common31共713项单测零失败/错误/跳过；build4
 
 | 维度 | 当前状态 |
 | --- | --- |
-| 当前分支 | `kotlin`跟踪`origin/kotlin`；当前收尾变更为已验收的109／110、测速A/B/A、服务检测和请求观测链路，Mihomo gitlink更新到已推送的`4021a4e9`。 |
-| 当前公开版本 | 发版前仍为 **0.1.25/code1025**；本批候选 **0.1.26/code1026**，正式标签/CI结果在发版完成后补录。 |
-| 发布范围 | 候选包含VIS-109扩展选择表面、服务检测退避/IP、请求关闭/失败/规则位置/DNS详情及迟到事件保护。完整视觉／菜单稳定收益仍PARTIAL；签名正式制品以标签CI验收为准。 |
+| 当前分支 | `kotlin`跟踪`origin/kotlin`；发布源码`0737cb28`与Mihomo`4021a4e9`均已推送。后续发布证据提交只更新文档，不改变版本标签。 |
+| 当前公开版本 | **0.1.26/code1026**，GitHub Latest，标签`kclash-v0.1.26`固定`0737cb28`；正式签名身份保持。 |
+| 发布范围 | VIS-109扩展选择表面、服务检测退避/IP、请求关闭/失败/规则位置/DNS详情及迟到事件保护已发布；完整视觉／菜单稳定收益仍PARTIAL。签名R8/DEX门禁与公开APK回下载均通过。 |
 | 工程与架构 | 根Wrapper，app/core/service/common；Compose/Material3、ViewModel/StateFlow、Room、Hilt；生命周期统一由CoreRuntimeManager负责 |
 | 内核 | gitlink`4021a4e964a91e7ac9a78ca6297a3987824932bb`，已推送自有`lonnnnnng/Clash.Meta:kclash-fixes`；含请求观测、规则位置及DNS调用方回执。同步唯一上游`chen08209/Clash.Meta:FlClash`，Flutter仅作行为与视觉参考。 |
 | 六项功能收尾 | 5 项已收口。语义预检主流程已验，条件边界保持原覆盖。首次联网 TLS 按用户决定归档。 |
-| 最新自动化记录 | App 641、Core 42、Service 234、Common 34项JVM测试均通过；Debug/Release Lint分别0错误（12/11条警告、各1条提示）。父Go `-race ./...`与嵌套Mihomo六包定向race通过；正式签名R8/DEX由待运行标签CI完成。 |
+| 最新自动化记录 | App 641、Core 42、Service 234、Common 34项JVM零失败；其中717项本轮执行、Service234项UP-TO-DATE。Debug/Release Lint均0错误，警告12/11、各1提示。父Go全量及嵌套Mihomo六包race通过；标签CI正式签名R8/DEX/YAML/ABI/证书门禁通过。 |
 | 最近真机具名结果 | POCO F2 Pro受控请求详情链4/4：失败字段/规则定位/DNS回执与恢复、关闭终态、详情快照、四Tab搜索；不是新增公网实流量或VPN E2E。服务面板2/2＋直连实网记录1/1另列，Claude返回IP、ChatGPT超时。A/B/A独立15笔，B有1次失败；109为22/22、110为6/6，各自范围不合并。 |
 | 网络与系统证据 | Redmi Wi-Fi↔蜂窝/全断网后恢复6/6，原矩阵9/10失败保留；POCO11月12日冷进程5/5未复现；11月17日RULE请求再现TLS失败，固定index2节点恢复联网10/10，首次联网TLS已按用户决定归档。首次正式VPN授权与MacroDroid前台5次已验；后台/Tasker/其他OEM另列 |
 | 当前验收设备 | 本轮用户指定Redmi Note 8 Pro（`wsvwypiz7xwslvl7`、API36）完成VPN/TUN DNS；POCO视觉/Perfetto及测速历史证据保留。后续按每轮最新指定核对serial，禁止模拟器。 |
 | 数据保护 | 原1.yaml仅复制到隔离包，SHA/大小/mtime保持且未上传；Redmi临时Profile/暂存/输入回收、DNS及VPN偏好恢复。新装motion双包按SHA卸载，结束无VPN provider/服务/tun0；Flutter未操作。POCO既有隔离包保留。 |
-| 正在推进 | 当前工作进入0.1.26提交、推送和正式标签CI发布收尾。之后继续完整视觉/连续转场与菜单稳定性能归因；公网DNS、Android完整配置apply/旧连接详情仍保留覆盖边界，玻璃默认关闭。 |
+| 正在推进 | 0.1.26已完成提交、推送和发布回验。下一步继续其余页面／面板及完整连续转场，菜单首窗／关闭与GPU/fence/discarded归因；服务短确认、ChatGPT代理模式及列表／通知性能后排。公网DNS与Android完整热应用保留覆盖边界，玻璃默认关闭。 |
 | 后排及暂缓 | 语义预检边界与系统兼容按用户决定保留现状。8 MiB正文性能、备份与系统恢复继续暂缓；语言/主题已于062完成本组实现与验收，不再列为暂缓。玻璃默认关闭。 |
-| 最新证据 | [Redmi TUN DNS／Rematch／活动连接重载](acceptance/request-boundaries-redmi-20261130.json)、[POCO拨号失败／规则／DNS](acceptance/request-failure-rule-dns-poco-20261130.json)、[服务退避与IP](acceptance/service-recheck-ip-poco-20261129.json)、[测速A/B/A](acceptance/latency-aba-poco-20261129.json)、[菜单110](acceptance/menu-first-window-poco-20261129.json)、[扩展109](acceptance/extension-selection-poco-20261129.json)。正式0.1.26发布证据待标签CI完成后追加。 |
+| 最新证据 | [Redmi TUN DNS／Rematch／活动连接重载](acceptance/request-boundaries-redmi-20261130.json)、[POCO拨号失败／规则／DNS](acceptance/request-failure-rule-dns-poco-20261130.json)、[服务退避与IP](acceptance/service-recheck-ip-poco-20261129.json)、[测速A/B/A](acceptance/latency-aba-poco-20261129.json)、[菜单110](acceptance/menu-first-window-poco-20261129.json)、[扩展109](acceptance/extension-selection-poco-20261129.json)。[0.1.26发布验收](acceptance/release-0.1.26-20261130.json)。 |
+
 
 
 ## 4. 目标架构图
@@ -1577,11 +1578,11 @@ KUI-019继续优化菜单动态轮廓：阴影局部重组、同帧Path/Paint复
 
 ### 7.7 测试、发布和运维
 
-**当前（2026-11-30，发布前）**：Redmi严格版VPN/TUN DNS具名1/1，绑定网络UDP与系统解析成功；结束时空库/STOPPED/无暂存，隔离包/输入已清，无服务/tun0。父Go全量race及嵌套Mihomo六包race通过；singleflight记录首发类别和各调用者回执，不具有唯一请求ID。App/Core/Service/Common共951项JVM零失败，Debug/Release Lint零错误。公网DNS、Android完整Profile apply/旧连接UI未验。Mihomo`4021a4e9`已推送，App变更准备发0.1.26，标签CI尚未运行；此前公开版0.1.25。[本组验收](acceptance/request-boundaries-redmi-20261130.json)。以下为历史切片。
+**KClash 0.1.26正式发布（2026-11-30）**：标签`kclash-v0.1.26`固定`0737cb28`，自有Mihomo内核`4021a4e9`；CI `46365836024`成功。签名ARM64 APK 49,652,357字节，SHA256 `f4f21e3f379298d9c2765331a07e9001498388d3b1ce89c9d8b1fd093eddf029`，回下载与GitHub digest／SHA256SUMS一致；版本／ABI／签名／MLKit DEX核验通过，沿用既有正式证书。109扩展表面、110局部减负、服务检测退避/IP及请求关闭/失败/规则/DNS诊断随版发布，测速A/B/A与TUN DNS边界证据已入库。951项JVM均通过（717项本轮执行、234项UP-TO-DATE），父Go及嵌套race、双Lint零错误。完整视觉和菜单稳定收益仍PARTIAL；本次未安装手机。[发布验收](acceptance/release-0.1.26-20261130.json)。以下为历史切片；原未提交／发布仅代表各次验收当时状态。
 
-VIS-109：POCO22/22、634项App JVM、73张PNG、三份运行录像及双构建／Lint／DEX通过，双包7文件已清理；未提交／发布。详见[最新验收](acceptance/extension-selection-poco-20261129.json)。
+VIS-109：POCO22/22、634项App JVM、73张PNG、三份运行录像及双构建／Lint／DEX通过，双包7文件已清理；验收当时尚未提交／发布，现已随0.1.26发布。详见[验收](acceptance/extension-selection-poco-20261129.json)。
 
-KClash 0.1.25/code1025 已正式发布并核验公开资产，标签固定`a0c596a3`。VIS-104～108均已提交推送并随版发布；下文未提交／未发布为当时历史状态。沿用最近24/24真机与634项App JVM验收，本次CI仅重建签名包及制品门禁，未操作手机。[发布验收](acceptance/release-0.1.25-20261129.json)。
+历史发布KClash 0.1.25/code1025当时为Latest，标签固定`a0c596a3`。VIS-104～108均已提交推送并随0.1.25发布；下文未提交／未发布为当时历史状态。沿用最近24/24真机与634项App JVM验收，CI仅重建签名包及制品门禁，未操作手机。[发布验收](acceptance/release-0.1.25-20261129.json)。
 
 VIS-108最新：24/24真机、634项App JVM、57张PNG、42.162秒自然路线；Motion/Test及两种R8、双Lint／DEX通过。四轮首窗结果交错，仍无稳定性能结论；三包五文件已清理，保护状态一致。前组已提交`b94c89f6`，本组工作树待提交，未推送／发布。[最新验收](acceptance/extension-search-rules-poco-20261129.json)。
 
