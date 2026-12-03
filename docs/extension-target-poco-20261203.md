@@ -1,6 +1,8 @@
 # 扩展目标选择、服务检测与菜单实测
 
-2026-12-02 至 12-03，POCO F2 Pro（31936bb6，API 36），开发基线 f78adff4。正式版仍为 0.1.26。
+2026-12-02 至 12-03，POCO F2 Pro（31936bb6，API 36），开发基线 f78adff4。本组随 [0.1.27](https://github.com/lonnnnnng/FlClash/releases/tag/kclash-v0.1.27) 发布，源码为 `3a3d18ec`。
+
+标签流水线 [47014398367](https://github.com/lonnnnnng/FlClash/actions/runs/47014398367) 首次运行成功。回下载的 arm64 APK 为 49,652,861 字节，SHA-256 `05e654bd6d4e2f737977d0ef965be7689172884914ea49e8ef114d19f41e5776` 与 GitHub 资产摘要和 SHA256SUMS 一致。包名、版本 1027、最低 API 24、既有正式证书和扫码 DEX 核验通过。
 
 ## 目标选择与草稿恢复
 

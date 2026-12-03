@@ -1,4 +1,4 @@
-> **2026-12-03 POCO 开发快照**：扩展默认目标和预设退场、真实 Room 回读、草稿恢复闪退修复均已验证，最终 12/12。ChatGPT 经授权代理叶节点获得服务公网 IP。服务首次失败短确认、折叠组排序减负和通知空闲读数优化已落地。菜单四轮各八次，首开 UI 有小幅变化，关闭和 RenderThread 尚无稳定收益。开发改动尚未发布，当前公开版 0.1.26。[本轮对照与故障记录](extension-target-poco-20261203.md)。
+> **2026-12-03 POCO 开发快照**：扩展默认目标和预设退场、真实 Room 回读、草稿恢复闪退修复均已验证，最终 12/12。ChatGPT 经授权代理叶节点获得服务公网 IP。服务首次失败短确认、折叠组排序减负和通知空闲读数优化已落地。菜单四轮各八次，首开 UI 有小幅变化，关闭和 RenderThread 尚无稳定收益。本组已随 0.1.27 发布。[本轮对照与故障记录](extension-target-poco-20261203.md)。
 
 > **KClash 0.1.26正式发布（2026-11-30）**：标签`kclash-v0.1.26`固定`0737cb28`，自有Mihomo内核`4021a4e9`；CI `46365836024`成功。签名ARM64 APK 49,652,357字节，SHA256 `f4f21e3f379298d9c2765331a07e9001498388d3b1ce89c9d8b1fd093eddf029`，回下载与GitHub digest／SHA256SUMS一致；版本／ABI／签名／MLKit DEX核验通过，沿用既有正式证书。109扩展表面、110局部减负、服务检测退避/IP及请求关闭/失败/规则/DNS诊断随版发布，测速A/B/A与TUN DNS边界证据已入库。951项JVM均通过（717项本轮执行、234项UP-TO-DATE），父Go及嵌套race、双Lint零错误。完整视觉和菜单稳定收益仍PARTIAL；本次未安装手机。[发布页](https://github.com/lonnnnnng/FlClash/releases/tag/kclash-v0.1.26)、[发布验收](acceptance/release-0.1.26-20261130.json)。
 >
@@ -1016,13 +1016,13 @@ App451/Service193/Core38/Common31共713项单测零失败/错误/跳过；build4
 
 | 维度 | 当前状态 |
 | --- | --- |
-| 当前分支 | `kotlin`跟踪`origin/kotlin`；发布源码`0737cb28`与Mihomo`4021a4e9`均已推送。后续发布证据提交只更新文档，不改变版本标签。 |
-| 当前公开版本 | **0.1.26/code1026**，GitHub Latest，标签`kclash-v0.1.26`固定`0737cb28`；正式签名身份保持。 |
-| 发布范围 | VIS-109扩展选择表面、服务检测退避/IP、请求关闭/失败/规则位置/DNS详情及迟到事件保护已发布；完整视觉／菜单稳定收益仍PARTIAL。签名R8/DEX门禁与公开APK回下载均通过。 |
+| 当前分支 | `kotlin`，0.1.27 发布源码 `3a3d18ec`，Mihomo `4021a4e9`。 |
+| 当前公开版本 | **0.1.27/code1027**，GitHub Latest，沿用正式签名。 |
+| 发布范围 | 扩展草稿恢复修复、目标选择和预设退场、服务短确认，以及代理列表和空闲通知优化。[发布说明](releases/kclash-v0.1.27.md)。 |
 | 工程与架构 | 根Wrapper，app/core/service/common；Compose/Material3、ViewModel/StateFlow、Room、Hilt；生命周期统一由CoreRuntimeManager负责 |
 | 内核 | gitlink`4021a4e964a91e7ac9a78ca6297a3987824932bb`，已推送自有`lonnnnnng/Clash.Meta:kclash-fixes`；含请求观测、规则位置及DNS调用方回执。同步唯一上游`chen08209/Clash.Meta:FlClash`，Flutter仅作行为与视觉参考。 |
 | 六项功能收尾 | 5 项已收口。语义预检主流程已验，条件边界保持原覆盖。首次联网 TLS 按用户决定归档。 |
-| 最新自动化记录 | App 641、Core 42、Service 234、Common 34项JVM零失败；其中717项本轮执行、Service234项UP-TO-DATE。Debug/Release Lint均0错误，警告12/11、各1提示。父Go全量及嵌套Mihomo六包race通过；标签CI正式签名R8/DEX/YAML/ABI/证书门禁通过。 |
+| 最新自动化记录 | 953 项 JVM 单测通过（877 项本轮执行、76 项复用），Release Lint 零错误、11 条警告、2 条提示。POCO 上一轮 12/12。公开 APK 已回下载验签。 |
 | 最近真机具名结果 | POCO F2 Pro受控请求详情链4/4：失败字段/规则定位/DNS回执与恢复、关闭终态、详情快照、四Tab搜索；不是新增公网实流量或VPN E2E。服务面板2/2＋直连实网记录1/1另列，Claude返回IP、ChatGPT超时。A/B/A独立15笔，B有1次失败；109为22/22、110为6/6，各自范围不合并。 |
 | 网络与系统证据 | Redmi Wi-Fi↔蜂窝/全断网后恢复6/6，原矩阵9/10失败保留；POCO11月12日冷进程5/5未复现；11月17日RULE请求再现TLS失败，固定index2节点恢复联网10/10，首次联网TLS已按用户决定归档。首次正式VPN授权与MacroDroid前台5次已验；后台/Tasker/其他OEM另列 |
 | 当前验收设备 | 本轮用户指定Redmi Note 8 Pro（`wsvwypiz7xwslvl7`、API36）完成VPN/TUN DNS；POCO视觉/Perfetto及测速历史证据保留。后续按每轮最新指定核对serial，禁止模拟器。 |
