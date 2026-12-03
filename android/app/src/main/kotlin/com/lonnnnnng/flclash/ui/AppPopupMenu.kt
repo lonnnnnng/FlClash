@@ -433,11 +433,12 @@ internal fun AppDropdownMenuItem(
         val bounds = coordinates.boundsInWindow()
         itemBounds = bounds
         registry?.items?.set(identity, AppMenuCarriedItem(bounds, active, opensSubmenu) { latestAction() })
-    }.graphicsLayer {
+    }.then(if (opensSubmenu || level?.owner != null) Modifier.graphicsLayer {
+        // 作者 long：普通根行不会成为子卡来源，也无需随子卡淡入，省去始终不透明的独立图层。
         val child = stack?.levels?.firstOrNull { it.owner?.identity === identity }
         alpha = if (child != null && level !== stack.levels.lastOrNull()) 0f
             else if (!isBack && level?.owner != null) ((checkNotNull(stack).unfold.value - .05f) / .35f).coerceIn(0f, 1f) else 1f
-    }.appFocusRing(shape).clip(shape)
+    } else Modifier).appFocusRing(shape).clip(shape)
         .background(if (registry?.hovered == identity) MaterialTheme.colorScheme.onSurface.copy(alpha = .08f) else Color.Transparent)
         .clickable(enabled = active, onClick = action)
         // 作者 long：三态picker是固定单行44dp，避免系统字体额外行盒撑高菜单、改变回源几何；通用菜单仍允许内容增高。

@@ -32,6 +32,7 @@ import androidx.compose.ui.unit.dp
 import com.lonnnnnng.flclash.data.Script
 import com.lonnnnnng.flclash.service.ExtensionRule
 import com.lonnnnnng.flclash.service.ExtensionRules
+import com.lonnnnnng.flclash.service.ExtensionTarget
 import java.util.UUID
 import kotlin.math.abs
 
@@ -77,7 +78,8 @@ internal fun ProfileExtensionEditor(state: ProfileExtensionUiState, scripts: Lis
     onGlobalRulesFromSnapshot: ((List<ExtensionRule>, List<ExtensionRule>) -> Unit)? = null,
     onRetryPending: () -> Unit = {}, onDiscardPending: () -> Unit = {}) {
     val ownerId = state.draft?.profileId ?: state.profile?.id
-    var subpage by rememberSaveable(ownerId) { mutableIntStateOf(0) }
+    // 作者 long：已保存的加密草稿以普通 MutableState<Int> 恢复，页码需接受该类型才能重新打开。
+    var subpage by rememberSaveable(ownerId) { mutableStateOf(0) }
     var query by rememberSaveable(ownerId, subpage) { mutableStateOf("") }
     var formId by rememberSaveable(ownerId) { mutableStateOf<String?>(null) }
     // 作者 long：表单持有打开时的原规则身份与原值；列表回读失去该ID不能把“编辑”解释为“新增”。
@@ -287,9 +289,10 @@ internal fun ProfileExtensionEditor(state: ProfileExtensionUiState, scripts: Lis
             }
         }
     }
-    if (showTarget) ExtensionTargetPicker(state.profile?.matchTarget, state.targets, true, { showTarget = false }) { onTarget(it); showTarget = false }
+    if (showTarget) ExtensionTargetPicker(state.profile?.matchTarget, state.targets, true, { showTarget = false }, state.targetChoices) { showTarget = false; onTarget(it) }
     if (showPresets) ExtensionPresets({ showPresets = false }) { values ->
-        persist(rules + values.map { ExtensionRule(UUID.randomUUID().toString(), it) }); showPresets = false
+        showPresets = false
+        persist(rules + values.map { ExtensionRule(UUID.randomUUID().toString(), it) })
     }
     formId?.let { id ->
         val initial = formOriginalValue?.let { ExtensionRule(id, it) }
@@ -374,20 +377,35 @@ private fun ExtensionRuleRow(rule: ExtensionRule, index: Int, count: Int, sortin
 }
 
 @Composable
-private fun ExtensionTargetPicker(selected: String?, targets: List<String>, follow: Boolean, onDismiss: () -> Unit, onSelect: (String?) -> Unit) {
+private fun ExtensionTargetPicker(selected: String?, targets: List<String>, follow: Boolean, onDismiss: () -> Unit,
+    choices: List<ExtensionTarget> = emptyList(), onSelect: (String?) -> Unit) {
     var query by rememberSaveable { mutableStateOf("") }
-    ProfileEditorPage(onDismiss, { Text(tr("选择目标")) }, {
-        Column(Modifier.fillMaxWidth().verticalScroll(rememberScrollState())) {
-            val visibleTargets = buildList<String?> {
-                if (follow && query.isBlank()) add(null)
-                addAll(targets.filter { it.contains(query, true) })
-            }
-            if (visibleTargets.isNotEmpty()) ExtensionRuleSurface(Modifier.testTag("extension_target_surface")) {
+    val followLabel = tr("跟随配置")
+    val descriptions = remember(choices) { choices.associateBy { it.name } }
+    val sections = remember(targets, descriptions, query, follow, followLabel) {
+        val filter = query.trim()
+        buildList<String?> {
+            if (follow && followLabel.contains(filter, ignoreCase = true)) add(null)
+            addAll(targets.filter { it.contains(filter, ignoreCase = true) || descriptions[it]?.type?.contains(filter, ignoreCase = true) == true })
+        }.groupBy { descriptions[it]?.section.orEmpty() }
+    }
+    val scroll = rememberScrollState()
+    val rows: @Composable ((String?) -> Unit) -> Unit = { choose ->
+        if (sections.isEmpty()) Text(tr("没有匹配的结果"), Modifier.fillMaxWidth().padding(16.dp), color = MaterialTheme.colorScheme.onSurfaceVariant)
+        sections.forEach { (section, visibleTargets) ->
+            if (section.isNotEmpty()) Text(tr(section), Modifier.padding(start = 16.dp, top = 16.dp, bottom = 8.dp),
+                style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            ExtensionRuleSurface(Modifier.testTag("extension_target_surface${section}")) {
                 visibleTargets.forEachIndexed { index, target ->
                     val tag = if (target == null) "extension_follow_profile" else "extension_target_$target"
-                    Row(Modifier.fillMaxWidth().selectable(target == selected, role = Role.RadioButton) { onSelect(target) }
+                    Row(Modifier.fillMaxWidth().selectable(target == selected, role = Role.RadioButton) { choose(target) }
                         .heightIn(min = 56.dp).padding(horizontal = 16.dp, vertical = 10.dp).testTag(tag), verticalAlignment = Alignment.CenterVertically) {
-                        Text(target ?: tr("跟随配置"), Modifier.weight(1f), maxLines = 2, overflow = TextOverflow.Ellipsis)
+                        Column(Modifier.weight(1f)) {
+                            Text(target ?: followLabel, maxLines = if (follow) 1 else 2, overflow = TextOverflow.Ellipsis)
+                            descriptions[target]?.type?.takeIf { it.isNotEmpty() }?.let { type ->
+                                Text(type, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                            }
+                        }
                         if (target == selected) {
                             Spacer(Modifier.width(16.dp))
                             AppGlyphIcon(AppGlyphs.check, Modifier.size(24.dp).testTag("${tag}_selected"), tint = MaterialTheme.colorScheme.primary)
@@ -397,9 +415,37 @@ private fun ExtensionTargetPicker(selected: String?, targets: List<String>, foll
                 }
             }
         }
-    }, bottomBar = {
+    }
+    val search: @Composable () -> Unit = {
         DockedProfileSearch(query, { query = it }, "extension_target_search", placeholder = tr("搜索目标"))
-    })
+    }
+    if (!follow) {
+        ProfileEditorPage(onDismiss, { Text(tr("选择目标")) }, {
+            Column(Modifier.fillMaxWidth().verticalScroll(scroll)) { rows(onSelect) }
+        }, bottomBar = search)
+        return
+    }
+    // 作者 long：null 本身就是有效的「跟随配置」，需单独记录用户是否点选，避免返回误清已有目标。
+    var picked by rememberSaveable { mutableStateOf(false) }
+    var pendingTarget by rememberSaveable { mutableStateOf<String?>(null) }
+    ConnectionModalSheet(onDismiss = { if (picked) onSelect(pendingTarget) else onDismiss() },
+        contentScrollState = scroll, avoidIme = true, restoreDetentAfterIme = true,
+        sheetTag = "extension_target_sheet", handleHeight = 12.dp,
+        sheetShape = AppSuperellipseShape(topStart = 28.dp, topEnd = 28.dp, bottomStart = 0.dp, bottomEnd = 0.dp)) { close ->
+        val keyboard = androidx.compose.ui.platform.LocalSoftwareKeyboardController.current
+        DashboardSheetHeader(tr("选择目标"), "extension_target_close", close)
+        Column(Modifier.weight(1f).fillMaxWidth().verticalScroll(scroll).padding(horizontal = 16.dp, vertical = 8.dp)) {
+            rows { target ->
+                if (!picked) {
+                    pendingTarget = target
+                    picked = true
+                    keyboard?.hide()
+                    close()
+                }
+            }
+        }
+        Box(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp)) { search() }
+    }
 }
 
 @Composable
@@ -568,17 +614,22 @@ private val extensionPresets get() = listOf(
 internal fun ExtensionPresets(onDismiss: () -> Unit, onAdd: (List<String>) -> Unit) {
     // 作者 long：Sheet 重建时只恢复选中的预设编号，保持 Bundle 可保存且不持久化实际规则正文。
     var selected by rememberSaveable { mutableStateOf(emptyList<Int>()) }
+    var confirmed by rememberSaveable { mutableStateOf(false) }
     val scroll = rememberScrollState()
-    fun confirm() {
-        if (selected.isNotEmpty()) onAdd(extensionPresets.filterIndexed { index, _ -> index in selected }.flatMap { it.second })
-    }
-    ConnectionModalSheet(onDismiss = onDismiss, contentScrollState = scroll,
+    // 作者 long：关闭动画结束后才交回已确认的预设，取消和系统返回不会向父列表追加规则。
+    ConnectionModalSheet(onDismiss = {
+        if (confirmed) {
+            confirmed = false
+            onAdd(extensionPresets.filterIndexed { index, _ -> index in selected }.flatMap { it.second })
+        }
+        else onDismiss()
+    }, contentScrollState = scroll,
         handleHeight = 12.dp, sheetTag = "extension_presets_sheet", sheetShape = AppSuperellipseShape(
             topStart = 28.dp, topEnd = 28.dp, bottomStart = 0.dp, bottomEnd = 0.dp),
         content = { requestDismiss ->
             Column(Modifier.fillMaxSize()) {
                 DashboardSheetHeader(tr("快捷操作"), "extension_presets_close", requestDismiss, actions = {
-                    if (selected.isNotEmpty()) IconButton(onClick = ::confirm, modifier = Modifier.testTag("extension_preset_confirm")) {
+                    if (selected.isNotEmpty()) IconButton(onClick = { confirmed = true; requestDismiss() }, modifier = Modifier.testTag("extension_preset_confirm")) {
                         AppGlyphIcon(AppGlyphs.check)
                     }
                 })

@@ -8,6 +8,8 @@ import com.google.gson.JsonPrimitive
 /** 作者 long：规则用稳定 ID 标识，排序和编辑不会让各配置的全局禁用记录指向另一条规则。 */
 data class ExtensionRule(val id: String, val value: String)
 
+data class ExtensionTarget(val name: String, val section: String, val type: String = "")
+
 data class ProfileExtensionOverrides(
     val configured: Boolean = false,
     val rules: List<ExtensionRule> = emptyList(),
@@ -93,10 +95,19 @@ object ProfileExtensionApplier {
         return YamlConfigCodec.toYaml(root.toString())
     }
 
-    fun targets(yaml: String): List<String> {
+    fun targets(yaml: String): List<String> = targetChoices(yaml).map { it.name }.distinct()
+
+    fun targetChoices(yaml: String): List<ExtensionTarget> {
         val root = JsonParser.parseString(YamlConfigCodec.toJson(yaml)).asJsonObject
-        return (listOf("DIRECT", "REJECT", "REJECT-DROP", "PASS", "PASS-RULE", "COMPATIBLE", "GLOBAL") + listOf("proxy-groups", "proxies").flatMap { key ->
-            root.getAsJsonArray(key)?.mapNotNull { it.asJsonObject.get("name")?.asString }.orEmpty()
-        }).distinct()
+        val configured = listOf("proxy-groups" to "策略组", "proxies" to "节点").flatMap { (key, section) ->
+            root.getAsJsonArray(key)?.mapNotNull { item ->
+                val row = item.asJsonObject
+                row.get("name")?.asString?.let { ExtensionTarget(it, section, row.get("type")?.takeIf { t -> t.isJsonPrimitive }?.asString.orEmpty()) }
+            }.orEmpty()
+        }
+        // 作者 long：同名出口以实际配置中提供的组或节点展示，保存仍使用原始名称。
+        val defined = configured.distinctBy { it.name }.associateBy { it.name }
+        val base = listOf("DIRECT", "REJECT", "REJECT-DROP", "PASS", "PASS-RULE", "COMPATIBLE", "GLOBAL")
+        return (base + defined.keys).distinct().map { defined[it] ?: ExtensionTarget(it, "基础策略") }
     }
 }

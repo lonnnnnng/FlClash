@@ -26,6 +26,7 @@ internal data class ProfileExtensionUiState(
     val settings: ProfileExtensionOverrides = ProfileExtensionOverrides(),
     val globalRules: List<ExtensionRule> = emptyList(),
     val targets: List<String> = emptyList(),
+    val targetChoices: List<com.lonnnnnng.flclash.service.ExtensionTarget> = emptyList(),
     val mode: String = "standard",
     val loading: Boolean = false,
     val saving: Boolean = false,
@@ -132,10 +133,10 @@ internal class ProfileExtensionController(
             val values = ProfileExtensionValues.from(profile)
             val global = repository.globalExtensionRules()
             val source = repository.readProfileSourceContent(id)
-            val targets = withContext(parserDispatcher) { ProfileExtensionApplier.targets(source) }
+            val targets = withContext(parserDispatcher) { ProfileExtensionApplier.targetChoices(source) }
             val applied = runtime.profileInputsApplied(id)
             if (token == generation) mutableState.value = state.value.copy(profile = profile, settings = values.settings,
-                globalRules = global, targets = targets, mode = values.mode, loading = false, blocked = false,
+                globalRules = global, targets = targets.map { it.name }, targetChoices = targets, mode = values.mode, loading = false, blocked = false,
                 isCurrent = repository.currentProfileId.value == id, applied = applied, error = state.value.draft?.error)
         } catch (cancelled: CancellationException) { throw cancelled }
         catch (_: Exception) {

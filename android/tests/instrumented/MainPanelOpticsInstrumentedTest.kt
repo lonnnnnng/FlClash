@@ -22,6 +22,52 @@ import java.security.MessageDigest
 class MainPanelOpticsInstrumentedTest {
     @get:Rule(order=0) val permission=GrantPermissionRule.grant(Manifest.permission.POST_NOTIFICATIONS)
     @get:Rule(order=1) val compose=createAndroidComposeRule<MainActivity>()
+    @Test fun extensionTargetSearchSelectAndReopenOnFileProfile() = runBlocking {
+        val args = InstrumentationRegistry.getArguments()
+        require(args.getString("kclashExtensionTarget") == "true" && compose.activity.packageName.endsWith(".motion"))
+        val entry = EntryPointAccessors.fromApplication(compose.activity.application, ConnectionAcceptanceEntryPoint::class.java)
+        val repo = entry.profileRepository()
+        repo.profilesLoaded.first { it }
+        assertTrue(entry.database().profiles().getAll().isEmpty())
+        assertEquals(CoreRuntimeStatus.STOPPED, entry.runtimeManager().state.value)
+        val profile = repo.addFileProfile("目标选择验收", readAuthorizedProxyProfile())
+        try {
+            compose.onNodeWithTag("nav_profiles").performClick()
+            compose.onNodeWithTag("profile_card_${profile.id}").performScrollTo().performTouchInput { longClick() }
+            compose.onNodeWithTag("profile_extend_${profile.id}").performClick()
+            compose.waitUntil(10_000) { compose.onAllNodesWithTag("extension_presets").fetchSemanticsNodes().isNotEmpty() }
+            compose.onNodeWithTag("extension_presets").performScrollTo().performClick()
+            compose.onNodeWithTag("extension_preset_0").performClick()
+            compose.onNodeWithTag("extension_preset_confirm").performClick()
+            compose.waitUntil(10_000) { compose.onAllNodes(hasTestTag("extension_match_target") and isEnabled()).fetchSemanticsNodes().isNotEmpty() }
+            compose.onNodeWithTag("extension_match_target").performScrollTo().performClick()
+            compose.onNodeWithTag("extension_target_search").performClick().performTextReplacement("DIRECT")
+            compose.onNodeWithTag("extension_target_DIRECT").performClick()
+            compose.waitUntil(10_000) { runBlocking { entry.database().profiles().getById(profile.id)?.matchTarget == "DIRECT" } }
+            compose.onNodeWithTag("extension_match_target").performScrollTo().performClick()
+            compose.onNodeWithTag("extension_target_DIRECT").assertIsSelected()
+            compose.onNodeWithTag("extension_follow_profile").assertIsDisplayed()
+            compose.onNodeWithTag("extension_target_close").performClick()
+            compose.activityRule.scenario.recreate()
+            compose.waitUntil(10_000) { compose.onAllNodesWithTag("extension_match_target").fetchSemanticsNodes().isNotEmpty() }
+            compose.onNodeWithTag("extension_match_target").performScrollTo().performClick()
+            compose.onNodeWithTag("extension_target_DIRECT").assertIsSelected()
+            compose.onNodeWithTag("extension_target_search").performClick().performTextReplacement("vmess")
+            // 作者 long：授权配置可有多台同协议节点，校验列表内类型而非只匹配搜索框本身。
+            compose.onAllNodes(hasText("vmess", ignoreCase = true) and hasAnyAncestor(hasTestTag("extension_target_surface节点")),
+                useUnmergedTree = true).onFirst().assertIsDisplayed()
+            compose.onNodeWithTag("extension_target_search_cancel").performClick()
+            compose.onNodeWithTag("extension_target_close").performClick()
+            compose.onNodeWithTag("extension_presets").performScrollTo().performClick()
+            compose.onNodeWithTag("extension_preset_1").performClick()
+            compose.onNodeWithTag("extension_presets_close").performClick()
+            compose.onNodeWithTag("profile_extension_back").performClick()
+            assertEquals("DIRECT", entry.database().profiles().getById(profile.id)?.matchTarget)
+        } finally {
+            repo.deleteProfile(profile.id)
+            assertTrue(entry.database().profiles().getAll().isEmpty())
+        }
+    }
     @Test fun localMetadataAndManagedRenameSurviveRecreationAndSaveOnlyOnce() = runBlocking {
         assertPortraitDefaultFontConfiguration()
         require(compose.activity.packageName.endsWith(".motion"))

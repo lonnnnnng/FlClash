@@ -1,3 +1,5 @@
+> **2026-12-03 POCO 开发快照**：扩展默认目标和预设退场、真实 Room 回读、草稿恢复闪退修复均已验证，最终 12/12。ChatGPT 经授权代理叶节点获得服务公网 IP。服务首次失败短确认、折叠组排序减负和通知空闲读数优化已落地。菜单四轮各八次，首开 UI 有小幅变化，关闭和 RenderThread 尚无稳定收益。开发改动尚未发布，当前公开版 0.1.26。[本轮对照与故障记录](extension-target-poco-20261203.md)。
+
 > **KClash 0.1.26正式发布（2026-11-30）**：标签`kclash-v0.1.26`固定`0737cb28`，自有Mihomo内核`4021a4e9`；CI `46365836024`成功。签名ARM64 APK 49,652,357字节，SHA256 `f4f21e3f379298d9c2765331a07e9001498388d3b1ce89c9d8b1fd093eddf029`，回下载与GitHub digest／SHA256SUMS一致；版本／ABI／签名／MLKit DEX核验通过，沿用既有正式证书。109扩展表面、110局部减负、服务检测退避/IP及请求关闭/失败/规则/DNS诊断随版发布，测速A/B/A与TUN DNS边界证据已入库。951项JVM均通过（717项本轮执行、234项UP-TO-DATE），父Go及嵌套race、双Lint零错误。完整视觉和菜单稳定收益仍PARTIAL；本次未安装手机。[发布页](https://github.com/lonnnnnng/FlClash/releases/tag/kclash-v0.1.26)、[发布验收](acceptance/release-0.1.26-20261130.json)。
 >
 > **诊断边界更新**：TUN DNS入口到测试上游已在Redmi验证；核心实际嵌套Rematch最终位置、旧连接重载后保持原位置/旧表stale、新连接用新代次/新出口已在真实TCP路径验证。singleflight只有首发类别和各调用者回执，没有唯一请求ID，不再把“共享查询唯一归属”当作可直接判通过的门禁。公网DNS、普通UID默认路由/泄漏矩阵、Android完整配置热应用和旧连接详情路线未新增验收。完整视觉及菜单收益继续PARTIAL，玻璃默认关闭；TLS/语义边界/系统兼容保持原决定。[诊断链路](request-close-observation.md)、[本组验收](acceptance/request-boundaries-redmi-20261130.json)。
@@ -1025,7 +1027,7 @@ App451/Service193/Core38/Common31共713项单测零失败/错误/跳过；build4
 | 网络与系统证据 | Redmi Wi-Fi↔蜂窝/全断网后恢复6/6，原矩阵9/10失败保留；POCO11月12日冷进程5/5未复现；11月17日RULE请求再现TLS失败，固定index2节点恢复联网10/10，首次联网TLS已按用户决定归档。首次正式VPN授权与MacroDroid前台5次已验；后台/Tasker/其他OEM另列 |
 | 当前验收设备 | 本轮用户指定Redmi Note 8 Pro（`wsvwypiz7xwslvl7`、API36）完成VPN/TUN DNS；POCO视觉/Perfetto及测速历史证据保留。后续按每轮最新指定核对serial，禁止模拟器。 |
 | 数据保护 | 原1.yaml仅复制到隔离包，SHA/大小/mtime保持且未上传；Redmi临时Profile/暂存/输入回收、DNS及VPN偏好恢复。新装motion双包按SHA卸载，结束无VPN provider/服务/tun0；Flutter未操作。POCO既有隔离包保留。 |
-| 正在推进 | 0.1.26已完成提交、推送和发布回验。下一步继续其余页面／面板及完整连续转场，菜单首窗／关闭与GPU/fence/discarded归因；服务短确认、ChatGPT代理模式及列表／通知性能后排。公网DNS与Android完整热应用保留覆盖边界，玻璃默认关闭。 |
+| 正在推进 | 扩展目标、预设、草稿恢复和服务短确认已完成具名验收。后续推进规则表单行尾策略菜单、长目标定位、菜单渲染线程慢帧与长列表和通知成本实测。[POCO记录](extension-target-poco-20261203.md)。 |
 | 后排及暂缓 | 语义预检边界与系统兼容按用户决定保留现状。8 MiB正文性能、备份与系统恢复继续暂缓；语言/主题已于062完成本组实现与验收，不再列为暂缓。玻璃默认关闭。 |
 | 最新证据 | [Redmi TUN DNS／Rematch／活动连接重载](acceptance/request-boundaries-redmi-20261130.json)、[POCO拨号失败／规则／DNS](acceptance/request-failure-rule-dns-poco-20261130.json)、[服务退避与IP](acceptance/service-recheck-ip-poco-20261129.json)、[测速A/B/A](acceptance/latency-aba-poco-20261129.json)、[菜单110](acceptance/menu-first-window-poco-20261129.json)、[扩展109](acceptance/extension-selection-poco-20261129.json)。[0.1.26发布验收](acceptance/release-0.1.26-20261130.json)。 |
 

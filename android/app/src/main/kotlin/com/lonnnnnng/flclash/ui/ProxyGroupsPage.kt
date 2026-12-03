@@ -678,7 +678,8 @@ private fun ProxyGroupsListPage(
     }
     BoxWithConstraints(modifier) {
         val columns = proxyGridColumnCount(maxWidth.value - 20f, options.gridDensity)
-        val members = groups.associate { group ->
+        // 作者 long：折叠组只渲染标题，展开或定位到组时才需要成员的筛选和延迟排序。
+        val members = groups.asSequence().filter { it.name in state.unfoldSet }.associate { group ->
             val sorted = sortProxyMembers(group, state.groups, state, filterProxyMembers(group, query), options.sort)
             group.name to if (options.hideTimeout) hideTimedOutProxyMembers(group, state.groups, state, sorted) else sorted
         }
@@ -756,7 +757,7 @@ private fun ProxyGroupsListPage(
             contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 8.dp, bottom = 16.dp + LocalMainDockInset.current),
         ) {
             groups.forEachIndexed { groupIndex, group ->
-                val visible = members.getValue(group.name)
+                val visible = members[group.name].orEmpty()
                 val expanded = group.name in state.unfoldSet
                 val selected = selectedProxyName(group, state.selectedMap)
                 stickyHeader(key = "header:${group.name}") {

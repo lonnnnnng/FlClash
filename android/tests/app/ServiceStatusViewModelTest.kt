@@ -300,7 +300,7 @@ class ServiceStatusViewModelTest {
     @Test fun backgroundRestartsSameBackoffButHiddenOrRouteResetStartsAtOneMinute() = runTest {
         val dispatcher = StandardTestDispatcher(testScheduler); Dispatchers.setMain(dispatcher)
         val runtime = FakeServiceRuntime()
-        runtime.read = { result(it, runtime.stamp).copy(status = ServiceStatus.FAILED) }
+        runtime.read = { result(it, runtime.stamp).copy(status = ServiceStatus.TIMEOUT) }
         val model = ServiceStatusViewModel(runtime, FakeServiceStore(), dispatcher)
         try {
             model.setForeground(true); model.setVisible(true); runCurrent(); advanceTimeBy(1_500); runCurrent()
@@ -456,11 +456,34 @@ class ServiceStatusViewModelTest {
         val model = ServiceStatusViewModel(runtime, FakeServiceStore(), dispatcher)
         try {
             model.setForeground(true); model.setVisible(true); runCurrent(); advanceTimeBy(1_500); runCurrent()
-            advanceTimeBy(59_999); runCurrent()
+            advanceTimeBy(999); runCurrent()
             assertEquals(1, runtime.calls.count { it == ServiceTarget.GOOGLE })
+            assertTrue(model.state.value.entries.getValue(ServiceTarget.GOOGLE).loading)
             advanceTimeBy(1); runCurrent()
             assertEquals(2, runtime.calls.count { it == ServiceTarget.GOOGLE })
+            assertTrue(model.state.value.entries.getValue(ServiceTarget.GOOGLE).failed)
+            advanceTimeBy(60_000); runCurrent()
+            assertEquals(3, runtime.calls.count { it == ServiceTarget.GOOGLE })
             assertEquals(1, runtime.calls.count { it == ServiceTarget.GITHUB })
+        } finally { model.viewModelScope.cancel(); runCurrent() }
+    }
+
+    @Test fun shortConfirmationStartsAgainWhenTheSameHostChangesExit() = runTest {
+        val dispatcher = StandardTestDispatcher(testScheduler); Dispatchers.setMain(dispatcher)
+        val runtime = FakeServiceRuntime()
+        var exit = "first"
+        runtime.read = { result(it, runtime.stamp).copy(status = ServiceStatus.FAILED,
+            hits = listOf(CoreRouteHit("service.example", "", exit))) }
+        val model = ServiceStatusViewModel(runtime, FakeServiceStore(), dispatcher)
+        try {
+            model.setForeground(true); model.setDetailVisible(true); runCurrent(); advanceTimeBy(1_500); runCurrent()
+            model.check(listOf(ServiceTarget.CHATGPT)); runCurrent()
+            exit = "second"
+            advanceTimeBy(1_000); runCurrent()
+            assertNull(model.state.value.entries.getValue(ServiceTarget.CHATGPT).result)
+            advanceTimeBy(1_000); runCurrent()
+            assertEquals(ServiceStatus.FAILED, model.state.value.entries.getValue(ServiceTarget.CHATGPT).result?.status)
+            assertEquals(3, runtime.calls.size)
         } finally { model.viewModelScope.cancel(); runCurrent() }
     }
 

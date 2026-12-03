@@ -161,6 +161,19 @@ class ProfileExtensionEditorInstrumentedTest {
         compose.onNodeWithTag("extension_target_$target").performClick()
         compose.runOnIdle { assertEquals(target, screen.profile?.matchTarget) }
         compose.onNodeWithTag("extension_match_target").assertIsDisplayed()
+        // 作者 long：实际退出再进入会创建新搜索会话，已保存的目标仍需可见，取消搜索不能修改它。
+        compose.onNodeWithTag("extension_match_target").performClick()
+        compose.onNodeWithTag("extension_target_sheet").assertIsDisplayed()
+        compose.onNodeWithTag("extension_target_$target").assertIsSelected()
+        compose.onNodeWithTag("extension_target_search").performClick().performTextReplacement("no-such-target")
+        compose.onNodeWithText("没有匹配的结果").assertIsDisplayed()
+        compose.onNodeWithTag("extension_target_search").performTextReplacement("DIRECT")
+        compose.onNodeWithTag("extension_target_DIRECT").performClick()
+        compose.waitUntil(5_000) { imeTop() == null && screen.profile?.matchTarget == "DIRECT" }
+        compose.onNodeWithTag("extension_match_target").performClick()
+        compose.onNodeWithTag("extension_target_DIRECT").assertIsSelected()
+        compose.onNodeWithTag("extension_target_close").performClick()
+        compose.runOnIdle { assertEquals("DIRECT", screen.profile?.matchTarget); assertEquals(0, applies); assertEquals(0, exits) }
     }
 
     @Test fun ruleColumnsPreserveLogicalPayloadNoResolveAndLongTargetAcrossThemes() {

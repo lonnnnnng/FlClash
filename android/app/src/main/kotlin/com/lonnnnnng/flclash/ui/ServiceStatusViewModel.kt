@@ -51,6 +51,7 @@ class ServiceStatusViewModel internal constructor(
     private val queuedChecks = mutableSetOf<ServiceTarget>()
     private val retryJobs = mutableMapOf<ServiceTarget, Job>()
     private val failureSteps = mutableMapOf<ServiceTarget, Int>()
+    private val failureExits = mutableMapOf<ServiceTarget, Map<String, String>>()
     private val exitRequests = mutableMapOf<String, Job>()
     private var qualityRequest: Job? = null
     private var qualityGeneration = 0L
@@ -86,6 +87,7 @@ class ServiceStatusViewModel internal constructor(
                 }
                 routeRevision = key[1] as Long
                 failureSteps.keys.retainAll(watchedTargets())
+                failureExits.keys.retainAll(watchedTargets())
                 mutableState.update { current -> current.copy(
                     serviceExits = current.serviceExits.filterKeys { it in current.settings.enabled },
                     qualityTarget = current.qualityTarget?.takeIf { it in current.settings.enabled }) }
@@ -95,7 +97,7 @@ class ServiceStatusViewModel internal constructor(
                 }
                 watchedTargets().forEach { target ->
                     val entry = state.value.entries[target]
-                    if (entry?.failed == true || entry?.result?.status?.retryable == true) {
+                    if (target in failureSteps || entry?.failed == true || entry?.result?.status?.retryable == true) {
                         failureSteps.putIfAbsent(target, 1)
                         armRetry(target)
                     }
@@ -139,7 +141,7 @@ class ServiceStatusViewModel internal constructor(
                         // 作者 long：首页仅自动检测前两项；详情展示缓存，其余目标由用户主动检测，后台不启动新请求。
                         if (cardVisible.value) state.value.settings.enabled.take(2).forEach { target ->
                             val entry = state.value.entries[target]
-                            if (entry == null) check(listOf(target))
+                            if (entry == null && target !in failureSteps) check(listOf(target))
                         }
                         if (detailVisible.value && exitStore != null) {
                             val nodes = state.value.settings.enabled.mapNotNull { target ->
@@ -181,6 +183,7 @@ class ServiceStatusViewModel internal constructor(
         retryJobs.values.forEach(Job::cancel)
         retryJobs.clear()
         failureSteps.clear()
+        failureExits.clear()
         mutableState.update { it.copy(entries = emptyMap(), exits = emptyMap(), qualityNode = null, serviceExits = emptyMap(), qualityTarget = null) }
     }
 
@@ -211,18 +214,25 @@ class ServiceStatusViewModel internal constructor(
         val token = generation
         // 作者 long：按每个服务的连续失败退避，后台取消计时、回前台重计同档；自动复查期间保留旧终态。
         retryJobs[target] = viewModelScope.launch {
-            delay(listOf(60_000L, 120_000L, 300_000L)[(step - 1).coerceIn(0, 2)])
+            delay(listOf(1_000L, 60_000L, 120_000L, 300_000L)[step])
             retryJobs.remove(target)
             if (token == generation && active && target in watchedTargets()) check(listOf(target), automatic = true)
         }
     }
 
-    private fun recordOutcome(target: ServiceTarget, retryable: Boolean) {
-        retryJobs.remove(target)?.cancel()
-        if (retryable) {
-            failureSteps[target] = ((failureSteps[target] ?: 0) + 1).coerceAtMost(3)
-            armRetry(target)
-        } else failureSteps.remove(target)
+    private fun showFailure(target: ServiceTarget, hits: List<CoreRouteHit>, timedOut: Boolean): Boolean {
+        if (target !in watchedTargets()) return true
+        // 作者 long：路由代次变化会清空失败记录；同一代次内，曾探测过的域名也必须仍走相同出口才能确认失败。
+        val previous = failureExits[target]
+        val agrees = previous != null && hits.all { (previous[it.host] ?: it.exit) == it.exit }
+        failureExits[target] = hits.associate { it.host to it.exit }
+        failureSteps[target] = when {
+            agrees -> ((failureSteps[target] ?: 0) + 1).coerceAtMost(3)
+            timedOut -> 1
+            else -> 0
+        }
+        armRetry(target)
+        return timedOut || agrees
     }
 
     fun check(targets: List<ServiceTarget> = state.value.settings.enabled) = check(targets, automatic = false)
@@ -238,7 +248,10 @@ class ServiceStatusViewModel internal constructor(
             val token = generation
             val expected = stamp
             retryJobs.remove(target)?.cancel()
-            if (!automatic) failureSteps.remove(target)
+            if (!automatic) {
+                failureSteps.remove(target)
+                failureExits.remove(target)
+            }
             mutableState.update { it.copy(error = null, entries = it.entries + (target to
                 if (automatic) (it.entries[target] ?: ServiceEntry()).copy(refreshing = true) else ServiceEntry(loading = true))) }
             requests[target] = viewModelScope.launch {
@@ -250,21 +263,26 @@ class ServiceStatusViewModel internal constructor(
                         stamp = null
                         mutableState.update { it.copy(entries = it.entries - target) }
                     } else {
+                        if (result.status.retryable) {
+                            if (!showFailure(target, result.hits, result.status == ServiceStatus.TIMEOUT)) return@launch
+                        } else {
+                            failureSteps.remove(target)
+                            failureExits.remove(target)
+                        }
                         mutableState.update { it.copy(entries = it.entries + (target to ServiceEntry(result))) }
                         publishServiceIp(result)
-                        recordOutcome(target, result.status.retryable)
                         // 作者 long：同一节点可能使用轮换出口，手动重测成功后也重新取 IP，不能只依赖路由版本变化。
                         result.chains.firstOrNull()?.let { if (detailVisible.value && result.serviceIp() == null) refreshExit(it) }
                     }
                 } catch (_: TimeoutCancellationException) {
-                    if (token == generation) failed(target)
+                    if (token == generation && showFailure(target, emptyList(), timedOut = true)) failed(target)
                 } catch (_: ServiceRouteChangedException) {
                     if (token == generation) {
                         stamp = null
                         mutableState.update { it.copy(entries = it.entries - target) }
                     }
                 } catch (error: CancellationException) { throw error }
-                catch (_: Exception) { if (token == generation) failed(target) }
+                catch (_: Exception) { if (token == generation && showFailure(target, emptyList(), timedOut = false)) failed(target) }
                 finally { if (token == generation) requests.remove(target) }
             }
         }
@@ -273,7 +291,6 @@ class ServiceStatusViewModel internal constructor(
     private fun failed(target: ServiceTarget) {
         mutableState.update { it.copy(entries = it.entries + (target to ServiceEntry(failed = true)), serviceExits = it.serviceExits - target,
             qualityTarget = it.qualityTarget?.takeUnless { selected -> selected == target }) }
-        recordOutcome(target, retryable = true)
     }
 
     private fun CoreServiceCheck.serviceIp() = ip?.takeIf(::isPublicIpLiteral)

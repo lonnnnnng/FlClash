@@ -115,14 +115,14 @@ internal fun sortProxyMembers(
 ): List<String> = when (sort) {
     ProxySortOption.DEFAULT -> members
     ProxySortOption.NAME -> members.sorted()
-    ProxySortOption.DELAY -> members.withIndex()
-        .sortedWith(
-            compareBy<IndexedValue<String>> { delaySortPriority(state.delayState(group, it.value)?.value) }
-                .thenBy { state.delayState(group, it.value)?.value ?: 0 }
-                .thenBy { if (groups.any { candidate -> candidate.name == it.value }) 0 else 1 }
-                .thenBy { it.index },
-        )
-        .map { it.value }
+    ProxySortOption.DELAY -> {
+        // 作者 long：一次排序共用同一有效期快照，避免长组在比较过程中反复查测速缓存或恰好跨过过期时间。
+        val now = System.currentTimeMillis()
+        val delays = members.associateWith { state.delayState(group, it, now)?.value }
+        val groupNames = groups.mapTo(HashSet()) { it.name }
+        members.sortedWith(compareBy<String> { delaySortPriority(delays[it]) }
+            .thenBy { delays[it] ?: 0 }.thenBy { it !in groupNames })
+    }
 }
 
 /** 作者 long：隐藏超时节点时仍保留可继续切换的当前成员与嵌套代理组入口。 */
@@ -133,9 +133,11 @@ internal fun hideTimedOutProxyMembers(
     members: List<String>,
 ): List<String> {
     val selectedName = selectedProxyName(group, state.selectedMap)
+    val groupNames = groups.mapTo(HashSet()) { it.name }
+    val now = System.currentTimeMillis()
     val visible = members.filter { name ->
-        name == selectedName || groups.any { it.name == name } ||
-            state.delayState(group, name)?.let { it.isTesting || it.value == null || it.value > 0 } != false
+        name == selectedName || name in groupNames ||
+            state.delayState(group, name, now)?.let { it.isTesting || it.value == null || it.value > 0 } != false
     }
     return visible.ifEmpty { members }
 }
